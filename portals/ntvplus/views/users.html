@@ -1,0 +1,16 @@
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-info-page" id="usersApp">
+  <div class="ntv-info-hdr">
+    <h2>👥 Пользователи и права</h2>
+    <a class="btn" href="__NTVPLUS_BASE__/">← К ведомостям</a>
+  </div>
+  <div class="ntv-info-card">
+    <p>Каждый пользователь входит под своим логином и паролем. В карточке пользователя задаются права на объекты: <b>«Все объекты»</b> (в том числе созданные позже) или <b>только выбранные</b> из уже заведённых. Администратор портала видит и редактирует всё.</p>
+    <div class="ntv-form-actions">
+      <button id="addUserBtn" class="btn primary" type="button">＋ Добавить пользователя</button>
+      <span id="usersMsg" class="ntv-info-ok" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <div id="usersList" class="users-list"></div>
+</section>
+<script src="__NTVPLUS_BASE__/users.js?v=120" defer></script>

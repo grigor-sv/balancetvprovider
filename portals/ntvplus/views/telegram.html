@@ -1,0 +1,50 @@
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-info-page" id="telegramApp">
+  <div class="ntv-info-hdr">
+    <h2>✈ Telegram-уведомления</h2>
+    <a class="btn" href="__NTVPLUS_BASE__/">← К ведомостям</a>
+  </div>
+
+  <div class="ntv-info-card">
+    <h3>Как это работает</h3>
+    <p>Портал отправляет события проверки (ошибки, истекающие договоры, новые события) в Telegram через <b>вашего собственного бота</b>. Внешние сервисы и чужие аккаунты не нужны — достаточно создать бота у <b>@BotFather</b>, указать его токен и добавить получателей (Chat ID).</p>
+    <ol>
+      <li>В Telegram напишите <b>@BotFather</b> → <code>/newbot</code> → получите токен вида <code>123456789:AA…</code>.</li>
+      <li>Добавьте бота в нужный чат или канал (для канала бот должен быть администратором) и отправьте в чат любое сообщение.</li>
+      <li>Узнайте Chat ID: напишите боту <b>@userinfobot</b> или откройте <code>https://api.telegram.org/bot&lt;ТОКЕН&gt;/getUpdates</code> после сообщения в чате — поле <code>chat.id</code>. Для групп и каналов ID отрицательный (например, <code>-1001234567890</code>).</li>
+      <li>Добавьте получателей в список ниже (можно сколько угодно — личные чаты, группы, каналы), включите уведомления и нажмите «Тест».</li>
+    </ol>
+  </div>
+
+  <form id="tgForm" class="ntv-info-card" novalidate>
+    <h3>Настройки бота</h3>
+    <div class="ntv-form-grid">
+      <div>
+        <label for="tgToken">Токен бота (BotFather)</label>
+        <input id="tgToken" type="password" autocomplete="off" spellcheck="false" placeholder="123456789:AA…" />
+        <div class="ntv-field-hint">Хранится локально на сервере в <code>data\telegram.json</code>.</div>
+      </div>
+    </div>
+
+    <div class="tg-recipients-head">
+      <div>
+        <h4>Получатели</h4>
+        <div class="ntv-field-hint">Название — для удобства (необязательно). Chat ID — число, для групп/каналов с минусом.</div>
+      </div>
+      <button id="tgAddRecipient" class="btn" type="button">＋ Добавить получателя</button>
+    </div>
+    <div id="tgRecipients" class="tg-recipients"></div>
+
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+      <label class="ntv-check"><input type="checkbox" id="tgEnabled2" /> <span>Включить Telegram-уведомления</span></label>
+      <label class="ntv-check"><input type="checkbox" id="tgManual2" /> <span>Отправлять уведомления при ручной проверке (по кнопке «Запросить объект»)</span></label>
+    </div>
+    <div class="ntv-form-actions">
+      <button id="tgSave" class="btn primary" type="submit">Сохранить</button>
+      <button id="tgTest" class="btn" type="button">Тест: отправить сообщение</button>
+      <span id="tgMsg" class="ntv-info-ok" role="status" aria-live="polite"></span>
+    </div>
+    <div class="ntv-field-hint" style="margin-top:10px">В заданиях планировщика есть отдельный флажок «Telegram при событиях» — уведомление уйдёт, только если он включён и бот настроен.</div>
+  </form>
+</section>
+<script src="__NTVPLUS_BASE__/telegram.js?v=111" defer></script>

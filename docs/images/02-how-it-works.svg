@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1600" height="600" rx="24" fill="#ffffff" stroke="#d9e3e7"/>
+  <text x="60" y="70" font-size="34" font-weight="800" fill="#0b2530">Как это работает</text>
+  <text x="60" y="103" font-size="16" fill="#5c6d78">От списка договоров до готовой ведомости — автоматически, бережно и с историей</text>
+  <g transform="translate(60,150)">
+    <g>
+      <rect width="270" height="150" rx="16" fill="#fbfcfe" stroke="#d9e3e7"/>
+      <circle cx="42" cy="42" r="18" fill="#fdeceb"/><text x="42" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#d92d4b">1</text>
+      <text x="74" y="47" font-size="16" font-weight="700" fill="#0b2530">Ваши договоры</text>
+      <text x="24" y="88" font-size="12.5" fill="#5c6d78">Объекты, номера договоров,</text>
+      <text x="24" y="108" font-size="12.5" fill="#5c6d78">карты и фамилии — один раз</text>
+      <text x="24" y="128" font-size="12.5" fill="#5c6d78">в понятной таблице</text>
+    </g>
+    <path d="M285 75 H320" stroke="#9fb3bc" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+    <g transform="translate(340,0)">
+      <rect width="270" height="150" rx="16" fill="#fbfcfe" stroke="#d9e3e7"/>
+      <circle cx="42" cy="42" r="18" fill="#fdf2df"/><text x="42" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#a85a08">2</text>
+      <text x="74" y="47" font-size="16" font-weight="700" fill="#0b2530">Очередь запросов</text>
+      <text x="24" y="88" font-size="12.5" fill="#5c6d78">Портал сам выдерживает паузу</text>
+      <text x="24" y="108" font-size="12.5" fill="#5c6d78">между запросами, показывает</text>
+      <text x="24" y="128" font-size="12.5" fill="#5c6d78">прогресс и умеет остановиться</text>
+    </g>
+    <path d="M625 75 H660" stroke="#9fb3bc" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+    <g transform="translate(680,0)">
+      <rect width="270" height="150" rx="16" fill="#fbfcfe" stroke="#d9e3e7"/>
+      <circle cx="42" cy="42" r="18" fill="#e3f3f0"/><text x="42" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">3</text>
+      <text x="74" y="47" font-size="17" font-weight="700" fill="#0b2530">Публичная форма</text>
+      <text x="24" y="88" font-size="12.5" fill="#5c6d78">«Быстрая проверка баланса»</text>
+      <text x="24" y="108" font-size="12.5" fill="#5c6d78">НТВ-ПЛЮС: договор/карта +</text>
+      <text x="24" y="128" font-size="12.5" fill="#5c6d78">фамилия, без входа в ЛК</text>
+    </g>
+    <path d="M965 75 H1000" stroke="#9fb3bc" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+    <g transform="translate(1020,0)">
+      <rect width="270" height="150" rx="16" fill="#fbfcfe" stroke="#d9e3e7"/>
+      <circle cx="42" cy="42" r="18" fill="#e3f3f0"/><text x="42" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">4</text>
+      <text x="74" y="47" font-size="16" font-weight="700" fill="#0b2530">Разбор и ведомость</text>
+      <text x="24" y="88" font-size="12.5" fill="#5c6d78">Статус, баланс, пакеты, SMS,</text>
+      <text x="24" y="108" font-size="12.5" fill="#5c6d78">план и сумма к оплате — в таблице</text>
+      <text x="24" y="128" font-size="12.5" fill="#5c6d78">с цветами и итогами</text>
+    </g>
+    <path d="M1305 75 H1340" stroke="#9fb3bc" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+    <g transform="translate(1360,0)">
+      <rect width="150" height="150" rx="16" fill="#0d3340"/>
+      <text x="22" y="50" font-size="24">📊</text>
+      <text x="22" y="86" font-size="14" font-weight="700" fill="#fff">История</text>
+      <text x="22" y="108" font-size="12" fill="#bfe1e4">и XLSX</text>
+      <text x="22" y="132" font-size="11" fill="#8fc4c9">экспорт</text>
+    </g>
+  </g>
+  <g transform="translate(60,350)">
+    <rect width="1480" height="98" rx="16" fill="#f6f8fb" stroke="#e3ebf0"/>
+    <text x="26" y="38" font-size="13" font-weight="700" fill="#0b2530">А ещё:</text>
+    <text x="98" y="38" font-size="13" fill="#44515c">⏰ планировщик проверок по расписанию</text>
+    <text x="630" y="38" font-size="13" fill="#44515c">📜 история запусков и уведомления в Telegram</text>
+    <text x="26" y="72" font-size="13" fill="#44515c">📦 справочники пакетов и абонентов</text>
+    <text x="630" y="72" font-size="13" fill="#44515c">🗓 отметки оплаченных лет и контроль сроков</text>
+  </g>
+  <g transform="translate(60,490)">
+    <rect width="1480" height="68" rx="14" fill="#e3f3f0"/>
+    <text x="24" y="30" font-size="13" font-weight="700" fill="#0b5d57">🔐 Безопасность и этика</text>
+    <text x="24" y="52" font-size="12.5" fill="#1f5b58">Портал не использует логин/пароль личного кабинета и не хранит куки НТВ-ПЛЮС. Только публичная форма быстрой проверки, паузы между запросами и предсказуемый объём.</text>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#9fb3bc"/></marker></defs>
+</svg>

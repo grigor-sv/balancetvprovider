@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1600" height="520" rx="24" fill="#f3f6f8"/>
+  <text x="60" y="68" font-size="34" font-weight="800" fill="#0b2530">Как проект рос</text>
+  <text x="60" y="100" font-size="16" fill="#5c6d78">От «надоело заходить в ЛК» до отдельного продукта для GitHub</text>
+  <line x1="100" y1="270" x2="1500" y2="270" stroke="#cbd9e0" stroke-width="4" stroke-linecap="round"/>
+  <g font-size="12" fill="#647286">
+    <!-- 1 -->
+    <circle cx="150" cy="270" r="16" fill="#d92d4b"/><text x="150" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+    <text x="150" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2530">Идея</text>
+    <text x="150" y="316" text-anchor="middle">«Надоело заходить</text><text x="150" y="334" text-anchor="middle">в ЛК за балансом»</text>
+    <!-- 2 -->
+    <circle cx="470" cy="270" r="16" fill="#0f766e"/><text x="470" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+    <text x="470" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2530">Публичная форма</text>
+    <text x="470" y="316" text-anchor="middle">Оказалось: быстрая проверка</text><text x="470" y="334" text-anchor="middle">работает без входа в ЛК</text>
+    <!-- 3 -->
+    <circle cx="790" cy="270" r="16" fill="#0f766e"/><text x="790" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+    <text x="790" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2530">Очередь и парсер</text>
+    <text x="790" y="316" text-anchor="middle">Массовые проверки с паузой,</text><text x="790" y="334" text-anchor="middle">история и планировщик</text>
+    <!-- 4 -->
+    <circle cx="1110" cy="270" r="16" fill="#0f766e"/><text x="1110" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">4</text>
+    <text x="1110" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2530">Удобство каждый день</text>
+    <text x="1110" y="316" text-anchor="middle">Пакеты, абоненты, оплаченные</text><text x="1110" y="334" text-anchor="middle">годы, перетаскивание строк, XLSX</text>
+    <!-- 5 -->
+    <circle cx="1440" cy="270" r="18" fill="#0b2530"/><text x="1440" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">5</text>
+    <text x="1440" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2530">Автономный продукт</text>
+    <text x="1440" y="316" text-anchor="middle">Свой вход, HTTPS, установщик</text><text x="1440" y="334" text-anchor="middle">и публикация на GitHub</text>
+  </g>
+  <g transform="translate(60,402)">
+    <rect width="1480" height="76" rx="16" fill="#ffffff" stroke="#d9e3e7"/>
+    <text x="28" y="32" font-size="13" font-weight="700" fill="#0b2530">Главный принцип:</text>
+    <text x="150" y="32" font-size="13" fill="#44515c">меньше ручных кликов — больше доверия к цифрам. Пользователь видит всю картину сразу, а система делает скучную часть сама.</text>
+    <text x="28" y="57" font-size="12.5" fill="#647286">Версии 1.0 → 1.0.108: интерфейс шлифовался по реальной работе с договорами, а не по фантазиям на тему «как должно быть».</text>
+  </g>
+</svg>

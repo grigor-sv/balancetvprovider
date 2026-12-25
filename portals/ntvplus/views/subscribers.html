@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=110">
+<link rel="icon" href="__NTVPLUS_BASE__/portal.ico">
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-app ntv-vm ntv-packages-page" id="subscribersApp">
+  <div class="vm-page-hdr ntv-hdr">
+    <h2>👤 Справочник абонентов НТВ-ПЛЮС</h2>
+    <div class="btnrow ntv-hdr-actions">
+      <div class="ntv-hdr-group">
+        <a class="btn" href="__NTVPLUS_BASE__/">← К ведомостям</a>
+      </div>
+      <span class="ntv-hdr-sep" aria-hidden="true"></span>
+      <div class="ntv-hdr-group">
+        <button id="subscriberAddBtn" class="btn" type="button">＋ Абонент</button>
+        <button id="subscribersRefreshBtn" class="btn" type="button">↻ Обновить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ntv-panel">
+    <div class="ntv-history-toolbar">
+      <span id="subscribersCount" class="ntv-count">Загрузка…</span>
+      <span class="ntv-history-hint">Справочник заполняется из договоров. Выберите абонента в карточке договора — ФИО подставится автоматически.</span>
+    </div>
+    <div id="subscribersNotice" class="ntv-notice" role="alert" hidden></div>
+    <div class="ntv-table-wrap ntv-history-page-wrap">
+      <table class="ntv-table ntv-packages-table">
+        <thead>
+          <tr>
+            <th>ФИО</th>
+            <th>Примечание</th>
+            <th>Договоров</th>
+            <th>Объекты</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="subscribersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ntv-legend">
+    Справочник абонентов НТВ-ПЛЮС. Изменение ФИО обновляет данные абонента в связанных договорах.
+  </div>
+</section>
+
+<dialog id="subscriberDialog" class="ntv-dialog ntv-package-dialog">
+  <form id="subscriberForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head ntv-dialog-head-card">
+      <div class="ntv-dialog-head-icon" aria-hidden="true">👤</div>
+      <div class="ntv-dialog-head-text">
+        <div class="ntv-eyebrow">АБОНЕНТ</div>
+        <h3 id="subscriberDialogTitle">Добавить абонента</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="subscriberDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <input type="hidden" id="subscriberId" />
+    <div class="ntv-form-section">
+      <div class="ntv-form-section-title">Данные абонента</div>
+      <label for="subscriberName">ФИО абонента <span>обязательно</span></label>
+      <input id="subscriberName" type="text" maxlength="120" placeholder="например: Иванов Иван Иванович" autocomplete="off" />
+      <label for="subscriberNote">Примечание <span>необязательно</span></label>
+      <textarea id="subscriberNote" rows="2" maxlength="500" placeholder="Контактное лицо, комментарий"></textarea>
+    </div>
+    <div class="ntv-dialog-actions">
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="subscriberDialog">Отмена</button>
+      <button id="subscriberSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Сохранить</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="__NTVPLUS_BASE__/subscribers.js?v=110" defer></script>

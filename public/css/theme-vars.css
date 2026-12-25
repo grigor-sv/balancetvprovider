@@ -1,0 +1,213 @@
+/* Общие CSS-переменные тёмной темы для порталов (ключ localStorage: theme) */
+html[data-theme="dark"] {
+  --bg: #1f1f1f;
+  --bg2: #191919;
+  --card: #262626;
+  --text: #f3f3f3;
+  --muted: #c7c7c7;
+  --border: #3a3a3a;
+  --border2: #4a4a4a;
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --shadow2: 0 18px 42px rgba(0, 0, 0, 0.5);
+  --accent: #60a5fa;
+  --accentHover: #93c5fd;
+  --accentSoft: rgba(96, 165, 250, 0.18);
+  --danger: #ff5a62;
+  --btnBg: #2c2c2c;
+  --btnHover: #3a3a3a;
+  --ok: #3fb950;
+  --bad: var(--danger);
+}
+
+html[data-theme="dark"] body {
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+
+html[data-theme="dark"] .btn.theme-toggle {
+  min-width: 36px;
+  justify-content: center;
+}
+
+/* Типовые таблицы/поля, если портал не переопределил */
+html[data-theme="dark"] .table thead th,
+html[data-theme="dark"] table thead th {
+  background: #333 !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: var(--btnBg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Светлая тема: акцент берётся из системного цвета Windows (AccentColor),
+   пока пользователь не выбрал свой цвет. Кастомный цвет действует только в светлой теме. */
+html[data-theme="light"],
+html:not([data-theme="dark"]) {
+  --accent: var(--custom-accent, #334155);
+  --accentHover: #1e293b;
+  --accentHover: color-mix(in srgb, var(--accent) 84%, #000);
+  --accentSoft: rgba(51, 65, 85, 0.12);
+  --accentSoft: color-mix(in srgb, var(--accent) 13%, transparent);
+  --accentText: var(--custom-accent-contrast, #ffffff);
+}
+
+@supports (color: AccentColor) {
+  html[data-theme="light"],
+  html:not([data-theme="dark"]) {
+    --accent: var(--custom-accent, AccentColor);
+  }
+}
+
+html[data-theme="light"] .btn.primary,
+html[data-theme="light"] .btn.primary:hover,
+html[data-theme="light"] .btn.primary:focus-visible,
+html[data-theme="light"] .nav-dd-btn.primary,
+html[data-theme="light"] .edit-btn-styled,
+html[data-theme="light"] .portal-submenu a.active,
+html:not([data-theme="dark"]) .btn.primary,
+html:not([data-theme="dark"]) .btn.primary:hover,
+html:not([data-theme="dark"]) .nav-dd-btn.primary,
+html:not([data-theme="dark"]) .edit-btn-styled {
+  color: var(--accentText, #ffffff);
+}
+
+/* Кнопка и меню выбора цвета сайта */
+.accent-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 6px 9px;
+}
+.accent-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #334155;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 0 1px rgba(15, 23, 42, 0.2);
+}
+@supports (color: AccentColor) {
+  .accent-dot { background: AccentColor; }
+}
+html[data-theme="dark"] .accent-dot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+.accent-menu {
+  position: fixed;
+  z-index: 6000;
+  width: 306px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
+  font-family: inherit;
+  text-align: left;
+  line-height: 1.3;
+}
+.accent-menu[hidden] { display: none; }
+.accent-menu-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.accent-menu-title { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+.accent-menu-sub { margin-top: 2px; color: var(--muted); font-size: 10px; }
+.accent-menu-close {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg2);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+.accent-menu-close:hover { color: var(--text); border-color: var(--border2); }
+.accent-system-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.accent-system-btn:hover { border-color: var(--border2); }
+.accent-system-btn.is-active { border-color: var(--accent); background: var(--accentSoft); }
+.accent-system-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.accent-system-text { min-width: 0; }
+.accent-system-text b { display: block; font-size: 11.5px; font-weight: 700; }
+.accent-system-text small { display: block; margin-top: 1px; color: var(--muted); font-size: 9.5px; }
+.accent-system-check { margin-left: auto; color: var(--accent); font-size: 13px; font-weight: 800; opacity: 0; }
+.accent-system-btn.is-active .accent-system-check { opacity: 1; }
+.accent-presets-title {
+  margin: 13px 0 7px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.accent-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.accent-preset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.accent-preset span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.accent-preset:hover { border-color: var(--border2); }
+.accent-preset.is-active { border-color: var(--accent); }
+.accent-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+.accent-custom label { color: var(--text); font-size: 11px; font-weight: 600; }
+.accent-custom-control { display: flex; align-items: center; gap: 7px; }
+#accentColorInput {
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+#accentHex { min-width: 48px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: 9.5px; text-align: right; }
+.accent-menu-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.4;
+}

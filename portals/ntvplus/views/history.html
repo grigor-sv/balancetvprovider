@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=110">
+<link rel="icon" href="__NTVPLUS_BASE__/portal.ico">
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-app ntv-vm ntv-history-page" id="historyApp">
+  <div class="vm-page-hdr ntv-hdr">
+    <h2>📜 История проверок НТВ-ПЛЮС</h2>
+    <div class="btnrow ntv-hdr-actions">
+      <div class="ntv-hdr-group">
+        <a class="btn" href="__NTVPLUS_BASE__/">← К ведомостям</a>
+      </div>
+      <span class="ntv-hdr-sep" aria-hidden="true"></span>
+      <div class="ntv-hdr-group">
+        <button id="historyRefreshBtn" class="btn" type="button">↻ Обновить</button>
+        <button id="historyClearBtn" class="btn" type="button">Очистить историю</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ntv-panel">
+    <div class="ntv-history-toolbar">
+      <span id="historyCount" class="ntv-count">Загрузка…</span>
+      <span class="ntv-history-hint">Хранятся последние 100 запусков: вручную, по расписанию и из планировщика.</span>
+    </div>
+    <div id="historyNotice" class="ntv-notice" role="alert" hidden></div>
+    <div class="ntv-table-wrap ntv-history-page-wrap">
+      <table class="ntv-table ntv-history-page-table">
+        <thead>
+          <tr>
+            <th>Когда</th>
+            <th>Запуск</th>
+            <th>Объекты</th>
+            <th>Проверено</th>
+            <th>Ошибки</th>
+            <th>События</th>
+            <th>Telegram</th>
+            <th>Кто запустил</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ntv-legend">
+    История проверок НТВ-ПЛЮС. Удалённые записи восстановить нельзя.
+  </div>
+</section>
+<script src="__NTVPLUS_BASE__/history.js?v=110" defer></script>

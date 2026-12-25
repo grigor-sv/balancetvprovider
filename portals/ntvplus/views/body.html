@@ -1,0 +1,546 @@
+<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=110">
+<link rel="icon" href="__NTVPLUS_BASE__/portal.ico">
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-app ntv-vm" id="ntvApp">
+  <div class="vm-page-hdr ntv-hdr">
+    <h2><img src="__NTVPLUS_BASE__/portal-icon-48.png" alt="" style="width:22px;height:22px;border-radius:5px;vertical-align:-4px;margin-right:6px;"/>BalanceTVProvider</h2>
+    <div class="btnrow ntv-hdr-actions">
+      <div class="ntv-hdr-group">
+        <button id="newObjectBtn" class="btn" type="button">＋ Объект</button>
+        <button id="addRecordBtn" class="btn" type="button">＋ Договор</button>
+      </div>
+      <div class="ntv-hdr-group">
+        <details class="ntv-dd" id="ddVedomost">
+          <summary class="btn">🗂 Ведомость ▾</summary>
+          <div class="ntv-dd-menu">
+            <button id="schedulerBtn" class="ntv-dd-item ntv-admin-only" type="button">⏰ Планировщик</button>
+            <button id="columnsBtn" class="ntv-dd-item" type="button">▦ Колонки</button>
+            <button id="exportBtn" class="ntv-dd-item" type="button">📥 Выгрузить XLSX</button>
+          </div>
+        </details>
+        <details class="ntv-dd" id="ddSpravochniki">
+          <summary class="btn">📚 Справочники ▾</summary>
+          <div class="ntv-dd-menu">
+            <a id="packagesBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/packages">📦 Пакеты</a>
+            <a id="subscribersBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/subscribers">👤 Абоненты</a>
+          </div>
+        </details>
+        <details class="ntv-dd" id="ddZhurnal">
+          <summary class="btn">📋 Журнал ▾</summary>
+          <div class="ntv-dd-menu">
+            <a id="historyBtn" class="ntv-dd-item" href="__NTVPLUS_BASE__/history">📜 История проверок</a>
+            <button id="consoleBtn" class="ntv-dd-item" type="button" title="Консоль выполнения">>_ Консоль выполнения</button>
+          </div>
+        </details>
+        <details class="ntv-dd" id="ddNastroiki">
+          <summary class="btn">⚙ Настройки ▾</summary>
+          <div class="ntv-dd-menu">
+            <button id="settingsBtn" class="ntv-dd-item ntv-admin-only" type="button">⚙ Параметры портала</button>
+            <button id="colorBtn" class="ntv-dd-item" type="button">🎨 Цвет портала</button>
+            <a id="telegramBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/telegram">✈ Telegram-уведомления</a>
+            <a id="usersBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/users">👥 Пользователи и права</a>
+            <a id="helpBtn" class="ntv-dd-item" href="__NTVPLUS_BASE__/help">❔ Справка и описание</a>
+          </div>
+        </details>
+        <div class="ntv-search-wrap ntv-hdr-search">
+          <span class="ntv-search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" class="ntv-search" type="text"
+                 placeholder="Поиск: договор, карта, ФИО, e-mail" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ntv-panel">
+    <div class="ntv-controls-row">
+      <div class="ntv-object-field">
+        <label class="ntv-obj-label ntv-highlight-caption" for="objectSelect">Объект</label>
+        <select id="objectSelect" class="ntv-object-select" aria-label="Выбор объекта"></select>
+      </div>
+      <div class="ntv-object-tools">
+        <button id="editObjectBtn" class="ntv-icon-btn" type="button" title="Редактировать объект" aria-label="Редактировать объект" hidden>✎</button>
+        <button id="deleteObjectBtn" class="ntv-icon-btn is-danger" type="button" title="Удалить объект" aria-label="Удалить объект" hidden>✕</button>
+      </div>
+      <div class="ntv-object-field ntv-compact-field">
+        <label class="ntv-obj-label ntv-highlight-caption" for="filterSelect">Показывать</label>
+        <select id="filterSelect" class="ntv-object-select ntv-filter-select" aria-label="Фильтр по событиям">
+          <option value="all">Все</option>
+          <option value="events">С событиями</option>
+          <option value="errors">Ошибки</option>
+        </select>
+      </div>
+      <div class="ntv-object-field ntv-compact-field">
+        <label class="ntv-obj-label ntv-highlight-caption" for="serviceSelect">Обслуживание</label>
+        <select id="serviceSelect" class="ntv-object-select ntv-service-select" aria-label="Фильтр обслуживания">
+          <option value="on">ON — обслуживаемые</option>
+          <option value="off">OFF — не обслуживаемые</option>
+          <option value="all">ON+OFF — все договоры</option>
+        </select>
+      </div>
+      <div class="ntv-object-actions">
+        <button id="runSelectedBtn" class="btn primary" type="button">
+          <span class="ntv-btn-label">Запросить объект</span>
+        </button>
+        <button id="stopRunBtn" class="btn ntv-stop-btn" type="button" title="Остановить текущую проверку НТВ-ПЛЮС" disabled>
+          <span class="ntv-btn-label">■ ОСТАНОВИТЬ ПРОВЕРКУ</span>
+        </button>
+      </div>
+    </div>
+    <div class="ntv-viewline">
+      <h3 id="viewTitle">Все объекты</h3>
+      <span id="viewSub" class="ntv-count ntv-view-count"></span>
+    </div>
+
+    <div id="bulkBar" class="ntv-bulkbar" hidden>
+      <span id="bulkCount" class="ntv-bulk-count">Выбрано: 0</span>
+      <button id="bulkRequestBtn" class="btn primary" type="button">Запросить выбранные</button>
+      <button id="bulkMoveBtn" class="btn" type="button">Переместить</button>
+      <button id="bulkDeleteBtn" class="btn" type="button">Удалить</button>
+      <button id="bulkClearBtn" class="btn" type="button">Снять выбор</button>
+    </div>
+
+    <div id="notice" class="ntv-notice" role="alert" hidden></div>
+
+    <div class="ntv-table-wrap" id="tableWrap">
+      <table class="ntv-table" id="registerTable">
+        <thead id="registerHead"></thead>
+        <tbody id="registerBody"></tbody>
+        <tfoot id="registerFoot"></tfoot>
+      </table>
+      <div id="emptyState" class="ntv-empty" hidden>
+        <div class="ntv-empty-icon" aria-hidden="true">▤</div>
+        <h4 id="emptyTitle">Нет данных</h4>
+        <p id="emptyText"></p>
+        <button id="emptyAction" class="ntv-btn ntv-btn-primary" type="button">＋ Создать объект</button>
+      </div>
+    </div>
+
+  </div>
+
+<dialog id="objectDialog" class="ntv-dialog">
+  <form id="objectForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">ОБЪЕКТ</div>
+        <h3 id="objectDialogTitle">Новый объект</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="objectDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <input type="hidden" id="objectId" />
+    <label for="objectName">Название объекта</label>
+    <input id="objectName" type="text" maxlength="120" placeholder="Например: Офис на Ленина" autocomplete="off" required />
+    <label for="objectNote">Примечание <span>необязательно</span></label>
+    <textarea id="objectNote" rows="2" maxlength="500" placeholder="Адрес, ответственный, комментарий"></textarea>
+    <div class="ntv-dialog-actions">
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="objectDialog">Отмена</button>
+      <button id="objectSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Сохранить</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="recordDialog" class="ntv-dialog ntv-contract-dialog">
+  <form id="recordForm" class="ntv-dialog-form ntv-contract-form" novalidate>
+    <div class="ntv-dialog-head ntv-dialog-head-card ntv-contract-head">
+      <div class="ntv-dialog-head-icon ntv-dialog-head-icon-contract" aria-hidden="true">📄</div>
+      <div class="ntv-dialog-head-text">
+        <div class="ntv-eyebrow">ДОГОВОР</div>
+        <h3 id="recordDialogTitle">Добавить договор</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="recordDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <input type="hidden" id="recordObjectId" />
+    <input type="hidden" id="recordId" />
+    <input type="hidden" id="recordLastname" />
+
+    <div class="ntv-contract-body">
+    <section class="ntv-contract-section ntv-contract-main">
+    <div class="ntv-contract-section-title">Договор <span>реквизиты и пакеты</span></div>
+
+    <label class="ntv-field ntv-contract-name-field">
+      <span>Название договора</span>
+      <input id="recordLabel" class="ntv-contract-name-input" type="text" maxlength="80" placeholder="необязательно" autocomplete="off" />
+    </label>
+
+    <div class="ntv-contract-grid ntv-contract-grid-2">
+      <label class="ntv-field"><span>Номер договора или карты</span><input id="recordQuery" type="text" inputmode="text" maxlength="40" placeholder="10 цифр договора или номер карты (цифры и буквы)" autocomplete="off" required /></label>
+      <label class="ntv-field"><span>E-mail</span><input id="recordEmail" type="email" maxlength="120" placeholder="необязательно" autocomplete="off" /></label>
+    </div>
+
+    <div class="ntv-contract-strip">
+      <label class="ntv-strip-field ntv-strip-card">
+        <span>Номер карты</span>
+        <input id="recordCard" class="ntv-contract-card-input" type="text" inputmode="text" maxlength="40" placeholder="цифры или буквы, определится при проверке" autocomplete="off" aria-label="Номер карты" />
+        <em class="ntv-auto-badge">авто</em>
+      </label>
+      <label class="ntv-strip-field ntv-strip-subscriber">
+        <span>Абонент (ФИО)</span>
+        <select id="recordSubscriber"></select>
+      </label>
+    </div>
+
+    <div class="ntv-contract-note-zone">
+      <label class="ntv-field ntv-field-note"><span>Примечание</span><textarea id="recordNote" rows="4" maxlength="300" placeholder="Комментарий" autocomplete="off"></textarea></label>
+      <label class="ntv-ignore-check"><input id="recordIgnored" type="checkbox" /><span>Не учитываем (OFF)</span></label>
+    </div>
+
+    </section>
+
+    <section class="ntv-contract-section ntv-contract-finance">
+    <div class="ntv-contract-section-title">Оплата <span>стоимость и период</span></div>
+
+    <div class="ntv-pay-table">
+      <div class="ntv-pay-row ntv-pay-row-head"><span></span><span>В месяц, ₽</span><span>В год, ₽</span></div>
+      <div class="ntv-pay-row">
+        <span class="ntv-pay-label">ДопПакеты</span>
+        <div class="ntv-money-field"><input id="recordExtraMonthly" type="text" inputmode="decimal" maxlength="16" placeholder="0" autocomplete="off" aria-label="ДопПакеты, рублей в месяц" /><span>₽</span></div>
+        <strong id="recordExtraAnnual" class="ntv-pay-auto">0,00 ₽</strong>
+      </div>
+      <div class="ntv-pay-row">
+        <span class="ntv-pay-label">Архивные, VIP-кино</span>
+        <div class="ntv-money-field"><input id="recordArchiveMonthly" type="text" inputmode="decimal" maxlength="16" placeholder="0" autocomplete="off" aria-label="Архивные и VIP-кино, рублей в месяц" /><span>₽</span></div>
+        <strong id="recordArchiveAnnual" class="ntv-pay-auto">0,00 ₽</strong>
+      </div>
+    </div>
+
+    <div class="ntv-contract-grid">
+      <label class="ntv-field"><span>Общее ТВ, ₽ / год</span><input id="recordTv" type="text" inputmode="decimal" maxlength="16" placeholder="0" autocomplete="off" /></label>
+      <label class="ntv-field"><span>Баланс до пополнения, ₽</span><input id="recordBalanceBefore" type="text" inputmode="decimal" maxlength="16" placeholder="0" autocomplete="off" /></label>
+    </div>
+
+    <div class="ntv-contract-totals">
+      <div><span>Общее ТВ, ₽ / год</span><strong id="recordTvAnnualTotal">0,00 ₽</strong></div>
+      <div><span>ДопПакеты, ₽ / год</span><strong id="recordExtraAnnualTotal">0,00 ₽</strong></div>
+      <div><span>Архивные, VIP-кино, ₽ / год</span><strong id="recordArchiveAnnualTotal">0,00 ₽</strong></div>
+      <div><span>Баланс к вычету, ₽</span><strong id="recordBalanceTotal">0,00 ₽</strong></div>
+      <div class="ntv-contract-plan"><span>Итого ТВ и пакеты, ₽ / год</span><strong id="recordPlanTotal">0,00 ₽</strong></div>
+      <div class="ntv-contract-pay"><span>К оплате, ₽</span><strong id="recordToPayTotal">0,00 ₽</strong></div>
+    </div>
+
+    <div class="ntv-paid-ledger">
+      <div class="ntv-paid-ledger-head">
+        <span>Оплачено по годам</span>
+        <em>создайте год и отметьте оплату</em>
+      </div>
+      <div id="recordPaidYears" class="ntv-paid-years"></div>
+      <div class="ntv-paid-add-row">
+        <input id="recordPaidYearInput" type="number" min="2027" max="2100" step="1" value="2027" placeholder="2027" aria-label="Год оплаты с 2027 по 2100" />
+        <button id="recordPaidYearAdd" class="ntv-btn ntv-btn-ghost" type="button">＋ Добавить год</button>
+        <span id="recordPaidYearMsg" class="ntv-paid-add-msg" aria-live="polite"></span>
+      </div>
+      <div class="ntv-paid-note">Годы оплаты создаются вручную начиная с 2027. Строка в ведомости подсвечивается зелёным 2 месяца после отметки, затем становится обычной; в колонке «Оплачено за» и на главной остаётся последний оплаченный год.</div>
+    </div>
+    </section>
+    </div>
+    <div class="ntv-contract-packages-full">
+      <div class="ntv-manual-pkg-block">
+        <div class="ntv-manual-pkg-head">
+          <span class="ntv-manual-pkg-title">Пакеты</span>
+          <em>автоматически определённые и добавленные вручную — полная ведомость по договору</em>
+        </div>
+        <div class="ntv-manual-pkg-add">
+          <select id="recordManualPackage" aria-label="Пакет из справочника"><option value="">Выберите пакет из справочника…</option></select>
+          <button id="recordManualPackageAdd" class="ntv-btn ntv-btn-ghost" type="button">＋ Добавить пакет</button>
+        </div>
+        <div id="recordManualPackagesList" class="ntv-manual-pkg-list"></div>
+        <div id="recordAutoPackages" class="ntv-manual-pkg-auto"></div>
+      </div>
+    </div>
+
+    <div class="ntv-contract-bottom">
+    <div class="ntv-contract-footer">
+      <div class="ntv-dialog-actions">
+        <button class="ntv-btn ntv-btn-ghost" type="button" data-close="recordDialog">Отмена</button>
+        <button id="recordSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Добавить договор</span></button>
+      </div>
+    </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="schedulerDialog" class="ntv-dialog ntv-dialog-wide ntv-dialog-sched">
+  <form id="schedulerForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">ПЛАНИРОВЩИК</div>
+        <h3>Задания по расписанию</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="schedulerDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ntv-field-hint" id="schedTzLabel" style="margin:0 0 4px;"></div>
+    <div class="ntv-table-wrap ntv-sched-table-wrap">
+      <table class="ntv-table ntv-table-compact ntv-sched-table">
+        <thead>
+          <tr>
+            <th>Имя</th>
+            <th>Время</th>
+            <th>Дни</th>
+            <th>Объект</th>
+            <th>Telegram</th>
+            <th>Вкл</th>
+            <th>Последний запуск</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="schedBody"></tbody>
+      </table>
+    </div>
+
+    <div class="ntv-sched-form">
+      <div class="ntv-sched-form-title" id="schedFormTitle">Новое задание</div>
+      <input type="hidden" id="schedEditId" />
+      <div class="ntv-form-row">
+        <div>
+          <label for="schedName">Название</label>
+          <input id="schedName" type="text" maxlength="80" placeholder="Например: Ежедневная проверка" autocomplete="off" />
+        </div>
+        <div>
+          <label for="schedTime">Время</label>
+          <input id="schedTime" type="time" value="09:00" />
+        </div>
+      </div>
+      <div class="ntv-form-row">
+        <div>
+          <label for="schedObject">Объект</label>
+          <select id="schedObject"><option value="">Все объекты</option></select>
+        </div>
+        <div>
+          <label>Дни недели</label>
+          <div class="ntv-days" id="schedDays">
+            <label><input type="checkbox" data-day="1" checked /> Пн</label>
+            <label><input type="checkbox" data-day="2" checked /> Вт</label>
+            <label><input type="checkbox" data-day="3" checked /> Ср</label>
+            <label><input type="checkbox" data-day="4" checked /> Чт</label>
+            <label><input type="checkbox" data-day="5" checked /> Пт</label>
+            <label><input type="checkbox" data-day="6" /> Сб</label>
+            <label><input type="checkbox" data-day="0" /> Вс</label>
+          </div>
+        </div>
+      </div>
+      <div class="ntv-sched-checks">
+        <label class="ntv-check"><input type="checkbox" id="schedTelegram" checked /> <span>Telegram при событиях</span></label>
+        <label class="ntv-check"><input type="checkbox" id="schedJobEnabled" checked /> <span>Включено</span></label>
+      </div>
+      <div class="ntv-dialog-actions">
+        <span id="schedMsg" class="ntv-inline-result"></span>
+        <span class="ntv-dialog-actions-spacer"></span>
+        <button id="schedCancelBtn" class="ntv-btn ntv-btn-ghost" type="button" hidden>Отмена</button>
+        <button id="schedSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Добавить задание</span></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="bulkMoveDialog" class="ntv-dialog">
+  <form id="bulkMoveForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">ПЕРЕМЕЩЕНИЕ</div>
+        <h3>Переместить выбранные договоры</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="bulkMoveDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="bulkMoveSummary" class="ntv-move-summary"></div>
+    <label for="bulkMoveTarget">В какой объект переместить</label>
+    <select id="bulkMoveTarget" required></select>
+    <div class="ntv-dialog-hint">Если такой договор уже есть в целевом объекте, он останется в исходном.</div>
+    <div class="ntv-dialog-actions">
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="bulkMoveDialog">Отмена</button>
+      <button id="bulkMoveSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Переместить</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="columnsDialog" class="ntv-dialog">
+  <form id="columnsForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">НАСТРОЙКА ТАБЛИЦЫ</div>
+        <h3>Показывать колонки</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="columnsDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ntv-columns-grid">
+      <div class="ntv-columns-group ntv-columns-group-wide">
+        <div class="ntv-columns-title">Объект</div>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="object" checked /> Объект <span>в сводной ведомости</span></label>
+      </div>
+      <div class="ntv-columns-group">
+        <div class="ntv-columns-title">Договор</div>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="label" checked /> Название договора</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="card" checked /> Карта</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="contract" checked /> Договор</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="lastname" checked /> ФИО</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="email" checked /> E-mail</label>
+      </div>
+      <div class="ntv-columns-group">
+        <div class="ntv-columns-title">Проверка</div>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="balance" checked /> Баланс</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="status" checked /> Статус</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="events" checked /> События</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="packages" checked /> Пакеты</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="smsInfo" checked /> SMS</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="checked" checked /> Проверено</label>
+      </div>
+      <div class="ntv-columns-group">
+        <div class="ntv-columns-title">Оплата</div>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="paidUntil" checked /> Оплачено за</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="plan" checked /> План на год</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="toPay" checked /> К оплате</label>
+        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="toPayRound" checked /> К оплате (округлено до сотни)</label>
+      </div>
+    </div>
+    <div class="ntv-dialog-hint">Настройка сохраняется для пользователя на сервере. Выбор строк, «№» и кнопки действий остаются всегда видимыми. Примечание скрывается вместе с «Название договора», ошибка проверки — вместе с «Проверено».</div>
+    <div class="ntv-dialog-actions">
+      <button id="columnsShowAllBtn" class="ntv-btn ntv-btn-ghost" type="button">Показать все</button>
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="columnsDialog">Отмена</button>
+      <button id="columnsSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Сохранить</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="exportDialog" class="ntv-dialog">
+  <form id="exportForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">ВЫГРУЗКА В EXCEL</div>
+        <h3>Что выгрузить в XLSX</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="exportDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ntv-export-options">
+      <label class="ntv-export-option">
+        <input type="radio" name="exportScope" value="screen" checked />
+        <span>
+          <strong>Что на экране</strong>
+          <small id="exportScreenHint"></small>
+        </span>
+      </label>
+      <label class="ntv-export-option">
+        <input type="radio" name="exportScope" value="all" />
+        <span>
+          <strong>Всё</strong>
+          <small id="exportAllHint"></small>
+        </span>
+      </label>
+    </div>
+    <div class="ntv-dialog-hint" id="exportColumnsHint"></div>
+    <div class="ntv-dialog-actions">
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="exportDialog">Отмена</button>
+      <button id="exportSubmitBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Выгрузить XLSX</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settingsDialog" class="ntv-dialog">
+  <form id="settingsForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">НАСТРОЙКИ</div>
+        <h3>Параметры портала</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="settingsDialog" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="ntv-settings-block">
+      <div>
+        <label for="schedTimezone">Часовой пояс расписания</label>
+        <input id="schedTimezone" type="text" maxlength="80" list="tzList" placeholder="Europe/Moscow" autocomplete="off" />
+        <datalist id="tzList">
+          <option value="Europe/Kaliningrad"></option>
+          <option value="Europe/Moscow"></option>
+          <option value="Europe/Samara"></option>
+          <option value="Asia/Yekaterinburg"></option>
+          <option value="Asia/Omsk"></option>
+          <option value="Asia/Krasnoyarsk"></option>
+          <option value="Asia/Irkutsk"></option>
+          <option value="Asia/Yakutsk"></option>
+          <option value="Asia/Vladivostok"></option>
+          <option value="Asia/Magadan"></option>
+          <option value="Asia/Kamchatka"></option>
+        </datalist>
+      </div>
+      <div>
+        <label for="warnDays">Предупреждать о сроке за N дней</label>
+        <input id="warnDays" type="number" min="0" max="365" step="1" />
+        <div class="ntv-field-hint">0 — показывать только уже истёкшие сроки.</div>
+      </div>
+      <div>
+        <label for="checkDelaySec">Пауза между запросами к НТВ-ПЛЮС, сек</label>
+        <input id="checkDelaySec" type="number" min="0" max="600" step="1" />
+        <div class="ntv-field-hint">Рекомендуется 10 секунд и больше.</div>
+      </div>
+    </div>
+
+    <div class="ntv-settings-block ntv-settings-color">
+      <div class="ntv-color-row">
+        <div>
+          <label for="accentColor">Цвет портала</label>
+          <div class="ntv-field-hint">Кнопки, ссылки, акценты и рамки. По умолчанию красный. Настройка сохраняется на сервере для всех пользователей.</div>
+        </div>
+        <div class="ntv-color-ctrl">
+          <input id="accentColor" type="color" value="#d92d4b" title="Выбрать цвет" />
+          <div class="ntv-color-presets" id="accentPresets">
+            <button type="button" class="ntv-swatch" data-color="#d92d4b" style="background:#d92d4b" title="Красный (по умолчанию)"></button>
+            <button type="button" class="ntv-swatch" data-color="#1f6feb" style="background:#1f6feb" title="Синий"></button>
+            <button type="button" class="ntv-swatch" data-color="#0f766e" style="background:#0f766e" title="Бирюзовый"></button>
+            <button type="button" class="ntv-swatch" data-color="#6d28d9" style="background:#6d28d9" title="Фиолетовый"></button>
+            <button type="button" class="ntv-swatch" data-color="#b45309" style="background:#b45309" title="Янтарный"></button>
+            <button type="button" class="ntv-swatch" data-color="#15803d" style="background:#15803d" title="Зелёный"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ntv-dialog-actions">
+      <span id="settingsMsg" class="ntv-inline-result"></span>
+      <span class="ntv-dialog-actions-spacer"></span>
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="settingsDialog">Отмена</button>
+      <button id="settingsSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Сохранить настройки</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="moveDialog" class="ntv-dialog">
+  <form id="moveForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">ПЕРЕМЕЩЕНИЕ</div>
+        <h3>Переместить договор</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="moveDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <input type="hidden" id="moveSourceObjectId" />
+    <input type="hidden" id="moveRecordId" />
+    <div id="moveSummary" class="ntv-move-summary"></div>
+    <label for="moveTarget">В какой объект переместить</label>
+    <select id="moveTarget" required></select>
+    <div class="ntv-dialog-hint">Название договора, примечание, план на год, результат проверки и события сохранятся.</div>
+    <div class="ntv-dialog-actions">
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="moveDialog">Отмена</button>
+      <button id="moveSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Переместить</span></button>
+    </div>
+  </form>
+</dialog>
+
+  <div id="ntvConsoleBox" class="ntv-console-window" hidden role="dialog" aria-label="Консоль выполнения НТВ-ПЛЮС">
+    <div class="ntv-console-hd" id="ntvConsoleDrag">
+      <span class="ntv-console-dot" id="ntvConsoleDot"></span>
+      <b>Консоль выполнения НТВ-ПЛЮС</b>
+      <span class="ntv-console-status" id="ntvConsoleStatus"></span>
+      <div class="ntv-console-actions">
+        <button type="button" class="ntv-con-btn" id="ntvConsoleRefresh" title="Обновить сейчас">↻</button>
+        <button type="button" class="ntv-con-btn" id="ntvConsoleCopy" title="Скопировать лог">Копировать</button>
+        <button type="button" class="ntv-con-btn" id="ntvConsoleClear" title="Очистить консоль">Очистить</button>
+        <button type="button" class="ntv-con-btn" id="ntvConsoleMin" title="Свернуть окно">—</button>
+        <button type="button" class="ntv-con-btn ntv-con-close" id="ntvConsoleClose" title="Закрыть консоль">✕</button>
+      </div>
+    </div>
+    <div class="ntv-console-log" id="ntvConsoleLog"></div>
+    <span class="ntv-console-grip" id="ntvConsoleGrip" title="Потяните для изменения размера"></span>
+  </div>
+</section>
+
+<div id="toast" class="ntv-toast" role="status" aria-live="polite" hidden></div>
+<script src="__NTVPLUS_BASE__/Sortable.min.js?v=110" defer></script>
+<script src="__NTVPLUS_BASE__/app.js?v=110" defer></script>
+<script src="__NTVPLUS_BASE__/console.js?v=110" defer></script>

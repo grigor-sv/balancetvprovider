@@ -1,0 +1,140 @@
+:root{--bg:#f3f6f8;--bg2:#f6f8fb;--card:#fff;--text:#10212b;--muted:#5c6d78;--border:#d9e3e7;--accent:#d92d4b;--accentSoft:#fdebed;--btnBg:#fff;--btnHover:#f6f8fb}
+html[data-theme="dark"]{--bg:#0d1b22;--bg2:#12252e;--card:#152b35;--text:#e8f2f4;--muted:#9fb3bc;--border:#2a4550;--accent:#ff6b82;--accentSoft:rgba(255,107,130,.13);--btnBg:#152b35;--btnHover:#1b3540}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{background:var(--bg);color:var(--text);font:13px/1.45 "Segoe UI",Tahoma,Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1680px;margin:0 auto;padding:14px 18px 30px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:12px;box-shadow:0 2px 10px rgba(23,32,51,.045)}
+.brand{display:flex;align-items:center;gap:10px}.brand-logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;letter-spacing:-.04em;object-fit:cover;flex:0 0 34px}
+.brand h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.brand .sub{font-size:10.5px;color:var(--muted)}
+.gsv-mark{display:inline-flex;align-items:center;height:auto;padding:0;border:0;border-radius:0;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--muted);background:transparent;text-decoration:none;line-height:1}
+.gsv-mark:hover{color:var(--accent);background:transparent;text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 11px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:500 12px "Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--btnHover);text-decoration:none}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:min(380px,100%);padding:24px;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 34px rgba(15,23,42,.1)}
+.login-card h1{margin:0 0 4px;font-size:20px}.login-card p{margin:0 0 16px;color:var(--muted);font-size:12px}
+.login-card label{display:block;font-size:11px;color:var(--muted);margin:10px 0 4px}
+.login-card input{width:100%;height:36px;padding:0 10px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:13px inherit}
+.login-card .btn{width:100%;height:36px;margin-top:16px}.login-err{padding:8px 10px;margin-bottom:8px;border:1px solid #f1c6c9;border-radius:7px;background:#fdf1f2;color:#b3262b;font-size:12px}
+
+/* ===== Меню-подменю (группировка разделов портала) ===== */
+.ntv-dd{position:relative;display:inline-block}
+.ntv-dd>summary{list-style:none;user-select:none}
+.ntv-dd>summary::-webkit-details-marker{display:none}
+.ntv-dd>summary::marker{content:""}
+.ntv-dd[open]>summary{background:var(--btnHover);border-color:var(--accent);color:var(--accent)}
+.ntv-dd-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:9500;min-width:245px;padding:6px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 14px 38px rgba(10,30,42,.18)}
+html[data-theme="dark"] .ntv-dd-menu{box-shadow:0 16px 42px rgba(0,0,0,.5)}
+.ntv-dd-item{display:flex;align-items:center;gap:8px;width:100%;height:34px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--text);font:500 12.5px "Segoe UI",Tahoma,Arial,sans-serif;text-align:left;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ntv-dd-item:hover{background:var(--accentSoft);color:var(--accent);text-decoration:none}
+.ntv-view-count{margin-left:8px;color:var(--muted);font-size:12px;font-weight:400}
+
+/* ===== Выбор цвета портала ===== */
+.ntv-color-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.ntv-color-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ntv-color-ctrl input[type="color"]{width:44px;height:34px;padding:2px;border:1px solid var(--border);border-radius:7px;background:var(--card);cursor:pointer}
+.ntv-color-presets{display:flex;gap:6px;align-items:center}
+.ntv-swatch{width:24px;height:24px;padding:0;border:2px solid #fff;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #cfd8df}
+.ntv-swatch:hover{transform:scale(1.1)}
+
+/* ===== Подвал: by GSV ===== */
+.site-footer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:26px;padding:14px 10px 4px;color:var(--muted);font-size:11.5px;border-top:1px solid var(--border);text-align:center}
+.site-footer a{color:var(--accent);font-weight:600}
+.site-footer-sep{opacity:.5}
+
+/* ===== Новые страницы (Telegram, Справка) ===== */
+.ntv-info-page{padding:4px 0 10px}
+.ntv-info-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:12px;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px}
+.ntv-info-hdr h2{margin:0;font-size:17px}
+.ntv-info-card{padding:18px 20px;margin-bottom:14px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.ntv-info-card h3{margin:0 0 10px;font-size:15px;color:var(--text)}
+.ntv-info-card p,.ntv-info-card li{font-size:13px;line-height:1.6;color:var(--text)}
+.ntv-info-card .ntv-field-hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+.ntv-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ntv-form-grid label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.ntv-form-grid input[type="text"],.ntv-form-grid input[type="password"]{width:100%;height:36px;padding:0 10px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:13px inherit}
+.ntv-form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ntv-info-ok{color:#157347;font-size:12.5px;font-weight:600}
+.ntv-info-err{color:#b42318;font-size:12.5px;font-weight:600}
+html[data-theme="dark"] .ntv-info-ok{color:#56d39a}
+html[data-theme="dark"] .ntv-info-err{color:#ff7b72}
+.ntv-help-toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ntv-help-toc a{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;background:var(--card)}
+.ntv-help-toc a:hover{background:var(--accentSoft);border-color:var(--accent);text-decoration:none}
+.ntv-help-about{background:linear-gradient(135deg,var(--accentSoft),var(--card) 65%);border-color:var(--accent)}
+.ntv-help-about a{font-weight:600}
+.ntv-help-about .about-sign{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* ===== Шапка портала: одна строка (изолированные классы, не зависят от старых стилей) ===== */
+.ntv-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:9px 16px;margin-bottom:12px;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:12px;box-shadow:0 2px 10px rgba(23,32,51,.045)}
+body:not(.login-body) .container a.ntv-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;color:inherit;text-decoration:none}
+body:not(.login-body) .container a.ntv-brand:hover{text-decoration:none}
+.ntv-brand-logo{width:36px;height:36px;border-radius:9px;object-fit:cover;flex:0 0 36px;display:block}
+.ntv-brand-line{display:flex;align-items:baseline;gap:9px;min-width:0;white-space:nowrap;overflow:hidden}
+.ntv-brand-title{font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--text);line-height:1.2;flex:0 0 auto}
+.ntv-brand-dot{color:var(--muted);opacity:.6;flex:0 0 auto}
+.ntv-brand-sub{font-size:11.5px;color:var(--muted);line-height:1.2;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body:not(.login-body) .container a.gsv-mark{display:inline-flex;align-items:center;height:auto;padding:0;border:0;border-radius:0;font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--muted);background:transparent;text-decoration:none;line-height:1;flex:0 0 auto}
+body:not(.login-body) .container a.gsv-mark:hover{color:var(--accent);background:transparent;text-decoration:none}
+.ntv-top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;font-size:12px;color:var(--muted)}
+.ntv-user{font-weight:500;color:var(--muted);margin-right:2px}
+.ntv-topbar .btn{height:32px;padding:0 12px;border-radius:8px;font-size:12px;font-weight:500}
+.ntv-topbar .btn.primary{font-weight:700}
+@media(max-width:1180px){.ntv-brand-sub,.ntv-brand-dot{display:none}}
+@media(max-width:720px){.ntv-topbar{flex-wrap:wrap;gap:8px}.ntv-top-actions{width:100%;justify-content:flex-end}}
+
+/* ===== Telegram: список получателей ===== */
+.tg-recipients-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
+.tg-recipients-head h4{margin:0 0 3px;font-size:13.5px;color:var(--text)}
+.tg-recipients{display:flex;flex-direction:column;gap:8px}
+.tg-recipient-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,1.3fr) 36px;gap:8px;align-items:center}
+.tg-recipient-row input{width:100%;height:36px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font:13px "Segoe UI",Tahoma,Arial,sans-serif}
+.tg-recipient-row input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft)}
+.tg-recipient-remove{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.tg-recipient-remove:hover{color:#b42318;border-color:#b42318;background:#fdeceb}
+html[data-theme="dark"] .tg-recipient-remove:hover{background:rgba(255,123,114,.12)}
+@media(max-width:640px){.tg-recipient-row{grid-template-columns:1fr 1fr 36px}}
+
+/* ===== Кружок выбора цвета портала в шапке (как на платформе) ===== */
+.ntv-color-dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.12);flex:0 0 22px;transition:transform .12s ease}
+.ntv-color-dot:hover{transform:scale(1.1)}
+.ntv-color-pop{position:absolute;right:24px;top:62px;z-index:9600;width:222px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 38px rgba(10,30,42,.18)}
+html[data-theme="dark"] .ntv-color-pop{box-shadow:0 16px 42px rgba(0,0,0,.5)}
+.ntv-color-pop-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px}
+.ntv-color-pop-presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.ntv-pop-swatch{width:24px;height:24px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;box-shadow:0 0 0 1px #cfd8df}
+.ntv-pop-swatch:hover{transform:scale(1.1)}
+.ntv-pop-swatch.is-active{box-shadow:0 0 0 2px var(--accent)}
+.ntv-color-pop-custom{display:flex;align-items:center;gap:8px}
+.ntv-color-pop-custom input[type="color"]{width:38px;height:30px;padding:2px;border:1px solid var(--border);border-radius:7px;background:var(--card);cursor:pointer}
+.ntv-color-pop-custom .btn{flex:1}
+@media(max-width:720px){.ntv-color-pop{right:10px;top:105px}}
+body.ntv-nonadmin .ntv-admin-only{display:none !important}
+
+/* ===== Пользователи и права ===== */
+.users-list{display:flex;flex-direction:column;gap:14px}
+.user-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.user-card-title{margin:0 0 2px;font-size:15px}
+.user-card-grid{margin-bottom:4px}
+.user-card select{width:100%;height:36px;padding:0 8px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text);font:13px "Segoe UI",Tahoma,Arial,sans-serif}
+.user-card .ntv-form-grid input[type="text"],.user-card .ntv-form-grid input[type="password"]{height:36px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--text)}
+.user-access{margin:12px 0 14px;display:flex;flex-direction:column;gap:8px}
+.user-scope-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.user-scope-label{font-weight:600;font-size:12px;color:var(--muted)}
+.user-objects{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 12px;border:1px dashed var(--border);border-radius:9px}
+.user-objects:has(input:disabled){opacity:.55}
+.user-obj-check{font-size:12.5px}
+.user-delete{color:#b42318;border-color:#f1c6c9}
+
+/* ===== Единая строка: заголовок + меню + учётка ===== */
+body .ntv-hdr{flex-wrap:nowrap !important;gap:10px;min-height:52px}
+body .ntv-hdr h2{flex:0 0 auto;white-space:nowrap;margin:0}
+body .ntv-hdr .ntv-hdr-actions{flex-wrap:nowrap !important;min-width:0;justify-content:flex-end;gap:8px}
+body .ntv-hdr .ntv-hdr-actions .ntv-hdr-group{flex-wrap:nowrap !important;flex:0 0 auto}
+body .ntv-hdr .ntv-hdr-group .btn,body .ntv-hdr .ntv-hdr-group .ntv-dd{flex:0 0 auto}
+.ntv-hdr-actions .ntv-top-actions{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;font-size:12px;color:var(--muted);margin-left:2px;padding-left:10px;border-left:1px solid var(--border)}
+.ntv-hdr-actions .ntv-top-actions .btn{height:32px;padding:0 10px;font-size:12px}
+@media(max-width:1560px){body .ntv-hdr h2{font-size:15px}body .ntv-hdr h2 img{width:20px !important;height:20px !important}}
+@media(max-width:1440px){.ntv-hdr-actions .ntv-user{display:none}}
+@media(max-width:1280px){body .ntv-hdr .ntv-hdr-actions .ntv-search-wrap{display:none}}

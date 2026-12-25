@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071c25"/>
+      <stop offset="0.55" stop-color="#0d3340"/>
+      <stop offset="1" stop-color="#134b54"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="88%" cy="8%" r="55%">
+      <stop offset="0" stop-color="#d92d4b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d92d4b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="58%" cy="115%" r="55%">
+      <stop offset="0" stop-color="#1aa89b" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#1aa89b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="520" rx="28" fill="url(#bg)"/>
+  <rect width="1600" height="520" rx="28" fill="url(#glow1)"/>
+  <rect width="1600" height="520" rx="28" fill="url(#glow2)"/>
+  <g transform="translate(72,72)">
+    <rect x="0" y="0" width="64" height="64" rx="16" fill="#d71920"/>
+    <text x="32" y="43" text-anchor="middle" font-size="23" font-weight="800" fill="#fff">НТВ</text>
+    <text x="84" y="27" font-size="17" font-weight="700" fill="#9fd8dc" letter-spacing="2">АВТОНОМНЫЙ ПРОДУКТ</text>
+    <text x="84" y="58" font-size="18" fill="#d7eef0">BalanceTVProvider 1.0.0</text>
+  </g>
+  <text x="72" y="232" font-size="58" font-weight="800" fill="#ffffff" letter-spacing="-1.5">Договоры НТВ-ПЛЮС</text>
+  <text x="72" y="300" font-size="58" font-weight="800" fill="#ffffff" letter-spacing="-1.5">в одной живой таблице</text>
+  <text x="76" y="356" font-size="23" fill="#bfe1e4">Без ежедневных заходов в личный кабинет. Без ручного копирования.</text>
+  <text x="76" y="392" font-size="23" fill="#bfe1e4">Проверка баланса по публичной форме, история, планировщик и XLSX.</text>
+  <g transform="translate(1050,112)" filter="url(#soft)">
+    <rect width="470" height="300" rx="20" fill="#ffffff" fill-opacity="0.97"/>
+    <rect x="0" y="0" width="470" height="56" rx="20" fill="#f4f8fa"/>
+    <rect x="0" y="36" width="470" height="20" fill="#f4f8fa"/>
+    <circle cx="28" cy="28" r="6" fill="#e04b5d"/>
+    <circle cx="49" cy="28" r="6" fill="#e8b04c"/>
+    <circle cx="70" cy="28" r="6" fill="#3fbf8f"/>
+    <text x="92" y="34" font-size="15" font-weight="700" fill="#103846">Ведомость · Офис (8)</text>
+    <g font-size="12" fill="#5c6d78">
+      <rect x="22" y="76" width="426" height="32" rx="7" fill="#eef4f6"/>
+      <text x="34" y="97" font-weight="700">№</text><text x="64" y="97" font-weight="700">Договор</text><text x="212" y="97" font-weight="700">ФИО</text><text x="320" y="97" font-weight="700">Баланс</text><text x="392" y="97" font-weight="700">К оплате</text>
+    </g>
+    <g font-size="12.5" fill="#17313c">
+      <rect x="22" y="110" width="426" height="4" rx="2" fill="#e8eff2"/>
+      <text x="34" y="140" font-size="11" fill="#7b8b94">1</text><text x="64" y="140" font-weight="600">03 (Кабинет)-1</text><text x="212" y="140">Григорьев</text><text x="320" y="140" font-weight="600">0,80 ₽</text><text x="392" y="140" font-weight="700" fill="#0f766e">4 800 ₽</text>
+      <rect x="22" y="156" width="426" height="1" fill="#e8eff2"/>
+      <text x="34" y="184" font-size="11" fill="#7b8b94">2</text><text x="64" y="184" font-weight="600">03 (Ком.отдыха) - 2</text><text x="212" y="184">Григорьев</text><text x="320" y="184" font-weight="600">118,98 ₽</text><text x="392" y="184" font-weight="700" fill="#0f766e">4 700 ₽</text>
+      <rect x="22" y="200" width="426" height="1" fill="#e8eff2"/>
+      <text x="34" y="228" font-size="11" fill="#7b8b94">3</text><text x="64" y="228" font-weight="600">VIP_ZAL_1</text><text x="212" y="228">смирнов</text><text x="320" y="228" font-weight="600">12,77 ₽</text><text x="392" y="228" font-weight="700" fill="#b42318">18 500 ₽</text>
+      <rect x="22" y="244" width="426" height="1" fill="#e8eff2"/>
+      <text x="34" y="272" font-size="11" fill="#7b8b94">4</text><text x="64" y="272" font-weight="600">VIP_ZAL_2</text><text x="212" y="272">Григорьев</text><text x="320" y="272" font-weight="600">5 606,72 ₽</text><text x="392" y="272" font-weight="700" fill="#b42318">7 700 ₽</text>
+    </g>
+  </g>
+  <g transform="translate(76,452)">
+    <rect width="250" height="40" rx="20" fill="#ffffff" fill-opacity="0.1"/>
+    <circle cx="24" cy="20" r="5" fill="#56d39a"/>
+    <text x="40" y="25" font-size="14" fill="#e4f4f6">Публичная форма вместо ЛК</text>
+    <rect x="266" width="250" height="40" rx="20" fill="#ffffff" fill-opacity="0.1"/>
+    <circle cx="290" cy="20" r="5" fill="#ff8fa3"/>
+    <text x="306" y="25" font-size="14" fill="#e4f4f6">Очередь и задержки</text>
+    <rect x="532" width="250" height="40" rx="20" fill="#ffffff" fill-opacity="0.1"/>
+    <circle cx="556" cy="20" r="5" fill="#ffd08a"/>
+    <text x="572" y="25" font-size="14" fill="#e4f4f6">История и XLSX</text>
+  </g>
+</svg>

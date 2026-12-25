@@ -1,0 +1,1207 @@
+/* Единая оболочка портала: формы, карточки, диалоги, таблицы, шапка. */
+:root {
+  --rb-font: "Segoe UI Variable Text", "Segoe UI Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --rb-display: "Segoe UI Variable Display", "Segoe UI Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --rb-radius: 16px;
+  --rb-radius-md: 12px;
+  --rb-radius-sm: 9px;
+  --rb-shadow: 0 22px 55px rgba(15, 23, 42, 0.16), 0 2px 10px rgba(15, 23, 42, 0.07);
+  --rb-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --rb-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.11);
+  --rb-ring: color-mix(in srgb, var(--accent) 17%, transparent);
+}
+html[data-theme="dark"] {
+  --rb-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.32);
+  --rb-shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --rb-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --rb-ring: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+
+/* ── Header / shell ─────────────────────────────────────────────────── */
+body .header {
+  border: 1px solid var(--border) !important;
+  border-top: 3px solid var(--accent) !important;
+  border-radius: var(--rb-radius) !important;
+  margin-top: 10px;
+  background: color-mix(in srgb, var(--card) 94%, transparent) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="dark"] body .header {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32) !important;
+}
+body .login-header {
+  border: 1px solid var(--border) !important;
+  border-top: 3px solid var(--accent) !important;
+  border-radius: 0 0 var(--rb-radius) var(--rb-radius) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+  background: color-mix(in srgb, var(--card) 94%, transparent) !important;
+}
+body .brand .h1,
+body .brand-link .h1,
+body .login-header .h1 {
+  font-family: var(--rb-display) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--text) !important;
+}
+body .brand-dept {
+  font-family: var(--rb-font) !important;
+  font-weight: 700 !important;
+  color: var(--muted) !important;
+  letter-spacing: 0.015em !important;
+}
+body .brand-dept-line {
+  background: var(--accent) !important;
+  width: 46px;
+  height: 3px;
+  border-radius: 3px;
+}
+body .header .nav-portal-btn,
+body .header .nav-action-btn,
+body .header .nav-dd-btn {
+  border-radius: var(--rb-radius-sm);
+  font-weight: 400;
+}
+body .header .nav-dd-menu {
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--rb-shadow-soft);
+  padding: 6px;
+}
+body .header .nav-dd-item {
+  border-radius: 8px;
+}
+body .header .nav-dd-item:hover,
+body .header .nav-dd-item.active {
+  border-radius: 8px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+body .container .btn,
+body .login-body .btn {
+  border-radius: 10px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+body .container .btn:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+}
+html[data-theme="dark"] body .container .btn:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+body .container .btn.primary,
+body .login-body .btn.primary {
+  background: var(--accent) !important;
+  color: var(--accentText, #ffffff) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+body .container .btn.primary:hover,
+body .login-body .btn.primary:hover {
+  background: var(--accentHover) !important;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+body .container .btn.primary:disabled,
+body .container .btn:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+body .btn.compact,
+body .container .btn.compact {
+  border-radius: 8px;
+}
+body .container .btn.danger,
+body .login-body .btn.danger {
+  background-color: var(--danger);
+  color: #fff;
+}
+
+/* ── Form controls ───────────────────────────────────────────────────── */
+body:not(.login-body) .container input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+body:not(.login-body) .container select,
+body:not(.login-body) .container textarea,
+body .login-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="hidden"]) {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--btnBg);
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+body:not(.login-body) .container input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"])::placeholder,
+body:not(.login-body) .container textarea::placeholder,
+body .login-card input::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+body:not(.login-body) .container input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):focus,
+body:not(.login-body) .container select:focus,
+body:not(.login-body) .container textarea:focus,
+body .login-card input:not([type="checkbox"]):not([type="radio"]):focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--rb-ring) !important;
+  outline: none !important;
+}
+body input[type="checkbox"],
+body input[type="radio"] {
+  accent-color: var(--accent);
+}
+body:not(.login-body) .container label,
+body .login-card label {
+  color: var(--muted);
+  font-weight: 600;
+}
+body:not(.login-body) .container input:disabled,
+body:not(.login-body) .container select:disabled,
+body:not(.login-body) .container textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ── Cards / panels ──────────────────────────────────────────────────── */
+body .container .card,
+body .container .vm-card,
+body .container .panel,
+body .container .ntv-panel,
+body .container .section-card,
+body .container .box-card,
+body .container .card-box {
+  border-radius: var(--rb-radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--rb-shadow-soft);
+}
+body .container .card .title,
+body .container .card > .title:first-child,
+body .container .vm-card > .hd:first-child {
+  border-radius: var(--rb-radius) var(--rb-radius) 0 0;
+}
+body .container .card .title {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+body .container .card .title h2,
+body .container .vm-card .hd h2,
+body .container .vm-card .hd h3 {
+  font-family: var(--rb-display);
+  letter-spacing: -0.02em;
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────── */
+body .container .table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--rb-radius-md);
+  overflow: hidden;
+  background: var(--card);
+}
+body .container .table thead th {
+  background: var(--bg2) !important;
+  color: var(--muted) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body .container .table td {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 9px 12px;
+}
+body .container .table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ── Dialogs / modals ────────────────────────────────────────────────── */
+body dialog {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--rb-shadow);
+}
+body dialog::backdrop {
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(4px);
+}
+body .container .modal-content,
+body .container .modal-card,
+body .container .vm-modal,
+body .container .modal-box {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--rb-shadow);
+}
+body .container .modal-overlay,
+body .container .modal-backdrop,
+body .container .vm-modal-backdrop {
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Scrollbars ──────────────────────────────────────────────────────── */
+body *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+body *::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 34%, transparent);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+body *::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 52%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+body *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ── Admin groups modal (rebranded form) ─────────────────────────────── */
+.gm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(7px);
+}
+.gm-card {
+  display: flex;
+  flex-direction: column;
+  width: 1080px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--rb-radius);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--rb-shadow);
+}
+.gm-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.gm-head-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--accentSoft);
+  color: var(--accent);
+  font-size: 18px;
+}
+.gm-head-text {
+  min-width: 0;
+}
+.gm-eyebrow {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gm-title {
+  margin: 0;
+  font-family: var(--rb-display);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.gm-close {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg2);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+.gm-close:hover {
+  color: var(--text);
+  border-color: var(--border2);
+}
+.gm-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+}
+.gm-body {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.gm-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  overflow: auto;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+}
+.gm-side label {
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gm-side input:not([type="color"]),
+.gm-side textarea {
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.gm-side input[type="color"] {
+  width: 44px;
+  height: 32px;
+  margin-top: 6px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.gm-side .gm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.gm-side .gm-grid > div:last-child {
+  grid-column: span 2;
+}
+.gm-note {
+  display: flex;
+  gap: 8px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.gm-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 20px 0;
+  overflow: hidden;
+}
+.gm-main-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.gm-main-head h4 {
+  margin: 0;
+  font-family: var(--rb-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gm-tools {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.gm-tools .btn {
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+.gm-main .perm-note {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg2);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.gm-main .perm-tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 14px;
+}
+.gm-main .perm-portal-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 11px;
+  background: var(--card);
+  margin-bottom: 9px;
+}
+.gm-main .perm-portal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.gm-main .perm-portal-title {
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--text);
+}
+.gm-main .perm-portal-title small {
+  margin-left: 6px;
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+}
+.gm-main .perm-view-btn {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.gm-main .perm-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.gm-main .perm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.gm-main .perm-row-entry {
+  font-weight: 600;
+}
+.gm-main .perm-row input {
+  flex: 0 0 auto;
+  margin: 0;
+  width: 14px;
+  height: 14px;
+}
+.gm-main .perm-key {
+  flex: 0 0 160px;
+  color: var(--muted);
+  font-size: 10px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.gm-main .perm-desc {
+  line-height: 1.25;
+}
+.gm-main .perm-children {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 8px;
+  border-left: 2px solid var(--border);
+}
+.gm-main .perm-portal-child {
+  padding: 8px 9px;
+  background: var(--bg2);
+  border-color: var(--border);
+  margin-bottom: 0;
+}
+.gm-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.gm-foot-hint {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.gm-foot-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.gm-foot-actions .btn {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+@media (max-width: 780px) {
+  .gm-body { grid-template-columns: 1fr; }
+  .gm-side { border-right: 0; border-bottom: 1px solid var(--border); }
+  .gm-main { padding: 16px 14px 0; }
+  .gm-card { max-height: calc(100vh - 20px); }
+}
+
+/* ── Единый акцент на всех порталах ──────────────────────────────────── */
+body:not(.login-body) .container a:not(.btn):not(.brand-link):not(.portal-tile):not(.portal-item):not(.nav-dd-item):not(.platform-chrome-dd-item):not(.unplaced-item):not(.header *):not(.topbar *) {
+  color: var(--accent) !important;
+}
+body .container .header .logo {
+  background: var(--accent) !important;
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--accent) 26%, transparent) !important;
+}
+/* NTV+ — фирменная тёмная/красная палитра подчиняется выбранному цвету */
+body .container .ntv-app {
+  --ntv-crimson: var(--accent) !important;
+  --ntv-crimson-soft: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  --ntv-teal: var(--accent) !important;
+  --ntv-teal-dark: var(--accentHover) !important;
+  --ntv-teal-soft: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  --ntv-teal-line: color-mix(in srgb, var(--accent) 30%, transparent) !important;
+  --ntv-ink: color-mix(in srgb, var(--accent) 30%, #0f172a) !important;
+  --ntv-ink-2: color-mix(in srgb, var(--accent) 40%, #0f172a) !important;
+}
+body .container .ntv-hdr,
+body .container .ntv-app .ntv-hdr {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 28%, #0f172a) 0%, color-mix(in srgb, var(--accent) 42%, #0f172a) 100%) !important;
+}
+body .container .ntv-filter-btn.is-active {
+  color: #fff !important;
+}
+body .container .ntv-service-btn.is-active,
+body .container .ntv-viewline h3,
+body .container .ntv-count,
+body .container .ntv-packages-directory .ntv-sort-btn.is-active {
+  color: var(--accent) !important;
+}
+
+/* ── Единый стиль всех таблиц и ведомостей (эталон VM-ADM) ───────────── */
+body:not(.login-body) table:not([role="presentation"]) {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  background: var(--card) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > thead > tr > th,
+body:not(.login-body) table:not([role="presentation"]) > thead > tr > td {
+  padding: 5px 8px !important;
+  background: var(--bg2) !important;
+  color: var(--muted) !important;
+  border: 0 !important;
+  border-right: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  vertical-align: middle !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr > td,
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr > th,
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr > td,
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr > th {
+  padding: 5px 8px !important;
+  border: 0 !important;
+  border-right: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  vertical-align: middle !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr:last-child > td,
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr:last-child > th {
+  border-bottom: 0 !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr:first-child > td,
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr:first-child > th {
+  border-top: 1px solid var(--border) !important;
+  background: var(--bg2) !important;
+  font-weight: 700 !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr:last-child > td,
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr:last-child > th {
+  border-bottom: 0 !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > thead > tr > th:last-child,
+body:not(.login-body) table:not([role="presentation"]) > thead > tr > td:last-child,
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr > td:last-child,
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr > th:last-child,
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr > td:last-child,
+body:not(.login-body) table:not([role="presentation"]) > tfoot > tr > th:last-child {
+  border-right: 0 !important;
+}
+body:not(.login-body) table:not([role="presentation"]) > tbody > tr:hover > td {
+  background-color: color-mix(in srgb, var(--text) 4%, transparent) !important;
+}
+
+/* Единая кнопка «В ЦЕНТР ПЛАТФОРМЫ» на платформе и всех порталах */
+body .platform-home-btn,
+body .container .platform-home-btn,
+body .header .platform-home-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 10px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: var(--btnBg) !important;
+  color: var(--text) !important;
+  font-family: var(--rb-font) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body .platform-home-btn:hover {
+  background: var(--btnHover) !important;
+  border-color: var(--border2) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.platform-home-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Шапка/меню портала не уезжает при прокрутке — на всех порталах */
+body:not(.login-body) .header,
+body:not(.login-body) .topbar,
+body:not(.login-body) header.header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 12000 !important;
+  background: var(--card) !important;
+}
+
+/* Все кнопки в меню/шапке на всех порталах — чёрный (тёмный) текст */
+html:not([data-theme="dark"]) body:not(.login-body) .header .btn,
+html:not([data-theme="dark"]) body:not(.login-body) .header .nav a,
+html:not([data-theme="dark"]) body:not(.login-body) .header .nav button,
+html:not([data-theme="dark"]) body:not(.login-body) .header .nav-dd-btn,
+html:not([data-theme="dark"]) body:not(.login-body) .header .nav-dd-btn.primary,
+html:not([data-theme="dark"]) body:not(.login-body) .nav-dd-btn.primary,
+html:not([data-theme="dark"]) body:not(.login-body) .header .nav-dd-item,
+html:not([data-theme="dark"]) body:not(.login-body) .topbar .btn,
+html:not([data-theme="dark"]) body:not(.login-body) .topbar a,
+html:not([data-theme="dark"]) body:not(.login-body) .topbar button,
+html:not([data-theme="dark"]) body:not(.login-body) .nav-dd-btn,
+html:not([data-theme="dark"]) body:not(.login-body) .nav-dd-item,
+html:not([data-theme="dark"]) body:not(.login-body) .platform-chrome-dd-btn,
+html:not([data-theme="dark"]) body:not(.login-body) .platform-home-btn,
+html:not([data-theme="dark"]) body:not(.login-body) .nav-portal-btn {
+  color: #000 !important;
+}
+html[data-theme="dark"] body:not(.login-body) .header .btn,
+html[data-theme="dark"] body:not(.login-body) .header .nav a,
+html[data-theme="dark"] body:not(.login-body) .header .nav button,
+html[data-theme="dark"] body:not(.login-body) .header .nav-dd-btn,
+html[data-theme="dark"] body:not(.login-body) .header .nav-dd-btn.primary,
+html[data-theme="dark"] body:not(.login-body) .nav-dd-btn.primary,
+html[data-theme="dark"] body:not(.login-body) .header .nav-dd-item,
+html[data-theme="dark"] body:not(.login-body) .topbar .btn,
+html[data-theme="dark"] body:not(.login-body) .topbar a,
+html[data-theme="dark"] body:not(.login-body) .topbar button,
+html[data-theme="dark"] body:not(.login-body) .nav-dd-btn,
+html[data-theme="dark"] body:not(.login-body) .nav-dd-item,
+html[data-theme="dark"] body:not(.login-body) .platform-chrome-dd-btn,
+html[data-theme="dark"] body:not(.login-body) .platform-home-btn,
+html[data-theme="dark"] body:not(.login-body) .nav-portal-btn {
+  color: var(--text) !important;
+}
+
+/* Меню/шапка: кнопки как обычные нейтральные — без цветной заливки, теней и подсветки */
+body:not(.login-body) .header .btn,
+body:not(.login-body) .header .nav a,
+body:not(.login-body) .header .nav button,
+body:not(.login-body) .header .nav-dd-btn,
+body:not(.login-body) .header .nav-dd-item,
+body:not(.login-body) .topbar .btn,
+body:not(.login-body) .topbar a,
+body:not(.login-body) .topbar button,
+body:not(.login-body) .nav-dd-btn,
+body:not(.login-body) .nav-dd-item,
+body:not(.login-body) .platform-chrome-dd-btn,
+body:not(.login-body) .platform-home-btn,
+body:not(.login-body) .nav-portal-btn {
+  background: var(--card) !important;
+  background-image: none !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+body:not(.login-body) .header .btn:hover,
+body:not(.login-body) .header .btn:focus,
+body:not(.login-body) .header .btn:active,
+body:not(.login-body) .header .btn.primary,
+body:not(.login-body) .header .btn.primary:hover,
+body:not(.login-body) .header .nav a:hover,
+body:not(.login-body) .header .nav a:focus,
+body:not(.login-body) .header .nav a.active,
+body:not(.login-body) .header .nav button:hover,
+body:not(.login-body) .header .nav button:focus,
+body:not(.login-body) .header .nav-dd-btn:hover,
+body:not(.login-body) .header .nav-dd-btn:focus,
+body:not(.login-body) .header .nav-dd-btn.primary,
+body:not(.login-body) .header .nav-dd-btn.primary:hover,
+body:not(.login-body) .header .nav-dd-item:hover,
+body:not(.login-body) .header .nav-dd-item:focus,
+body:not(.login-body) .header .nav-dd-item.active,
+body:not(.login-body) .header .nav-dd-item.is-active,
+body:not(.login-body) .topbar .btn:hover,
+body:not(.login-body) .topbar a:hover,
+body:not(.login-body) .topbar button:hover,
+body:not(.login-body) .nav-dd-btn:hover,
+body:not(.login-body) .nav-dd-btn.primary,
+body:not(.login-body) .nav-dd-btn.primary:hover,
+body:not(.login-body) .nav-dd-item:hover,
+body:not(.login-body) .nav-dd-item.active,
+body:not(.login-body) .nav-dd-item.is-active,
+body:not(.login-body) .platform-chrome-dd-btn:hover,
+body:not(.login-body) .platform-chrome-dd-btn.is-active,
+body:not(.login-body) .platform-home-btn:hover,
+body:not(.login-body) .platform-home-btn:focus,
+body:not(.login-body) .platform-home-btn:active {
+  background: var(--card) !important;
+  background-image: none !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Чёткий шрифт кнопок меню */
+body:not(.login-body) .header .btn,
+body:not(.login-body) .header .nav a,
+body:not(.login-body) .header .nav button,
+body:not(.login-body) .header .nav-dd-btn,
+body:not(.login-body) .header .nav-dd-item,
+body:not(.login-body) .topbar .btn,
+body:not(.login-body) .topbar a,
+body:not(.login-body) .topbar button,
+body:not(.login-body) .nav-dd-btn,
+body:not(.login-body) .nav-dd-item,
+body:not(.login-body) .platform-chrome-dd-btn,
+body:not(.login-body) .platform-home-btn,
+body:not(.login-body) .nav-portal-btn {
+  font-weight: 400 !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0 !important;
+  text-rendering: optimizeLegibility;
+}
+body:not(.login-body) .header .nav-dd-btn .dd-arrow,
+body:not(.login-body) .nav-dd-btn .dd-arrow {
+  color: inherit !important;
+  font-weight: 400 !important;
+}
+
+/* Чёткий системный шрифт на всех порталах (без «тонкого» Variable-начертания) */
+body:not(.login-body) {
+  font-family: "Segoe UI", "Segoe UI Emoji", Tahoma, Arial, sans-serif !important;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body:not(.login-body) .header .btn,
+body:not(.login-body) .header .nav a,
+body:not(.login-body) .header .nav button,
+body:not(.login-body) .header .nav-dd-btn,
+body:not(.login-body) .header .nav-dd-item,
+body:not(.login-body) .topbar .btn,
+body:not(.login-body) .topbar a,
+body:not(.login-body) .topbar button,
+body:not(.login-body) .platform-chrome-dd-btn,
+body:not(.login-body) .platform-home-btn,
+body:not(.login-body) .nav-portal-btn {
+  font-family: "Segoe UI", "Segoe UI Emoji", Tahoma, Arial, sans-serif !important;
+}
+
+/* НТВ-ПЛЮС: шапка ведомости и её кнопки — без тёмной/цветной подсветки фона */
+body .container .ntv-app .ntv-hdr,
+body .container .ntv-hdr {
+  background: color-mix(in srgb, var(--bg2) 58%, var(--card)) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  margin-bottom: 8px !important;
+  padding: 8px 12px !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+}
+body .container .ntv-app .ntv-hdr h2 {
+  color: var(--text) !important;
+}
+body .container .ntv-app .ntv-hdr .btn,
+body .container .ntv-app .ntv-hdr a.btn,
+body .container .ntv-app .ntv-hdr button.btn {
+  background: var(--card) !important;
+  background-image: none !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-theme="dark"] body .container .ntv-app .ntv-hdr .btn,
+html[data-theme="dark"] body .container .ntv-app .ntv-hdr a.btn,
+html[data-theme="dark"] body .container .ntv-app .ntv-hdr button.btn {
+  color: var(--text) !important;
+}
+body .container .ntv-app .ntv-hdr .btn:hover,
+body .container .ntv-app .ntv-hdr .btn:focus,
+body .container .ntv-app .ntv-hdr .btn:active {
+  background: var(--card) !important;
+  background-image: none !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  color: #000 !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-theme="dark"] body .container .ntv-app .ntv-hdr .btn:hover,
+html[data-theme="dark"] body .container .ntv-app .ntv-hdr .btn:focus,
+html[data-theme="dark"] body .container .ntv-app .ntv-hdr .btn:active {
+  color: var(--text) !important;
+}
+body .container .ntv-app .ntv-hdr .ntv-hdr-sep {
+  background: var(--border) !important;
+}
+
+/* Компактная высота кнопок в шапке/меню на всех порталах */
+body:not(.login-body) .header .nav-action-btn,
+body:not(.login-body) .header .nav-portal-btn,
+body:not(.login-body) .header .nav-dd-btn,
+body:not(.login-body) .header .platform-chrome-dd-btn,
+body:not(.login-body) .header .platform-home-btn,
+body:not(.login-body) .topbar .btn,
+body:not(.login-body) .topbar .nav-dd-btn,
+body:not(.login-body) .nav-action-btn,
+body:not(.login-body) .nav-portal-btn,
+body:not(.login-body) .nav-dd-btn,
+body:not(.login-body) .platform-chrome-dd-btn,
+body:not(.login-body) .platform-home-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+/* Все ссылки и кнопки в шапке/меню — только чёрный текст (светлая тема) */
+html:not([data-theme="dark"]) body:not(.login-body) .header :is(a,button),
+html:not([data-theme="dark"]) body:not(.login-body) header :is(a,button),
+html:not([data-theme="dark"]) body:not(.login-body) .topbar :is(a,button),
+html:not([data-theme="dark"]) body:not(.login-body) .header :is(a,button):hover,
+html:not([data-theme="dark"]) body:not(.login-body) header :is(a,button):hover,
+html:not([data-theme="dark"]) body:not(.login-body) .topbar :is(a,button):hover,
+html:not([data-theme="dark"]) body:not(.login-body) .header :is(a,button):focus,
+html:not([data-theme="dark"]) body:not(.login-body) header :is(a,button):focus,
+html:not([data-theme="dark"]) body:not(.login-body) .topbar :is(a,button):focus,
+html:not([data-theme="dark"]) body:not(.login-body) .header :is(a,button):active,
+html:not([data-theme="dark"]) body:not(.login-body) header :is(a,button):active,
+html:not([data-theme="dark"]) body:not(.login-body) .topbar :is(a,button):active,
+html:not([data-theme="dark"]) body:not(.login-body) .nav :is(a,button),
+html:not([data-theme="dark"]) body:not(.login-body) .nav :is(a,button):hover,
+html:not([data-theme="dark"]) body:not(.login-body) .nav :is(a,button):focus {
+  color: #000 !important;
+}
+html[data-theme="dark"] body:not(.login-body) .header :is(a,button),
+html[data-theme="dark"] body:not(.login-body) header :is(a,button),
+html[data-theme="dark"] body:not(.login-body) .topbar :is(a,button),
+html[data-theme="dark"] body:not(.login-body) .nav :is(a,button) {
+  color: var(--text) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Единые всплывающие меню и подменю на всей платформе и всех порталах
+   ══════════════════════════════════════════════════════════════════════ */
+body:not(.login-body) .header .btn,
+body:not(.login-body) .header .nav a,
+body:not(.login-body) .header .nav button,
+body:not(.login-body) .header .nav .btn,
+body:not(.login-body) .header .nav-dd-btn,
+body:not(.login-body) .header .platform-chrome-dd-btn,
+body:not(.login-body) .header .platform-home-btn,
+body:not(.login-body) .header .nav-portal-btn,
+body:not(.login-body) .topbar .btn,
+body:not(.login-body) .topbar a,
+body:not(.login-body) .topbar button,
+body:not(.login-body) .nav-dd-btn,
+body:not(.login-body) .platform-chrome-dd-btn,
+body:not(.login-body) .platform-home-btn,
+body:not(.login-body) .nav-portal-btn {
+  font-weight: 400 !important;
+}
+body:not(.login-body) .header .nav-dd-menu,
+body:not(.login-body) .nav-dd-menu {
+  min-width: 230px !important;
+  padding: 6px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16) !important;
+  overflow: hidden !important;
+}
+body:not(.login-body) .header .nav-dd-item,
+body:not(.login-body) .nav-dd-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 1px 0 !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+body:not(.login-body) .header .nav-dd-item:hover,
+body:not(.login-body) .header .nav-dd-item:focus,
+body:not(.login-body) .header .nav-dd-item.active,
+body:not(.login-body) .header .nav-dd-item.is-active,
+body:not(.login-body) .nav-dd-item:hover,
+body:not(.login-body) .nav-dd-item:focus,
+body:not(.login-body) .nav-dd-item.active,
+body:not(.login-body) .nav-dd-item.is-active {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--bg2) !important;
+  color: var(--text) !important;
+  font-weight: 400 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body:not(.login-body) .header .nav-dd-item.active,
+body:not(.login-body) .nav-dd-item.active {
+  background: color-mix(in srgb, var(--accent) 9%, var(--card)) !important;
+}
+body:not(.login-body) .nav-dd-item .nav-dd-ic {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+}
+body:not(.login-body) .nav-dd-item .nav-dd-ic .nav-portal-svg img,
+body:not(.login-body) .nav-dd-item .nav-dd-ic .nav-portal-svg svg {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  object-fit: contain;
+}
+body:not(.login-body) .nav-dd-item.nav-dd-sub {
+  padding-left: 26px !important;
+  font-size: 11.5px !important;
+}
+body:not(.login-body) .nav-dd-label {
+  padding: 7px 10px 3px !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+}
+body:not(.login-body) .nav-dd-sep {
+  height: 1px !important;
+  margin: 5px 8px !important;
+  background: var(--border) !important;
+}
+body .platform-chrome-dd-menu {
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--card) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18) !important;
+}
+body .platform-chrome-dd-item,
+body .platform-chrome-dd-item.platform-chrome-dd-child,
+body .platform-chrome-dd-item.platform-chrome-audit-item {
+  font-weight: 400 !important;
+  border-left: 0 !important;
+  border-radius: 8px !important;
+  padding: 7px 10px !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+}
+body .platform-chrome-dd-item:hover {
+  background: var(--bg2) !important;
+  border-left: 0 !important;
+  color: var(--text) !important;
+}
+body .platform-chrome-dd-item.is-active {
+  background: color-mix(in srgb, var(--accent) 9%, var(--card)) !important;
+  border-left: 0 !important;
+  color: var(--text) !important;
+  font-weight: 400 !important;
+}
+body .platform-chrome-group-head,
+body .platform-chrome-dd-item.platform-chrome-group-head,
+body .platform-chrome-dd-item.platform-chrome-group-label,
+body .platform-chrome-dd-item.platform-chrome-group-head.is-active,
+body .platform-chrome-dd-item.platform-chrome-group-label:hover {
+  font-weight: 400 !important;
+  background: var(--bg2) !important;
+  color: var(--muted) !important;
+  border-left: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+}
+
+/* ── Главная: чёткие, контрастные иконки порталов ───────────────────────── */
+body:not(.login-body) .portal-grid .portal-tile {
+  background: var(--card) !important;
+  border-left: 1px solid var(--border) !important;
+  border-right: 1px solid var(--border) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-top-width: 3px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(30, 43, 60, 0.05) !important;
+}
+body:not(.login-body) .portal-grid .portal-tile:hover {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  border-top-width: 3px !important;
+  box-shadow: 0 4px 14px rgba(30, 43, 60, 0.10) !important;
+}
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-ai,
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-featured,
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-monitoring {
+  background: var(--card) !important;
+  box-shadow: 0 2px 8px rgba(30, 43, 60, 0.05) !important;
+}
+body:not(.login-body) .portal-grid .portal-tile .portal-tile-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: var(--bg2) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--card) 55%, transparent) !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body:not(.login-body) .portal-grid .portal-tile .portal-tile-icon svg {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body:not(.login-body) .portal-grid .portal-tile .portal-tile-icon img {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+body:not(.login-body) .portal-grid .portal-tile .portal-tile-icon img.gl-logo-img {
+  width: 34px !important;
+  height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+}
+body:not(.login-body) .portal-grid .portal-tile .portal-tile-title,
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-ai .portal-tile-title,
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-monitoring .portal-tile-title,
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-vm .portal-tile-title,
+body:not(.login-body) .portal-grid .portal-tile.portal-tile-eset .portal-tile-title {
+  color: var(--text) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+}
+body:not(.login-body) .portal-grid .portal-tile .portal-tile-desc {
+  color: var(--muted) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}

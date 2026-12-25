@@ -1,0 +1,152 @@
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-info-page" id="helpApp">
+  <div class="ntv-info-hdr">
+    <h2>❔ Help &amp; About — BalanceTVProvider</h2>
+    <a class="btn" href="__NTVPLUS_BASE__/">← Back to register</a>
+  </div>
+
+  <div class="ntv-help-toc">
+    <a href="#help-about">About</a>
+    <a href="#help-start">Getting started</a>
+    <a href="#help-objects">Objects</a>
+    <a href="#help-records">Contracts</a>
+    <a href="#help-check">Balance check</a>
+    <a href="#help-pay">Payments</a>
+    <a href="#help-schedule">Scheduler</a>
+    <a href="#help-telegram">Telegram</a>
+    <a href="#help-users">Users</a>
+    <a href="#help-look">Color &amp; theme</a>
+    <a href="#help-other">Logs &amp; export</a>
+    <a href="#help-faq">FAQ</a>
+  </div>
+
+  <div class="ntv-info-card ntv-help-about" id="help-about">
+    <h3>About</h3>
+    <p><b>BalanceTVProvider</b> is a standalone web portal for checking and managing NTV-Plus contracts by object: registers, balance checks through the public “Quick balance check” form, subscriber and package directories, a scheduler for regular checks, history and Excel (XLSX) export.</p>
+    <p>The portal is part of the <b>GSV services mega-platform</b>: a set of tools united by a single approach to centralized monitoring, auditing and automation management. At the same time the portal is fully self-contained: its own sign-in, sessions, data storage and interface, with no external dependencies.</p>
+    <p>It runs locally or on a corporate network; all data is stored in the portal's <code>data</code> directory. The NTV-Plus personal account is not used, and its login/password are not required.</p>
+    <p><b>Disclaimer:</b> BalanceTVProvider is an unofficial, independent product. It is not affiliated with, endorsed by, or sponsored by NTV-Plus (АО «НТВ-Плюс»). «НТВ+» / «НТВ-ПЛЮС» are trademarks of their respective owner and are used only to describe the portal’s purpose — checking and accounting NTV-Plus contracts.</p>
+    <div class="about-sign">Version <b>1.3.2</b> · <b>by GSV</b> — <a href="https://github.com/grigor-sv" target="_blank" rel="noopener">github.com/grigor-sv</a></div>
+  </div>
+
+  <div class="ntv-info-card" id="help-start">
+    <h3>Getting started</h3>
+    <ol>
+      <li><b>Sign in</b> with your own account. The administrator account is created during installation; its login and password are saved in <code>ADMIN-CREDENTIALS.txt</code> in the portal installation folder.</li>
+      <li><b>Create an object</b> — click “+ Object” (for example, “Office on Lenina”). An object groups contracts of one department or site.</li>
+      <li><b>Add contracts</b> — click “+ Contract” in the object's register: contract number (10 digits) or card number, subscriber's last name, e-mail and note.</li>
+      <li><b>Run a check</b> with the “Request object” button (or “Request selected” for ticked rows). The portal queries the public NTV-Plus form and records balance, status, packages and events.</li>
+      <li>Progress is visible in “Logs → Run console”; check results are in “Logs → Check history”.</li>
+    </ol>
+  </div>
+
+  <div class="ntv-info-card" id="help-objects">
+    <h3>Objects and register</h3>
+    <ul>
+      <li>At the top of the register: object selector and filters — “Show” (All / With events / Errors) and “Service” (ON — serviced, OFF — not serviced, ON+OFF — all contracts).</li>
+      <li>“All objects” shows the summary register with an “Object” column.</li>
+      <li>An object can be renamed (✎) or deleted (✕). Deleting an object also deletes its contracts.</li>
+      <li>Bulk actions: tick rows — buttons “Request selected”, “Move”, “Delete”, “Clear selection” appear.</li>
+      <li>Rows can be reordered by dragging the ☰ handle on the left.</li>
+      <li>Contracts can be moved between objects (row action or in bulk).</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-records">
+    <h3>Contract card</h3>
+    <ul>
+      <li><b>Contract number</b> — 10 digits; or <b>card number</b> — 12 digits or alphanumeric (4–32 characters).</li>
+      <li><b>Last name</b> is required for the check: rows without it are skipped.</li>
+      <li><b>“Exclude (OFF)”</b> — the contract stays in the list but takes no part in checks and totals.</li>
+      <li><b>Payment:</b> “Main TV, ₽/year”, “Extra packages, ₽/month”, “Archive, VIP cinema, ₽/month”, “Balance before top-up”. The portal calculates annual totals, “Total TV &amp; packages”, “Payable” and summaries automatically.</li>
+      <li><b>Paid by year:</b> add a year (from 2027) and mark it paid. The row is highlighted green for 2 months after marking.</li>
+      <li><b>Packages:</b> detected automatically during the check; you can also add a package manually from the directory.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-check">
+    <h3>Balance check</h3>
+    <ul>
+      <li>No sign-in to the NTV-Plus personal account is used — only the public quick-check form.</li>
+      <li>Delay between requests is configured in “Settings → Portal settings → Delay between NTV+ requests”. 10 seconds or more is recommended.</li>
+      <li>“Stop check” interrupts the current series of requests; results already received are kept.</li>
+      <li>Row status and events (errors, expiring terms, new events) are updated after every check.</li>
+      <li>Table columns are configured in “Register → Columns”; the choice is saved per user on the server.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-pay">
+    <h3>Payments and due dates</h3>
+    <ul>
+      <li>The number of days to warn about expiry is set in settings (0 — show only already expired items).</li>
+      <li>Payment years are created manually; the latest paid year remains in the “Paid for” column and on the main page.</li>
+      <li>Excel export contains the columns selected in “Columns” and follows the screen filters.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-schedule">
+    <h3>Scheduler</h3>
+    <ul>
+      <li>Menu “Register → Scheduler”: create a job with a name, time, weekdays and object (or all objects).</li>
+      <li>Schedule timezone is set in the portal settings (Europe/Moscow by default).</li>
+      <li>Each job has a “Telegram on events” flag and can be paused with the “Enabled” checkbox.</li>
+      <li>A job can be run immediately with the “▶” button; the last run and its result are shown in the table.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-telegram">
+    <h3>Telegram notifications</h3>
+    <p>The section is in the “Settings → Telegram notifications” menu (or open <a href="__NTVPLUS_BASE__/telegram">/ntvplus/telegram</a>).</p>
+    <ol>
+      <li>Create a bot via <b>@BotFather</b> and copy its token.</li>
+      <li>Add the bot to a chat/channel, send any message there and find out the Chat ID (e.g. via <b>@userinfobot</b> or <code>getUpdates</code>).</li>
+      <li>Enter the token, add recipients with “+ Add recipient” (you can add several: private chats, groups, channels — each with its own Chat ID and an optional name).</li>
+      <li>Enable “Enable Telegram notifications” and optionally “Send notifications on manual check”.</li>
+      <li>Click “Test: send message” — the test notification goes to all recipients and the result is shown for each one.</li>
+    </ol>
+    <p>Settings are stored locally in <code>data\telegram.json</code>. Scheduled notifications are sent only if the job's “Telegram on events” flag is on and the bot is configured.</p>
+  </div>
+
+  <div class="ntv-info-card" id="help-users">
+    <h3>Users &amp; permissions</h3>
+    <p>Section “Settings → Users &amp; permissions” (administrator only):</p>
+    <ul>
+      <li>multiple users — each with their own login and password (stored as a bcrypt hash);</li>
+      <li>user card: name, login, password, role (“User” / “Administrator”), access allowed/disabled;</li>
+      <li><b>object permissions</b>: “All objects” (including ones created later) or “Selected only” — checkboxes for existing objects;</li>
+      <li>a restricted user sees and checks only allowed objects and works with their contracts and export;</li>
+      <li>creating/deleting objects, portal settings, Telegram, scheduler, directories and user management are administrator-only.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-look">
+    <h3>Portal color and theme</h3>
+    <ul>
+      <li><b>Portal color</b>: the round color button in the header (next to “Theme”) works like on the platform. Click it for presets and a custom color; “Apply” saves the color on the server for all users and immediately recolors buttons, links, accents and borders. Also available via “Settings → 🎨 Portal color” and “Portal settings → Portal color”. Red by default.</li>
+      <li><b>Light/dark theme</b>: “◐ Theme” button in the header. The choice is stored in the browser.</li>
+      <li><b>Language</b>: the “🌐 EN / RU” button in the header switches the interface language (English / Russian); the choice is stored in the browser cookie.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-other">
+    <h3>Logs, history and export</h3>
+    <ul>
+      <li><b>Check history</b> (“Logs → Check history”): recent manual and scheduled runs with results; history can be cleared.</li>
+      <li><b>Run console</b> (“Logs → Run console”): detailed step log — requests, pauses, errors; the window can be minimized, dragged, resized, the log copied or cleared.</li>
+      <li><b>XLSX export</b> (“Register → Export XLSX”): “what is on screen” or “all”, respecting filters and selected columns.</li>
+      <li><b>Directories</b>: “Packages” and “Subscribers” — shared lists used in contract cards; subscribers come from contracts.</li>
+    </ul>
+  </div>
+
+  <div class="ntv-info-card" id="help-faq">
+    <h3>FAQ</h3>
+    <ul>
+      <li><b>The portal is not reachable by its external address.</b> Check that the <code>BalanceTVProvider</code> service is running on the machine and the chosen port is open in the firewall; for access from other computers the port must be reachable in the network (port forwarding on the router if the portal is on an external network).</li>
+      <li><b>Where are the administrator login and password?</b> In <code>ADMIN-CREDENTIALS.txt</code> in the installation folder (<code>C:\Program Files\BalanceTVProvider</code>). The installer opens this file right after installation. Keep the password in a safe place and <b>delete the file</b> after the first sign-in — it stores the password in plain text.</li>
+      <li><b>How to change the password?</b> Open <code>.env</code> in the installation folder, replace <code>NTV_ADMIN_PASSWORD=…</code> with the new password (or set <code>NTV_ADMIN_PASSWORD_HASH</code> with a bcrypt hash instead), save as UTF-8 and restart the <code>BalanceTVProvider</code> service (<code>sc stop BalanceTVProvider &amp;&amp; sc start BalanceTVProvider</code> or services.msc). You can then delete <code>ADMIN-CREDENTIALS.txt</code>.</li>
+      <li><b>Where is the data stored?</b> In the portal's <code>data</code> directory (registers, history, settings, <code>telegram.json</code>, <code>users.json</code>); logs are in <code>logs</code>.</li>
+      <li><b>How to change the port?</b> Edit <code>.env</code> → <code>PORT=…</code>, then restart the <code>BalanceTVProvider</code> service (or reinstall with the desired port).</li>
+      <li><b>Backup.</b> Stop the service and copy the <code>data</code> and <code>logs</code> folders.</li>
+    </ul>
+  </div>
+</section>

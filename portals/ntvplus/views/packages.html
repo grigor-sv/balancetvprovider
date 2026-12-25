@@ -1,0 +1,111 @@
+<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=110">
+<link rel="icon" href="__NTVPLUS_BASE__/portal.ico">
+<script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
+<section class="ntv-app ntv-vm ntv-packages-page" id="packagesApp">
+  <div class="vm-page-hdr ntv-hdr">
+    <h2>📦 Справочник пакетов НТВ-ПЛЮС</h2>
+    <div class="btnrow ntv-hdr-actions">
+      <div class="ntv-hdr-group">
+        <a class="btn" href="__NTVPLUS_BASE__/">← К ведомостям</a>
+      </div>
+      <span class="ntv-hdr-sep" aria-hidden="true"></span>
+      <div class="ntv-hdr-group">
+        <button id="packagesRefreshBtn" class="btn" type="button">↻ Обновить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ntv-panel">
+    <div class="ntv-history-toolbar">
+      <span id="packagesCount" class="ntv-count">Загрузка…</span>
+      <button id="packagesAddBtn" class="btn primary" type="button">＋ Добавить пакет</button>
+    </div>
+    <div id="packagesNotice" class="ntv-notice" role="alert" hidden></div>
+    <div id="packagesBulkBar" class="ntv-packages-bulk" hidden>
+      <span id="packagesBulkCount" class="ntv-packages-bulk-count">Выбрано: 0</span>
+      <div class="ntv-packages-bulk-actions">
+        <button id="packagesBulkAnnualBtn" class="btn compact primary" type="button">На год</button>
+        <button id="packagesBulkMonthlyBtn" class="btn compact" type="button">В месяц</button>
+        <button id="packagesBulkDeleteBtn" class="btn compact" type="button">Удалить выбранные</button>
+        <button id="packagesBulkClearBtn" class="btn compact" type="button">Снять выбор</button>
+      </div>
+    </div>
+    <div class="ntv-table-wrap ntv-history-page-wrap">
+      <table class="ntv-table ntv-packages-table ntv-packages-directory">
+        <thead>
+          <tr>
+            <th class="ntv-pkg-check-th"><input type="checkbox" id="packagesSelectAll" aria-label="Выбрать все пакеты" /></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="name">Пакет<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="price">Стоимость, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="period">Период<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="priceAnnual">В год, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="count">Договоров<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="objects">Объекты<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="note">Примечание<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="packagesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<dialog id="packageDialog" class="ntv-dialog ntv-package-dialog">
+  <form id="packageForm" class="ntv-dialog-form" novalidate>
+    <div class="ntv-dialog-head ntv-dialog-head-card">
+      <div class="ntv-dialog-head-icon" aria-hidden="true">📦</div>
+      <div class="ntv-dialog-head-text">
+        <div class="ntv-eyebrow">ПАКЕТ</div>
+        <h3 id="packageDialogTitle">Данные пакета</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="packageDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <input type="hidden" id="packageId" />
+    <div id="packageCreateName" class="ntv-form-section" hidden>
+      <div class="ntv-form-section-title">Название пакета</div>
+      <label for="packageNameInput">Название нового пакета</label>
+      <input id="packageNameInput" type="text" maxlength="120" placeholder="Например: Наш Футбол" autocomplete="off" />
+      <div class="ntv-field-hint">Пакет появится в выпадающем списке карточки договора.</div>
+    </div>
+    <div id="packageNamePreviewWrap" class="ntv-card-preview">
+      <span class="ntv-card-preview-label">Название из проверки</span>
+      <strong id="packageNameDisplay">—</strong>
+    </div>
+    <div class="ntv-form-section">
+      <div class="ntv-form-section-title">Оплата</div>
+      <label for="packagePrice">Стоимость, ₽ <span>необязательно</span></label>
+      <div class="ntv-money-field">
+        <input id="packagePrice" type="text" inputmode="decimal" maxlength="16" placeholder="например: 1200" autocomplete="off" />
+        <span id="packagePriceUnit">₽ / мес</span>
+      </div>
+      <label class="ntv-package-annual-check" for="packageAnnual">
+        <input id="packageAnnual" type="checkbox" />
+        <span>На год — оплачивается один раз в год</span>
+      </label>
+      <div class="ntv-auto-line">В год: <strong id="packageYear">—</strong></div>
+    </div>
+    <div class="ntv-form-section">
+      <div class="ntv-form-section-title">Свойства пакета</div>
+      <label class="ntv-package-annual-check" for="packageArchive">
+        <input id="packageArchive" type="checkbox" />
+        <span>Архивный пакет</span>
+      </label>
+      <label class="ntv-package-annual-check" for="packagePromo">
+        <input id="packagePromo" type="checkbox" />
+        <span>Участник акции</span>
+      </label>
+    </div>
+    <div class="ntv-form-section">
+      <div class="ntv-form-section-title">Примечание</div>
+      <textarea id="packageNote" rows="2" maxlength="500" placeholder="Условия пакета, комментарий для аудита"></textarea>
+    </div>
+    <div class="ntv-dialog-actions">
+      <button class="ntv-btn ntv-btn-ghost" type="button" data-close="packageDialog">Отмена</button>
+      <button id="packageSaveBtn" class="ntv-btn ntv-btn-primary" type="submit"><span class="ntv-btn-label">Сохранить</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="__NTVPLUS_BASE__/packages.js?v=110" defer></script>
