@@ -10136,3 +10136,8 @@ body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .nt
 /* ===== Шапка главной: равномерное распределение групп на всех ширинах ===== */
 body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{justify-content:space-between!important;gap:10px 12px!important}
 body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group.ntv-hgrp-settings{margin-left:0!important}
+
+/* ===== Основная ведомость: пакеты не выходят за границы ячейки ===== */
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages{overflow-wrap:anywhere!important;word-break:break-word!important;padding-right:6px!important}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages .ntv-packages-text,
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages .ntv-pkg-item{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}

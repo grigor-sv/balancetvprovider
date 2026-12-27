@@ -1045,10 +1045,11 @@
     updateBulkBar();
 
     var REGISTER_COL_WIDTHS = {
-      drag: '32px', sel: '24px', object: '86px', idx: '24px', label: '118px',
-      card: '86px', contract: '74px', lastname: '68px', status: '64px',
-      smsInfo: '36px', paidUntil: '70px', balance: '82px', plan: '86px',
-      toPay: '82px', toPayRound: '100px', checked: '64px', actions: '104px'
+      drag: '26px', sel: '20px', object: '86px', idx: '20px', label: '86px',
+      card: '66px', contract: '64px', lastname: '60px', status: '54px',
+      pkgMain: '70px', pkgExtra: '122px', pkgArchive: '74px',
+      smsInfo: '28px', paidUntil: '54px', balance: '66px', plan: '66px',
+      toPay: '66px', toPayRound: '74px', checked: '64px', actions: '80px'
     };
     var colGroup = els.registerTable.querySelector('colgroup');
     if (!colGroup) {
