@@ -323,7 +323,6 @@ function normalizePackage(raw) {
     isMain,
     isExtra,
     isArchive,
-    isPromo: p.isPromo === true,
     note: String(p.note || '').slice(0, 500),
     createdAt: created,
     updatedAt: p.updatedAt || created,

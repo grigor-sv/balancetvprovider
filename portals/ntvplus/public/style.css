@@ -8789,7 +8789,7 @@ body .container .ntv-app.ntv-vm #registerTable > tbody > tr > td .ntv-to-pay {
   font-weight: 700 !important;
 }
 
-/* Свойства пакета: архивный / участник акции */
+/* Свойства пакета */
 .ntv-pkg-prop-badge {
   display: inline-block;
   margin-left: 5px;
@@ -8806,10 +8806,6 @@ body .container .ntv-app.ntv-vm #registerTable > tbody > tr > td .ntv-to-pay {
 .ntv-pkg-prop-badge.is-archive {
   background: #e8eef5;
   color: #3c5068;
-}
-.ntv-pkg-prop-badge.is-promo {
-  background: #eaf4ec;
-  color: #256b3b;
 }
 
 /* Без жирного шрифта в шапке, панели управления и строке VPN */
@@ -9905,7 +9901,6 @@ body .container .ntv-app.ntv-vm #registerTable .ntv-cell-drag .ntv-drag-handle:h
 .ntv-pkg-prop-cell{text-align:center;white-space:nowrap}
 .ntv-prop-yes{color:#16a34a;font-weight:700;font-size:13px}
 .ntv-prop-no{color:var(--muted);opacity:.45}
-.ntv-pkg-prop-badge.is-promo{font-size:8px;letter-spacing:.01em}
 
 /* ===== Массовое назначение свойств пакетов и красная колонка «В год» ===== */
 .ntv-packages-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}

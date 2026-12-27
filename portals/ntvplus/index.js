@@ -1055,7 +1055,6 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
   const isMain = body.isMain === true;
   const isExtra = body.isExtra === true;
   const isArchive = body.isArchive === true;
-  const isPromo = body.isPromo === true;
   const note = cleanText(body.note, 500);
   const priceFromRaw = String(body.priceFrom || '').trim();
   const priceFrom = /^\d{4}-\d{2}-\d{2}$/.test(priceFromRaw) ? priceFromRaw : (localDateOf(nowIso()) || new Date().toISOString().slice(0, 10));
@@ -1066,7 +1065,7 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
           throw validationError('Пакет с таким названием уже есть в справочнике.');
         }
         const now = nowIso();
-    const pkg = normalizePackage({ name, price, isAnnual, isMain, isExtra, isArchive, isPromo, note, createdAt: now, updatedAt: now, priceHistory: [{ from: priceFrom, price, isAnnual }] });
+    const pkg = normalizePackage({ name, price, isAnnual, isMain, isExtra, isArchive, note, createdAt: now, updatedAt: now, priceHistory: [{ from: priceFrom, price, isAnnual }] });
         if (!pkg) throw validationError('Не удалось создать пакет.');
         state.packages.push(pkg);
         syncPackages(state);
@@ -1093,7 +1092,6 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
       const hasMain = Object.prototype.hasOwnProperty.call(body, 'isMain');
       const hasExtra = Object.prototype.hasOwnProperty.call(body, 'isExtra');
       const hasArchive = Object.prototype.hasOwnProperty.call(body, 'isArchive');
-      const hasPromo = Object.prototype.hasOwnProperty.call(body, 'isPromo');
       const hasPriceFrom = Object.prototype.hasOwnProperty.call(body, 'priceFrom');
       const hasNote = Object.prototype.hasOwnProperty.call(body, 'note');
       const rawPrice = hasNewPrice ? body.price : (hasMonthly ? body.priceMonthly : body.priceAnnual);
@@ -1109,7 +1107,6 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
         if (hasMain) pkg.isMain = body.isMain === true;
         if (hasExtra) pkg.isExtra = body.isExtra === true;
         if (hasArchive) pkg.isArchive = body.isArchive === true;
-        if (hasPromo) pkg.isPromo = body.isPromo === true;
         if (hasPrice || hasAnnual || hasPriceFrom) {
           const fromRaw = String(body.priceFrom || '').trim();
           const from = /^\d{4}-\d{2}-\d{2}$/.test(fromRaw) ? fromRaw : (localDateOf(nowIso()) || new Date().toISOString().slice(0, 10));

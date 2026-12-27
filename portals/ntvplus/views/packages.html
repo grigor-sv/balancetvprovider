@@ -42,7 +42,6 @@
         <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropMain" value="isMain" /> Основной пакет (только ТВ)</label>
         <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropExtra" value="isExtra" /> Дополнительный пакет</label>
         <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropArchive" value="isArchive" /> Архивный пакет</label>
-        <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropPromo" value="isPromo" /> Участник акции</label>
         <button id="packagesBulkPropApplyBtn" class="btn compact primary" type="button" title="Назначить отмеченные свойства выбранным пакетам">✓ Назначить</button>
         <button id="packagesBulkPropClearBtn" class="btn compact" type="button" title="Снять отмеченные свойства у выбранных пакетов">✕ Снять</button>
       </div>
@@ -56,7 +55,6 @@
             <th><button type="button" class="ntv-sort-btn" data-sort="main">Основной<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="extra">Дополнительный<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="archive">Архивный<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
-            <th><button type="button" class="ntv-sort-btn" data-sort="promo">Участник акции<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="price">Стоимость, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="period">Период<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th class="ntv-pkg-annual-th"><button type="button" class="ntv-sort-btn" data-sort="priceAnnual">В год, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
@@ -135,11 +133,7 @@
         <input id="packageArchive" type="checkbox" />
         <span>Архивный пакет</span>
       </label>
-      <label class="ntv-package-annual-check" for="packagePromo">
-        <input id="packagePromo" type="checkbox" />
-        <span>Участник акции</span>
-      </label>
-      <div class="ntv-field-hint">Основной / дополнительный / архивный определяют раздел пакета в ведомости. «Участник акции» — на такой доппакет действует скидка 30% при оплате за год.</div>
+      <div class="ntv-field-hint">Основной / дополнительный / архивный определяют раздел пакета в ведомости.</div>
     </div>
     <div class="ntv-form-section">
       <div class="ntv-form-section-title">Примечание</div>

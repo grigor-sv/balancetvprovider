@@ -208,9 +208,6 @@
         case 'archive':
           va = a.isArchive === true ? 1 : 0; vb = b.isArchive === true ? 1 : 0;
           break;
-        case 'promo':
-          va = a.isPromo === true ? 1 : 0; vb = b.isPromo === true ? 1 : 0;
-          break;
         case 'period':
           va = a.isAnnual === true ? 1 : 0;
           vb = b.isAnnual === true ? 1 : 0;
@@ -278,7 +275,7 @@
       var btn = byId(id);
       if (btn) btn.disabled = state.busy || state.selected.size === 0;
     });
-    ['bulkPropMain', 'bulkPropExtra', 'bulkPropArchive', 'bulkPropPromo'].forEach(function (id) {
+    ['bulkPropMain', 'bulkPropExtra', 'bulkPropArchive'].forEach(function (id) {
       var cb = byId(id);
       if (cb) cb.disabled = state.busy || state.selected.size === 0;
     });
@@ -325,7 +322,6 @@
       tr.appendChild(propCell(pkg.isMain === true, 'Основной пакет'));
       tr.appendChild(propCell(pkg.isExtra === true, 'Дополнительный пакет'));
       tr.appendChild(propCell(pkg.isArchive === true, 'Архивный пакет'));
-      tr.appendChild(propCell(pkg.isPromo === true, 'Участник акции'));
       tr.appendChild(makeCell(fmtMoney(priceValue), 'ntv-pkg-price'));
       tr.appendChild(makeCell(isAnnual ? 'на год' : 'в месяц', 'ntv-pkg-period'));
       tr.appendChild(makeCell(fmtMoney(effectiveAnnual(pkg)), 'ntv-pkg-price ntv-pkg-annual-total'));
@@ -465,7 +461,6 @@
     byId('packageMain').checked = pkg.isMain === true;
     byId('packageExtra').checked = pkg.isExtra === true;
     byId('packageArchive').checked = pkg.isArchive === true;
-    byId('packagePromo').checked = pkg.isPromo === true;
     byId('packageNote').value = pkg.note || '';
     byId('packagePriceFrom').value = todayDateStr();
     byId('packageHistoryFrom').value = todayDateStr();
@@ -492,7 +487,6 @@
     byId('packageMain').checked = false;
     byId('packageExtra').checked = false;
     byId('packageArchive').checked = false;
-    byId('packagePromo').checked = false;
     byId('packageNote').value = '';
     byId('packagePriceFrom').value = todayDateStr();
     byId('packageHistoryFrom').value = todayDateStr();
@@ -609,7 +603,7 @@
 
   async function setSelectedProperties(assign) {
     if (state.busy || !state.selected.size) return;
-    var propIds = [['bulkPropMain', 'isMain'], ['bulkPropExtra', 'isExtra'], ['bulkPropArchive', 'isArchive'], ['bulkPropPromo', 'isPromo']];
+    var propIds = [['bulkPropMain', 'isMain'], ['bulkPropExtra', 'isExtra'], ['bulkPropArchive', 'isArchive']];
     var keys = propIds.filter(function (pair) { return byId(pair[0]) && byId(pair[0]).checked; }).map(function (pair) { return pair[1]; });
     if (!keys.length) {
       showNotice('Отметьте хотя бы одно свойство пакета, затем нажмите «Назначить» или «Снять».', true);
@@ -618,7 +612,7 @@
     var ids = Array.from(state.selected);
     var payload = {};
     keys.forEach(function (key) { payload[key] = assign === true; });
-    var labels = { isMain: 'основной', isExtra: 'дополнительный', isArchive: 'архивный', isPromo: 'участник акции' };
+    var labels = { isMain: 'основной', isExtra: 'дополнительный', isArchive: 'архивный' };
     state.busy = true;
     render();
     try {
@@ -749,7 +743,6 @@
       isMain: Boolean(byId('packageMain').checked),
       isExtra: Boolean(byId('packageExtra').checked),
       isArchive: Boolean(byId('packageArchive').checked),
-      isPromo: Boolean(byId('packagePromo').checked),
       priceFrom: byId('packagePriceFrom').value || '',
       note: byId('packageNote').value
     };
