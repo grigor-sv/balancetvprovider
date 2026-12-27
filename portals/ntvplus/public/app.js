@@ -804,11 +804,11 @@
     grouped('email', 'E-mail', 'ntv-cell-email', 'card');
     grouped('status', 'Статус', 'ntv-cell-status', 'check', 'Проверка', true);
     grouped('events', 'События', 'ntv-cell-events', 'check');
-    grouped('pkgMain', 'Основной пакет', 'ntv-cell-packages', 'check');
-    grouped('pkgExtra', 'Доппакеты', 'ntv-cell-packages', 'check');
-    grouped('pkgArchive', 'Архивный пакет', 'ntv-cell-packages', 'check');
-    grouped('smsInfo', 'SMS', 'ntv-cell-smsinfo', 'check');
     grouped('checked', 'Проверено', 'ntv-cell-checked', 'check');
+    grouped('pkgMain', 'Основной пакет', 'ntv-cell-packages', 'packs', 'Пакеты', true);
+    grouped('pkgExtra', 'Доппакеты', 'ntv-cell-packages', 'packs');
+    grouped('pkgArchive', 'Архивный пакет', 'ntv-cell-packages', 'packs');
+    grouped('smsInfo', 'SMS', 'ntv-cell-smsinfo', 'packs');
     grouped('paidUntil', 'Оплачено за', 'ntv-cell-paiduntil', 'pay', 'Оплата', true);
     grouped('balance', 'Баланс', 'ntv-num ntv-balance', 'pay', 'Оплата');
     grouped('plan', 'План на год', 'ntv-num', 'pay', 'Оплата', true);
