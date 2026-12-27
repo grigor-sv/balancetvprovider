@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=110">
+<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=140">
 <link rel="icon" href="__NTVPLUS_BASE__/portal.ico">
 <script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
 <section class="ntv-app ntv-vm ntv-packages-page" id="packagesApp">
@@ -18,6 +18,14 @@
   <div class="ntv-panel">
     <div class="ntv-history-toolbar">
       <span id="packagesCount" class="ntv-count">Загрузка…</span>
+      <div class="ntv-pkg-view-opts">
+        <label class="ntv-pkg-group-toggle"><input type="checkbox" id="packagesGroupToggle" checked /> Группировать по категориям</label>
+        <span class="ntv-pkg-legend" aria-hidden="true">
+          <span class="ntv-pkg-legend-item is-main"><i></i>Основные</span>
+          <span class="ntv-pkg-legend-item is-extra"><i></i>Дополнительные</span>
+          <span class="ntv-pkg-legend-item is-archive"><i></i>Архивные</span>
+        </span>
+      </div>
       <button id="packagesAddBtn" class="btn primary" type="button">＋ Добавить пакет</button>
     </div>
     <div id="packagesNotice" class="ntv-notice" role="alert" hidden></div>
@@ -29,6 +37,15 @@
         <button id="packagesBulkDeleteBtn" class="btn compact" type="button">Удалить выбранные</button>
         <button id="packagesBulkClearBtn" class="btn compact" type="button">Снять выбор</button>
       </div>
+      <div class="ntv-pkg-bulk-props" id="packagesBulkProps">
+        <span class="ntv-pkg-bulk-props-label">Свойства пакета:</span>
+        <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropMain" value="isMain" /> Основной пакет (только ТВ)</label>
+        <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropExtra" value="isExtra" /> Дополнительный пакет</label>
+        <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropArchive" value="isArchive" /> Архивный пакет</label>
+        <label class="ntv-pkg-bulk-check"><input type="checkbox" id="bulkPropPromo" value="isPromo" /> Участник акции</label>
+        <button id="packagesBulkPropApplyBtn" class="btn compact primary" type="button" title="Назначить отмеченные свойства выбранным пакетам">✓ Назначить</button>
+        <button id="packagesBulkPropClearBtn" class="btn compact" type="button" title="Снять отмеченные свойства у выбранных пакетов">✕ Снять</button>
+      </div>
     </div>
     <div class="ntv-table-wrap ntv-history-page-wrap">
       <table class="ntv-table ntv-packages-table ntv-packages-directory">
@@ -36,9 +53,13 @@
           <tr>
             <th class="ntv-pkg-check-th"><input type="checkbox" id="packagesSelectAll" aria-label="Выбрать все пакеты" /></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="name">Пакет<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="main">Основной<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="extra">Дополнительный<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="archive">Архивный<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th><button type="button" class="ntv-sort-btn" data-sort="promo">Участник акции<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="price">Стоимость, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="period">Период<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
-            <th><button type="button" class="ntv-sort-btn" data-sort="priceAnnual">В год, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
+            <th class="ntv-pkg-annual-th"><button type="button" class="ntv-sort-btn" data-sort="priceAnnual">В год, ₽<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="count">Договоров<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="objects">Объекты<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
             <th><button type="button" class="ntv-sort-btn" data-sort="note">Примечание<span class="ntv-sort-arrow" aria-hidden="true"></span></button></th>
@@ -85,9 +106,31 @@
         <span>На год — оплачивается один раз в год</span>
       </label>
       <div class="ntv-auto-line">В год: <strong id="packageYear">—</strong></div>
+      <label for="packagePriceFrom" style="margin-top:8px">Цена действует с</label>
+      <input id="packagePriceFrom" type="date" />
+      <div class="ntv-field-hint">Дата начала действия цены. Для будущей цены укажите будущую дату — до неё действует прежняя; для прошлых отчётов сохранится цена, действовавшая в тот период.</div>
+    </div>
+    <div class="ntv-form-section">
+      <div class="ntv-form-section-title">История стоимости</div>
+      <div id="packageHistoryList" class="ntv-pkg-history-list"></div>
+      <div id="packageHistoryAdd" class="ntv-pkg-history-add">
+        <input type="date" id="packageHistoryFrom" title="Цена действует с" aria-label="Цена действует с" />
+        <input type="text" id="packageHistoryPrice" inputmode="decimal" placeholder="Цена, ₽" title="Цена" aria-label="Цена" />
+        <label class="ntv-pkg-history-annual"><input type="checkbox" id="packageHistoryAnnual" /> на год</label>
+        <button type="button" id="packageHistoryAddBtn" class="btn compact">＋ Добавить период</button>
+      </div>
+      <div class="ntv-field-hint">Периоды хранятся по дате начала действия. Для прошлых отчётов на выбранную дату сохранится цена, действовавшая в тот период.</div>
     </div>
     <div class="ntv-form-section">
       <div class="ntv-form-section-title">Свойства пакета</div>
+      <label class="ntv-package-annual-check" for="packageMain">
+        <input id="packageMain" type="checkbox" />
+        <span>Основной пакет (только ТВ)</span>
+      </label>
+      <label class="ntv-package-annual-check" for="packageExtra">
+        <input id="packageExtra" type="checkbox" />
+        <span>Дополнительный пакет</span>
+      </label>
       <label class="ntv-package-annual-check" for="packageArchive">
         <input id="packageArchive" type="checkbox" />
         <span>Архивный пакет</span>
@@ -96,6 +139,7 @@
         <input id="packagePromo" type="checkbox" />
         <span>Участник акции</span>
       </label>
+      <div class="ntv-field-hint">Основной / дополнительный / архивный определяют раздел пакета в ведомости. «Участник акции» — на такой доппакет действует скидка 30% при оплате за год.</div>
     </div>
     <div class="ntv-form-section">
       <div class="ntv-form-section-title">Примечание</div>
@@ -108,4 +152,4 @@
   </form>
 </dialog>
 
-<script src="__NTVPLUS_BASE__/packages.js?v=110" defer></script>
+<script src="__NTVPLUS_BASE__/packages.js?v=140" defer></script>

@@ -1,4 +1,4 @@
-﻿; BalanceTVProvider v1.3.2 (by GSV) — автономный дистрибутив (Inno Setup)
+﻿; BalanceTVProvider v1.4.0 (by GSV) — автономный дистрибутив (Inno Setup)
 #ifndef SrcRoot
   #define SrcRoot "Y:\assets\ntvplus-standalone-stage"
 #endif
@@ -8,8 +8,8 @@
 [Setup]
 AppId={{A7C4E9D2-5B31-4F18-9A6C-2D8E7B1F4C90}
 AppName=BalanceTVProvider
-AppVersion=1.3.2
-AppVerName=BalanceTVProvider 1.3.2 (by GSV)
+AppVersion=1.4.0
+AppVerName=BalanceTVProvider 1.4.0 (by GSV)
 AppPublisher=GSV · https://github.com/grigor-sv
 DefaultDirName={autopf}\BalanceTVProvider
 DefaultGroupName=BalanceTVProvider

@@ -1,52 +1,29 @@
-<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=110">
+<link rel="stylesheet" href="__NTVPLUS_BASE__/style.css?v=140">
 <link rel="icon" href="__NTVPLUS_BASE__/portal.ico">
 <script>window.NTVPLUS_BASE = __NTVPLUS_BASE_JSON__;</script>
 <section class="ntv-app ntv-vm" id="ntvApp">
-  <div class="vm-page-hdr ntv-hdr">
-    <h2><img src="__NTVPLUS_BASE__/portal-icon-48.png" alt="" style="width:22px;height:22px;border-radius:5px;vertical-align:-4px;margin-right:6px;"/>BalanceTVProvider</h2>
+  <div class="vm-page-hdr ntv-hdr ntv-hdr-no-title">
     <div class="btnrow ntv-hdr-actions">
-      <div class="ntv-hdr-group">
+      <div class="ntv-hdr-group ntv-hgrp-contracts" title="Договоры и объекты">
         <button id="newObjectBtn" class="btn" type="button">＋ Объект</button>
         <button id="addRecordBtn" class="btn" type="button">＋ Договор</button>
       </div>
-      <div class="ntv-hdr-group">
-        <details class="ntv-dd" id="ddVedomost">
-          <summary class="btn">🗂 Ведомость ▾</summary>
-          <div class="ntv-dd-menu">
-            <button id="schedulerBtn" class="ntv-dd-item ntv-admin-only" type="button">⏰ Планировщик</button>
-            <button id="columnsBtn" class="ntv-dd-item" type="button">▦ Колонки</button>
-            <button id="exportBtn" class="ntv-dd-item" type="button">📥 Выгрузить XLSX</button>
-          </div>
-        </details>
-        <details class="ntv-dd" id="ddSpravochniki">
-          <summary class="btn">📚 Справочники ▾</summary>
-          <div class="ntv-dd-menu">
-            <a id="packagesBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/packages">📦 Пакеты</a>
-            <a id="subscribersBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/subscribers">👤 Абоненты</a>
-          </div>
-        </details>
-        <details class="ntv-dd" id="ddZhurnal">
-          <summary class="btn">📋 Журнал ▾</summary>
-          <div class="ntv-dd-menu">
-            <a id="historyBtn" class="ntv-dd-item" href="__NTVPLUS_BASE__/history">📜 История проверок</a>
-            <button id="consoleBtn" class="ntv-dd-item" type="button" title="Консоль выполнения">>_ Консоль выполнения</button>
-          </div>
-        </details>
-        <details class="ntv-dd" id="ddNastroiki">
-          <summary class="btn">⚙ Настройки ▾</summary>
-          <div class="ntv-dd-menu">
-            <button id="settingsBtn" class="ntv-dd-item ntv-admin-only" type="button">⚙ Параметры портала</button>
-            <button id="colorBtn" class="ntv-dd-item" type="button">🎨 Цвет портала</button>
-            <a id="telegramBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/telegram">✈ Telegram-уведомления</a>
-            <a id="usersBtn" class="ntv-dd-item ntv-admin-only" href="__NTVPLUS_BASE__/users">👥 Пользователи и права</a>
-            <a id="helpBtn" class="ntv-dd-item" href="__NTVPLUS_BASE__/help">❔ Справка и описание</a>
-          </div>
-        </details>
-        <div class="ntv-search-wrap ntv-hdr-search">
-          <span class="ntv-search-icon" aria-hidden="true">⌕</span>
-          <input id="searchInput" class="ntv-search" type="text"
-                 placeholder="Поиск: договор, карта, ФИО, e-mail" autocomplete="off" />
-        </div>
+      <div class="ntv-hdr-group ntv-hgrp-dicts" title="Справочники">
+        <a id="subscribersBtn" class="btn ntv-admin-only" href="__NTVPLUS_BASE__/subscribers">👤 Абоненты</a>
+        <a id="packagesBtn" class="btn ntv-admin-only" href="__NTVPLUS_BASE__/packages">📦 Пакеты</a>
+      </div>
+      <div class="ntv-hdr-group ntv-hgrp-reports" title="Отчёт на дату">
+        <button id="balanceReportBtn" class="btn" type="button" title="История балансов: отчёт на выбранную дату">📅 Просмотреть отчёт на дату</button>
+      </div>
+      <div class="ntv-hdr-group ntv-hgrp-check" title="История, планировщик и выгрузка">
+        <a id="historyBtn" class="btn" href="__NTVPLUS_BASE__/history">📜 История</a>
+        <button id="schedulerBtn" class="btn ntv-admin-only" type="button">⏰ Планировщик</button>
+        <button id="exportBtn" class="btn" type="button">📥 XLSX</button>
+      </div>
+      <div class="ntv-hdr-group ntv-hgrp-settings" title="Настройки">
+        <button id="columnsBtn" class="btn" type="button">▦ Колонки</button>
+        <button id="consoleBtn" class="btn" type="button" title="Консоль выполнения">>_ Консоль</button>
+        <button id="settingsBtn" class="btn ntv-admin-only" type="button">⚙ Настройки</button>
       </div>
     </div>
   </div>
@@ -84,6 +61,11 @@
         <button id="stopRunBtn" class="btn ntv-stop-btn" type="button" title="Остановить текущую проверку НТВ-ПЛЮС" disabled>
           <span class="ntv-btn-label">■ ОСТАНОВИТЬ ПРОВЕРКУ</span>
         </button>
+      </div>
+      <div class="ntv-search-wrap ntv-controls-search">
+        <span class="ntv-search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" class="ntv-search" type="text"
+               placeholder="Поиск: договор, карта, ФИО, e-mail" autocomplete="off" />
       </div>
     </div>
     <div class="ntv-viewline">
@@ -223,9 +205,15 @@
       </div>
       <div id="recordPaidYears" class="ntv-paid-years"></div>
       <div class="ntv-paid-add-row">
+        <input id="recordPaidDateInput" type="date" aria-label="Дата фиксации оплаты" title="Дата, когда оплата зафиксирована" />
         <input id="recordPaidYearInput" type="number" min="2027" max="2100" step="1" value="2027" placeholder="2027" aria-label="Год оплаты с 2027 по 2100" />
         <button id="recordPaidYearAdd" class="ntv-btn ntv-btn-ghost" type="button">＋ Добавить год</button>
         <span id="recordPaidYearMsg" class="ntv-paid-add-msg" aria-live="polite"></span>
+      </div>
+      <div class="ntv-paid-next-row">
+        <label for="recordNextPayDate">Дата след. оплаты</label>
+        <input id="recordNextPayDate" type="date" aria-label="Дата следующей оплаты" />
+        <span class="ntv-paid-next-hint">Автоматически: дата фиксации оплаты + 1 год; можно изменить вручную.</span>
       </div>
       <div class="ntv-paid-note">Годы оплаты создаются вручную начиная с 2027. Строка в ведомости подсвечивается зелёным 2 месяца после отметки, затем становится обычной; в колонке «Оплачено за» и на главной остаётся последний оплаченный год.</div>
     </div>
@@ -377,7 +365,9 @@
         <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="balance" checked /> Баланс</label>
         <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="status" checked /> Статус</label>
         <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="events" checked /> События</label>
-        <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="packages" checked /> Пакеты</label>
+            <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="pkgMain" checked /> Основной пакет</label>
+            <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="pkgExtra" checked /> Доппакеты</label>
+            <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="pkgArchive" checked /> Архивный пакет</label>
         <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="smsInfo" checked /> SMS</label>
         <label class="ntv-check ntv-col-check"><input type="checkbox" data-col="checked" checked /> Проверено</label>
       </div>
@@ -471,6 +461,15 @@
       </div>
     </div>
 
+    <div class="ntv-settings-block">
+      <label class="ntv-check"><input type="checkbox" id="tgEnabled" /> <span>Telegram при ручном запуске</span></label>
+      <div class="ntv-field-hint" id="tgState">Используется Telegram-бот сервиса уведомлений и получатели из раздела «Telegram».</div>
+      <div class="ntv-inline-actions">
+        <button id="tgTestBtn" class="ntv-btn ntv-btn-soft" type="button"><span class="ntv-btn-label">Тест Telegram</span></button>
+        <span id="tgTestResult" class="ntv-inline-result"></span>
+      </div>
+    </div>
+
     <div class="ntv-settings-block ntv-settings-color">
       <div class="ntv-color-row">
         <div>
@@ -488,6 +487,15 @@
             <button type="button" class="ntv-swatch" data-color="#15803d" style="background:#15803d" title="Зелёный"></button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="ntv-settings-block">
+      <div class="ntv-form-section-title">Сервис и справка</div>
+      <div class="ntv-inline-actions" style="flex-wrap:wrap;gap:6px">
+        <a id="telegramBtn" class="ntv-btn ntv-btn-soft ntv-admin-only" href="__NTVPLUS_BASE__/telegram">✈ Telegram-уведомления</a>
+        <a id="usersBtn" class="ntv-btn ntv-btn-soft ntv-admin-only" href="__NTVPLUS_BASE__/users">👥 Пользователи и права</a>
+        <a id="helpBtn" class="ntv-btn ntv-btn-soft" href="__NTVPLUS_BASE__/help">❔ Справка и описание</a>
       </div>
     </div>
 
@@ -522,6 +530,70 @@
   </form>
 </dialog>
 
+<dialog id="balanceReportDialog" class="ntv-dialog ntv-bal-dialog">
+  <div class="ntv-dialog-form">
+    <div class="ntv-dialog-head">
+      <div>
+        <div class="ntv-eyebrow">ИСТОРИЯ БАЛАНСОВ</div>
+        <h3>Отчёт по балансам на дату</h3>
+      </div>
+      <button class="ntv-dialog-x" type="button" data-close="balanceReportDialog" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ntv-bal-top">
+      <button id="balCalToggle" class="btn" type="button" title="Показать или скрыть календарь">📅 Выбрать дату</button>
+      <span id="balSelectedLabel" class="ntv-bal-selected">Дата не выбрана</span>
+      <select id="balObjectFilter" class="ntv-object-select" aria-label="Объект для отчёта"></select>
+      <button id="balPrintBtn" class="btn" type="button" title="Печать отчёта" disabled>🖨 Печать</button>
+    </div>
+    <div id="balCalendar" class="ntv-bal-cal">
+      <div class="ntv-bal-cal-head">
+        <button type="button" id="balPrevMonth" class="ntv-bal-nav" aria-label="Предыдущий месяц">‹</button>
+        <b id="balMonthLabel"></b>
+        <button type="button" id="balNextMonth" class="ntv-bal-nav" aria-label="Следующий месяц">›</button>
+      </div>
+      <div class="ntv-bal-cal-week">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div id="balCalGrid" class="ntv-bal-cal-grid"></div>
+      <div class="ntv-bal-cal-legend"><span class="ntv-bal-legend-mark">✓</span><span>дата, за которую есть сохранённые балансы. Нажмите на неё, чтобы открыть отчёт.</span></div>
+    </div>
+    <div id="balReportWrap" class="ntv-bal-report-wrap">
+      <div id="balReportEmpty" class="ntv-bal-empty">Выберите дату в календаре — откроется отчёт с балансами на этот день.</div>
+      <div id="balReportContent" hidden>
+        <div class="ntv-bal-report-head">
+          <div class="ntv-bal-report-title">Отчёт по балансам на <span id="balReportDate"></span></div>
+          <div class="ntv-bal-report-summary" id="balReportSummary"></div>
+        </div>
+        <div class="ntv-table-wrap ntv-bal-table-wrap">
+          <table class="ntv-table ntv-bal-table">
+            <thead>
+              <tr>
+                <th>Объект</th>
+                <th>Договор</th>
+                <th>№ договора / карты</th>
+                <th>ФИО</th>
+                <th class="ntv-bal-num" title="Итого по договору на выбранную дату">Итого на выбранную дату</th>
+                <th class="ntv-bal-num" title="Итого по договору на текущую дату (текущий баланс)">Итого на текущую дату</th>
+                <th>Статус</th>
+                <th>Проверено</th>
+              </tr>
+            </thead>
+            <tbody id="balReportBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4"><b>ИТОГО</b></td>
+                <td class="ntv-bal-num" id="balReportTotal"><b>0,00 ₽</b></td>
+                <td class="ntv-bal-num" id="balReportCurrentTotal"><b>0,00 ₽</b></td>
+                <td colspan="2" id="balReportFootCount"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
   <div id="ntvConsoleBox" class="ntv-console-window" hidden role="dialog" aria-label="Консоль выполнения НТВ-ПЛЮС">
     <div class="ntv-console-hd" id="ntvConsoleDrag">
       <span class="ntv-console-dot" id="ntvConsoleDot"></span>
@@ -541,6 +613,6 @@
 </section>
 
 <div id="toast" class="ntv-toast" role="status" aria-live="polite" hidden></div>
-<script src="__NTVPLUS_BASE__/Sortable.min.js?v=110" defer></script>
-<script src="__NTVPLUS_BASE__/app.js?v=110" defer></script>
-<script src="__NTVPLUS_BASE__/console.js?v=110" defer></script>
+<script src="__NTVPLUS_BASE__/Sortable.min.js?v=140" defer></script>
+<script src="__NTVPLUS_BASE__/app.js?v=140" defer></script>
+<script src="__NTVPLUS_BASE__/console.js?v=140" defer></script>

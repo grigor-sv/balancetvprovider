@@ -22,7 +22,7 @@ if (!hasPassword && !hasHash) {
   setKey('NTV_ADMIN_PASSWORD', pass);
   setKey('NTV_ADMIN_USER', 'admin');
   const credText = [
-    '\ufeffBalanceTVProvider v1.3.2 (by GSV) — учётные данные администратора',
+    '\ufeffBalanceTVProvider v1.4.0 (by GSV) — учётные данные администратора',
     '============================================================',
     '',
     'Логин: admin',

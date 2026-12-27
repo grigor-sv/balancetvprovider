@@ -5,7 +5,7 @@
   --ntv-teal-dark: #0b5d57;
   --ntv-teal-soft: #e3f3f0;
   --ntv-teal-line: rgba(15, 118, 110, 0.24);
-  --ntv-crimson: var(--accent, #d92d4b);
+  --ntv-crimson: #d92d4b;
   --ntv-crimson-soft: #fdebed;
   --ntv-amber: #a85a08;
   --ntv-amber-soft: #fdf2df;
@@ -1360,11 +1360,11 @@ html[data-theme="dark"] .ntv-app {
 
 /* ── Компактный стиль в духе VM-ADM ──────────────────────────────────── */
 .ntv-app.ntv-vm {
-  --ntv-teal: var(--accent, var(--accent, #d13438));
+  --ntv-teal: var(--accent, #d13438);
   --ntv-teal-dark: #a5282c;
   --ntv-teal-soft: rgba(209, 52, 56, 0.08);
   --ntv-teal-line: rgba(209, 52, 56, 0.24);
-  --ntv-crimson: var(--accent, var(--accent, #d13438));
+  --ntv-crimson: var(--accent, #d13438);
   --ntv-crimson-soft: rgba(209, 52, 56, 0.08);
   --ntv-amber: #b45309;
   --ntv-amber-soft: #fef3c7;
@@ -1783,7 +1783,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm {
 }
 
 .ntv-app.ntv-vm .ntv-btn-primary {
-  background: var(--accent, var(--accent, #d13438));
+  background: var(--accent, #d13438);
   box-shadow: none;
 }
 
@@ -4198,7 +4198,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   height: 27px;
   border-radius: 6px;
   font-size: 12px;
-  background: var(--accent, #d13438);
+  background: #d13438;
   box-shadow: none;
 }
 
@@ -4347,7 +4347,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
 .ntv-contract-dialog .ntv-strip-field select:focus,
 .ntv-contract-dialog .ntv-pay-row .ntv-money-field:focus-within {
   outline: none;
-  border-color: var(--accent, #d13438);
+  border-color: #d13438;
   box-shadow: 0 0 0 2px rgba(209, 52, 56, 0.1);
 }
 
@@ -4528,7 +4528,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   width: 13px;
   height: 13px;
   margin: 0;
-  accent-color: var(--accent, #d13438);
+  accent-color: #d13438;
 }
 
 .ntv-contract-dialog .ntv-dialog-actions {
@@ -4613,6 +4613,13 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
 }
 .ntv-count {
   font-size: 12px;
+}
+.ntv-vpn-actions .btn {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: 8px;
 }
 .ntv-bulkbar .btn {
   height: 32px;
@@ -4916,7 +4923,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   width: 14px;
   height: 14px;
   margin: 0;
-  accent-color: var(--accent, #d13438);
+  accent-color: #d13438;
 }
 
 .ntv-pkg-period {
@@ -5053,7 +5060,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
 
 .ntv-sort-btn:hover,
 .ntv-sort-btn.is-active {
-  color: var(--accent, #d13438);
+  color: #d13438;
 }
 
 .ntv-sort-arrow {
@@ -5265,17 +5272,83 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   background: rgba(255, 255, 255, 0.18);
 }
 
+/* ── VPN для запросов к НТВ-ПЛЮС ─────────────────────────────────────── */
+.ntv-vpn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ntv-line);
+  border-radius: 8px;
+  background: var(--ntv-surface);
+  font-size: 11px;
+}
 
+.ntv-vpn-main {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
 
+.ntv-vpn-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
 
+.ntv-vpn-dot.is-on {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
 
+html[data-theme="dark"] .ntv-vpn-dot.is-on {
+  background: #4ade80;
+}
 
+.ntv-vpn-label {
+  color: var(--ntv-text);
+  font-weight: 700;
+}
 
+.ntv-vpn-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
 
+.ntv-vpn-bar .btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 11px;
+}
 
+.ntv-vpn-result {
+  color: var(--ntv-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
 
+.ntv-vpn-result.is-ok {
+  color: var(--ntv-green);
+  font-weight: 700;
+}
 
 /* Финальные размеры кнопок поверх поздних правил */
+.ntv-vpn-bar .btn {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
 .ntv-packages-bulk .btn {
   height: 32px;
   min-height: 32px;
@@ -5295,7 +5368,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   --ntv-ui-line-strong: #b9c4d3;
   --ntv-ui-surface: #ffffff;
   --ntv-ui-soft: #f4f7fa;
-  --ntv-ui-accent: var(--accent, #d13438);
+  --ntv-ui-accent: #d13438;
   --ntv-ui-accent-dark: #b3262b;
 }
 
@@ -5484,7 +5557,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
 }
 .ntv-app.ntv-vm .ntv-object-select:focus-visible {
   outline: none;
-  border-color: var(--accent, #d13438);
+  border-color: #d13438;
   box-shadow: 0 0 0 3px rgba(209, 52, 56, 0.12);
 }
 .ntv-app.ntv-vm .ntv-obj-tabs .ntv-icon-btn,
@@ -5539,7 +5612,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
 }
 .ntv-search:focus {
   outline: none;
-  border-color: var(--accent, #d13438);
+  border-color: #d13438;
   box-shadow: 0 0 0 3px rgba(209, 52, 56, 0.1);
 }
 
@@ -5627,6 +5700,26 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   letter-spacing: -0.01em;
 }
 
+/* VPN, массовые действия, фильтры и консоль */
+.ntv-vpn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border: 1px solid #e7ecf3;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+.ntv-vpn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ntv-vpn-bar .btn,
 .ntv-bulkbar .btn,
 .ntv-packages-bulk .btn {
   height: 32px;
@@ -5700,7 +5793,7 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   background: #f4f7fa;
 }
 .ntv-dialog .ntv-days label:has(input:checked) {
-  border-color: var(--accent, #d13438);
+  border-color: #d13438;
   background: #fdf2f2;
   color: #9f1f24;
 }
@@ -5708,13 +5801,13 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   width: 14px;
   height: 14px;
   margin: 0;
-  accent-color: var(--accent, #d13438);
+  accent-color: #d13438;
 }
 .ntv-app input[type="checkbox"],
 .ntv-dialog input[type="checkbox"],
 .ntv-app input[type="radio"],
 .ntv-dialog input[type="radio"] {
-  accent-color: var(--accent, #d13438);
+  accent-color: #d13438;
 }
 .ntv-app .ntv-table tbody input[type="checkbox"] {
   width: 16px;
@@ -5807,6 +5900,13 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   .ntv-service-filter .ntv-service-btn {
     flex: 1 1 0;
   }
+  .ntv-vpn-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .ntv-vpn-actions .btn {
+    flex: 1 1 auto;
+  }
   .ntv-dialog .ntv-dialog-actions {
     flex-wrap: wrap;
   }
@@ -5815,8 +5915,20 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
   }
 }
 
+.ntv-vpn-result.is-error {
+  color: var(--ntv-red);
+  font-weight: 700;
+}
 
+.ntv-vpn-result.is-info {
+  color: var(--ntv-muted);
+}
 
+#vpnToggleBtn.is-on {
+  border-color: var(--ntv-green);
+  color: var(--ntv-green);
+  background: var(--ntv-green-soft);
+}
 
 /* Ручные пакеты в карточке договора */
 .ntv-manual-pkg-block {
@@ -6283,8 +6395,8 @@ html[data-theme="dark"] .ntv-app.ntv-vm .ntv-table th.ntv-group-th {
 }
 .ntv-contract-dialog .ntv-dialog-actions .ntv-btn-primary {
   min-width: 150px;
-  background: var(--accent, #d13438);
-  border-color: var(--accent, #d13438);
+  background: #d13438;
+  border-color: #d13438;
   box-shadow: 0 4px 12px rgba(209, 52, 56, 0.22);
 }
 .ntv-contract-dialog .ntv-dialog-actions .ntv-btn-primary:hover:not(:disabled) {
@@ -6532,12 +6644,15 @@ body .container .ntv-app.ntv-vm .ntv-count {
   border-top-color: #e8edf3;
 }
 
+/* VPN и вторичные панели: спокойные нейтральные поверхности */
+.ntv-vpn-bar,
 .ntv-bulkbar {
   border-color: #e2e8f0;
   border-radius: 6px;
   background: #f8fafc;
   box-shadow: none;
 }
+.ntv-vpn-bar .btn,
 .ntv-bulkbar .btn,
 .ntv-packages-bulk .btn {
   border-color: #dbe2ea;
@@ -6545,6 +6660,16 @@ body .container .ntv-app.ntv-vm .ntv-count {
   background: #fff;
   color: #334155;
   box-shadow: none;
+}
+#vpnToggleBtn.is-on,
+.ntv-app #vpnToggleBtn.is-on {
+  border-color: #b6c1cf !important;
+  background: #fff !important;
+  color: #1c2533 !important;
+  box-shadow: none !important;
+}
+.ntv-vpn-result.is-ok {
+  color: #166534;
 }
 
 /* Диалоги: единый строгий вид, нейтральный фокус */
@@ -7738,6 +7863,11 @@ body .container .ntv-app.ntv-vm #registerTable > thead > tr > th:first-child {
   font-size: 11px;
   line-height: 1.4;
 }
+.ntv-app.ntv-vm .ntv-panel .ntv-vpn-bar {
+  margin-top: 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+}
 .ntv-viewline {
   margin-bottom: 4px;
 }
@@ -8375,6 +8505,21 @@ body .container .ntv-app.ntv-vm .ntv-viewline {
   margin-top: 8px;
   padding-top: 6px;
 }
+.ntv-vpn-status {
+  margin: 0 4px 0 0 !important;
+  padding: 4px 8px !important;
+  border: 1px solid #e2eaf2 !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #5f6f82 !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 @media (max-width: 900px) {
   body .container .ntv-app.ntv-vm .ntv-controls-row .ntv-object-field.ntv-compact-field {
     flex: 1 1 160px;
@@ -8389,6 +8534,10 @@ body .container .ntv-app.ntv-vm .ntv-viewline {
 @media (max-width: 640px) {
   body .container .ntv-app.ntv-vm .ntv-controls-row .ntv-object-field.ntv-compact-field {
     flex: 1 1 100%;
+  }
+  .ntv-vpn-status {
+    white-space: normal;
+    width: 100%;
   }
 }
 
@@ -8663,6 +8812,7 @@ body .container .ntv-app.ntv-vm #registerTable > tbody > tr > td .ntv-to-pay {
   color: #256b3b;
 }
 
+/* Без жирного шрифта в шапке, панели управления и строке VPN */
 body .container .ntv-app.ntv-vm .ntv-hdr,
 body .container .ntv-app.ntv-vm .ntv-hdr h2,
 body .container .ntv-app.ntv-vm .ntv-hdr .btn,
@@ -8675,6 +8825,10 @@ body .container .ntv-app.ntv-vm .ntv-panel .ntv-compact-field .ntv-object-select
 body .container .ntv-app.ntv-vm .ntv-panel .ntv-object-tools .ntv-icon-btn,
 body .container .ntv-app.ntv-vm .ntv-panel .ntv-object-actions .btn,
 body .container .ntv-app.ntv-vm .ntv-panel .ntv-viewline h3,
+body .container .ntv-app.ntv-vm .ntv-panel .ntv-vpn-label,
+body .container .ntv-app.ntv-vm .ntv-panel .ntv-vpn-result,
+body .container .ntv-app.ntv-vm .ntv-panel .ntv-vpn-bar .btn,
+body .container .ntv-app.ntv-vm .ntv-panel .ntv-vpn-status,
 body .container .ntv-app.ntv-vm .ntv-panel .ntv-count,
 body .container .ntv-app.ntv-vm .ntv-bulkbar,
 body .container .ntv-app.ntv-vm .ntv-bulkbar .btn,
@@ -9694,6 +9848,261 @@ body .container .ntv-app.ntv-vm #registerTable .ntv-cell-drag .ntv-drag-handle:h
   box-shadow: 0 -4px 0 #334155, 0 4px 0 #334155 !important;
 }
 
+/* ===== История балансов: календарь доступных дат и отчёт на дату ===== */
+.ntv-bal-dialog{width:min(1120px,96vw);max-width:1120px}
+.ntv-bal-dialog .ntv-dialog-form{display:flex;flex-direction:column;gap:12px}
+.ntv-bal-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ntv-bal-selected{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--text);padding:4px 10px;border-radius:999px;background:color-mix(in srgb, var(--accent) 12%, var(--bg2));border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border));white-space:nowrap}
+.ntv-bal-top .ntv-object-select{margin-left:auto;min-width:170px;max-width:240px;height:34px;border-radius:10px}
+.ntv-bal-dialog .ntv-dialog-head h3{font-size:17px;letter-spacing:-.01em}
+.ntv-bal-cal{position:relative;max-width:460px;width:100%;margin:2px auto 4px;padding:16px 16px 14px;border:1px solid color-mix(in srgb, var(--accent) 20%, var(--border));border-radius:20px;background:radial-gradient(130% 90% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 55%),linear-gradient(180deg, var(--card), color-mix(in srgb, var(--bg2) 70%, var(--card)));box-shadow:0 18px 44px -24px rgba(15,23,42,.45),0 2px 6px rgba(15,23,42,.05),inset 0 1px 0 rgba(255,255,255,.06);animation:ntvBalIn .22s ease-out}
+@keyframes ntvBalIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.ntv-bal-cal[hidden]{display:none}
+.ntv-bal-cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 2px}
+.ntv-bal-cal-head b{font-size:16px;font-weight:800;letter-spacing:-.015em;color:var(--text);text-transform:capitalize}
+.ntv-bal-nav{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb, var(--border) 80%, transparent);border-radius:50%;background:color-mix(in srgb, var(--card) 82%, transparent);color:var(--text);cursor:pointer;font-size:20px;line-height:1;padding:0 0 2px;transition:all .15s ease;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.ntv-bal-nav:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 14%, var(--card));color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 10px -4px color-mix(in srgb, var(--accent) 45%, transparent)}
+.ntv-bal-nav:active{transform:translateY(0)}
+.ntv-bal-cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;padding:6px 4px;border-radius:12px;background:color-mix(in srgb, var(--bg2) 75%, transparent);border:1px solid color-mix(in srgb, var(--border) 55%, transparent)}
+.ntv-bal-cal-week span{text-align:center;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ntv-bal-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.ntv-bal-cal-pad{height:46px}
+.ntv-bal-day{position:relative;height:46px;border:1px solid transparent;border-radius:12px;background:transparent;color:color-mix(in srgb, var(--muted) 75%, transparent);font:inherit;font-size:12.5px;font-weight:500;cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;transition:background .15s ease,border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.ntv-bal-day:disabled{opacity:.55}
+.ntv-bal-day.has-data{cursor:pointer;background:color-mix(in srgb, var(--accent) 8%, var(--card));border-color:color-mix(in srgb, var(--accent) 28%, var(--border));color:var(--text);font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ntv-bal-day.has-data:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 15%, var(--card));transform:translateY(-1px);box-shadow:0 6px 14px -6px color-mix(in srgb, var(--accent) 50%, transparent)}
+.ntv-bal-day.is-today{box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 65%, var(--border))}
+.ntv-bal-day.has-data.is-today{box-shadow:inset 0 0 0 1.5px var(--accent),0 1px 2px rgba(15,23,42,.04)}
+.ntv-bal-day.is-selected,.ntv-bal-day.has-data.is-selected{background:linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, #ffffff 12%), var(--accent));border-color:var(--accent);color:#fff;box-shadow:0 10px 22px -10px color-mix(in srgb, var(--accent) 70%, transparent),inset 0 1px 0 rgba(255,255,255,.28);transform:translateY(-1px)}
+.ntv-bal-daynum{line-height:1}
+.ntv-bal-check{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;font-size:8px;line-height:1;font-weight:900;background:color-mix(in srgb, var(--accent) 18%, transparent);color:var(--accent)}
+.ntv-bal-day.is-selected .ntv-bal-check{background:rgba(255,255,255,.26);color:#fff}
+.ntv-bal-cal-legend{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed color-mix(in srgb, var(--border) 70%, transparent);font-size:10.5px;line-height:1.35;color:var(--muted);text-align:left}
+.ntv-bal-legend-mark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:color-mix(in srgb, var(--accent) 16%, var(--card));border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border));color:var(--accent);font-size:9px;font-weight:900}
+@media (max-width:640px){.ntv-bal-top .ntv-object-select{margin-left:0}.ntv-bal-cal{padding:12px}.ntv-bal-day{height:42px}}
+.ntv-bal-report-wrap{min-height:60px}
+.ntv-bal-empty{padding:18px 12px;text-align:center;font-size:13px;color:var(--muted);border:1px dashed var(--border);border-radius:10px}
+.ntv-bal-report-head{display:flex;flex-direction:column;gap:4px;margin:2px 0 8px}
+.ntv-bal-report-title{font-size:14px;font-weight:700;color:var(--text)}
+.ntv-bal-report-summary{font-size:12px;color:var(--muted)}
+.ntv-bal-table-wrap{max-height:52vh;overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.ntv-bal-table{width:100%;font-size:12px}
+.ntv-bal-table th{white-space:nowrap}
+.ntv-bal-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.ntv-bal-num.is-negative{color:#dc2626}
+.ntv-bal-off{display:inline-block;font-size:9px;font-weight:700;padding:0 4px;border-radius:4px;background:var(--bg2);color:var(--muted);border:1px solid var(--border);vertical-align:1px}
+@media (max-width:640px){ .ntv-bal-top .ntv-object-select{margin-left:0} }
+@media print {
+  body * { visibility: hidden !important; }
+  #balanceReportDialog, #balanceReportDialog * { visibility: visible !important; }
+  #balanceReportDialog { position: fixed !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: auto !important; width: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: #fff !important; color: #000 !important; overflow: visible !important; }
+  #balanceReportDialog .ntv-dialog-x, #balanceReportDialog .ntv-bal-top, #balanceReportDialog #balCalendar { display: none !important; }
+  #balanceReportDialog .ntv-bal-table-wrap { max-height: none !important; overflow: visible !important; border: 1px solid #999 !important; }
+  #balanceReportDialog .ntv-bal-report-wrap, #balanceReportDialog #balReportContent { display: block !important; }
+}
+
+/* ===== Свойства пакетов: колонки-галочки ===== */
+.ntv-pkg-prop-cell{text-align:center;white-space:nowrap}
+.ntv-prop-yes{color:#16a34a;font-weight:700;font-size:13px}
+.ntv-prop-no{color:var(--muted);opacity:.45}
+.ntv-pkg-prop-badge.is-promo{font-size:8px;letter-spacing:.01em}
+
+/* ===== Массовое назначение свойств пакетов и красная колонка «В год» ===== */
+.ntv-packages-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.ntv-packages-bulk-actions{display:flex;flex-wrap:wrap;gap:6px}
+.ntv-pkg-bulk-props{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;flex:1 1 100%;padding-top:9px;border-top:1px dashed var(--border)}
+.ntv-pkg-bulk-props-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ntv-pkg-bulk-check{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;color:var(--text);cursor:pointer;white-space:nowrap;padding:4px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card);transition:all .15s ease}
+.ntv-pkg-bulk-check input{accent-color:var(--accent);margin:0}
+.ntv-pkg-bulk-check:has(input:checked){border-color:var(--accent);background:color-mix(in srgb, var(--accent) 10%, var(--card));font-weight:600}
+.ntv-pkg-bulk-check:has(input:disabled){opacity:.5;cursor:default}
+.ntv-packages-table th.ntv-pkg-annual-th,
+.ntv-packages-table th.ntv-pkg-annual-th .ntv-sort-btn{color:#dc2626!important;font-weight:700!important}
+.ntv-packages-table td.ntv-pkg-annual-total{color:#dc2626!important;font-weight:700!important;background:color-mix(in srgb, #dc2626 4%, transparent)}
+.ntv-packages-table tr:hover td.ntv-pkg-annual-total{background:color-mix(in srgb, #dc2626 8%, transparent)}
+
+/* ===== История стоимости пакетов ===== */
+.ntv-pkg-history-list{display:flex;flex-direction:column;gap:5px;margin:6px 0 8px;max-height:190px;overflow:auto}
+.ntv-pkg-history-row{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg2);font-size:12px}
+.ntv-pkg-history-row.is-current{border-color:color-mix(in srgb, var(--accent) 40%, var(--border));background:color-mix(in srgb, var(--accent) 8%, var(--card))}
+.ntv-pkg-history-period{font-weight:600;min-width:96px}
+.ntv-pkg-history-price{font-weight:700;font-variant-numeric:tabular-nums}
+.ntv-pkg-history-badge{font-size:9px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--accent);color:#fff;letter-spacing:.02em}
+.ntv-pkg-history-del{margin-left:auto;width:26px;height:26px;font-size:11px;min-width:26px}
+.ntv-pkg-history-empty{font-size:12px;color:var(--muted);padding:6px 2px}
+.ntv-pkg-history-add{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ntv-pkg-history-add[hidden]{display:none}
+.ntv-pkg-history-add input[type=date],.ntv-pkg-history-add input[type=text]{height:30px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);padding:0 8px;font-size:12px;box-sizing:border-box}
+.ntv-pkg-history-add input[type=date]{width:136px}
+.ntv-pkg-history-add input[type=text]{width:100px}
+.ntv-pkg-history-annual{display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
+.ntv-pkg-history-add .btn{height:30px}
+
+/* ===== Визуальная группировка пакетов по категориям ===== */
+.ntv-packages-page .ntv-history-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ntv-pkg-view-opts{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-left:4px}
+.ntv-pkg-group-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text);cursor:pointer;white-space:nowrap}
+.ntv-pkg-group-toggle input{accent-color:var(--accent);margin:0}
+.ntv-pkg-legend{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}
+.ntv-pkg-legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ntv-pkg-legend-item i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c)}
+.ntv-pkg-legend-item.is-main{--c:#2563eb}
+.ntv-pkg-legend-item.is-extra{--c:#0d9488}
+.ntv-pkg-legend-item.is-archive{--c:#7c3aed}
+.ntv-packages-directory tr.ntv-pkg-group-row > td{padding:7px 12px!important;border-top:1px solid var(--border)!important;border-bottom:1px solid var(--border)!important;background:color-mix(in srgb, var(--g) 11%, var(--bg2))!important;border-left:4px solid var(--g)!important}
+.ntv-packages-directory tr.ntv-pkg-group-main{--g:#2563eb}
+.ntv-packages-directory tr.ntv-pkg-group-extra{--g:#0d9488}
+.ntv-packages-directory tr.ntv-pkg-group-archive{--g:#7c3aed}
+.ntv-packages-directory tr.ntv-pkg-group-none{--g:#6b7280}
+.ntv-pkg-group-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--g)}
+.ntv-pkg-group-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;margin-left:8px;border-radius:999px;font-size:10px;font-weight:700;color:#fff;background:var(--g);vertical-align:1px}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-main > td{background:color-mix(in srgb, #2563eb 4%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-extra > td{background:color-mix(in srgb, #0d9488 4%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-archive > td{background:color-mix(in srgb, #7c3aed 4.5%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-none > td{background:color-mix(in srgb, #6b7280 3%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-main > td.ntv-pkg-annual-total{background:color-mix(in srgb, #dc2626 5%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-extra > td.ntv-pkg-annual-total{background:color-mix(in srgb, #dc2626 5%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-archive > td.ntv-pkg-annual-total{background:color-mix(in srgb, #dc2626 5%, transparent)!important}
+.ntv-packages-directory tr.ntv-pkg-row:hover > td{background:color-mix(in srgb, var(--accent) 9%, var(--card))!important}
+.ntv-packages-directory tr.ntv-pkg-row.is-selected > td{background:color-mix(in srgb, var(--accent) 14%, var(--card))!important}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-main > td:first-child{box-shadow:inset 3px 0 0 #2563eb}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-extra > td:first-child{box-shadow:inset 3px 0 0 #0d9488}
+.ntv-packages-directory tr.ntv-pkg-row.ntv-pkg-cat-archive > td:first-child{box-shadow:inset 3px 0 0 #7c3aed}
+.ntv-packages-directory td:nth-child(6) .ntv-prop-yes{color:#d97706!important}
+
+/* ===== Шапка главной: тематические группы кнопок и поиск в панели управления ===== */
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;overflow:visible!important;max-width:100%!important;box-sizing:border-box!important}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{display:flex!important;flex:1 1 100%!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important;gap:7px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-group{display:inline-flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important;padding:3px 5px!important;border:1px solid color-mix(in srgb, var(--border) 80%, transparent)!important;border-left:3px solid var(--g, var(--border))!important;border-radius:10px!important;background:color-mix(in srgb, var(--bg2) 60%, transparent)!important;max-width:100%!important}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-group .btn,
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-group a.btn{height:30px!important;min-height:30px!important;padding:0 9px!important;font-size:11.5px!important;border-radius:8px!important;white-space:nowrap!important}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-group .btn:hover{background:var(--card)!important}
+.ntv-hgrp-contracts{--g:#2563eb}
+.ntv-hgrp-check{--g:#0d9488}
+.ntv-hgrp-dicts{--g:#7c3aed}
+.ntv-hgrp-reports{--g:#d97706}
+.ntv-hgrp-settings{--g:#64748b}
+body .container .ntv-app.ntv-vm .ntv-controls-row .ntv-search-wrap.ntv-controls-search{flex:1 1 150px!important;min-width:140px!important;max-width:340px!important;margin-left:auto!important;height:34px!important}
+body .container .ntv-app.ntv-vm .ntv-controls-row .ntv-search-wrap.ntv-controls-search .ntv-search{height:34px!important;padding:0 10px 0 31px!important;font-size:12px!important;border-radius:8px!important}
+
+/* ===== Календарь «История балансов» — компактный ===== */
+.ntv-bal-cal{max-width:360px!important;padding:12px 12px 10px!important;border-radius:16px!important;margin:0 auto 4px!important}
+.ntv-bal-cal-head{margin-bottom:8px!important;padding:0 2px!important}
+.ntv-bal-cal-head b{font-size:14px!important}
+.ntv-bal-nav{width:28px!important;height:28px!important;font-size:17px!important;padding:0 0 1px!important}
+.ntv-bal-cal-week{margin-bottom:4px!important;padding:4px 3px!important;border-radius:9px!important;gap:2px!important}
+.ntv-bal-cal-week span{font-size:8.5px!important;letter-spacing:.05em!important}
+.ntv-bal-cal-grid{gap:3px!important}
+.ntv-bal-cal-pad{height:34px!important}
+.ntv-bal-day{height:34px!important;border-radius:9px!important;font-size:11px!important;gap:0!important}
+.ntv-bal-daynum{font-size:11px!important;line-height:1!important}
+.ntv-bal-check{width:11px!important;height:11px!important;font-size:7px!important}
+.ntv-bal-cal-legend{margin-top:8px!important;padding-top:7px!important;font-size:9px!important;gap:4px!important;line-height:1.3!important}
+.ntv-bal-legend-mark{width:13px!important;height:13px!important;font-size:8px!important}
+
+/* ===== Дата оплаты и дата следующей оплаты в карточке договора ===== */
+.ntv-paid-add-row input[type="date"]{width:126px!important;font-weight:600}
+.ntv-paid-next-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 10px;border:1px solid #b9d8c1;border-radius:10px;background:#f2faf4}
+.ntv-paid-next-row label{font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#166534;white-space:nowrap}
+.ntv-paid-next-row input[type="date"]{width:132px;height:30px;padding:0 8px;border:1px solid #b9d8c1;border-radius:7px;background:#fff;color:#1e2b3c;font:inherit;font-size:11.5px;font-weight:700;box-sizing:border-box}
+.ntv-paid-next-row input[type="date"]:focus{outline:none;border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.14)}
+.ntv-paid-next-hint{font-size:10.5px;color:#5b7a61;line-height:1.3}
+
+/* ===== Дата оплаты: ровная строка ввода ===== */
+.ntv-paid-add-row input[type="number"]{width:82px!important;flex:0 0 82px!important}
+.ntv-paid-add-row input[type="date"]{flex:0 0 126px!important}
+
+/* ===== Ручки перетаскивания: строго по центру ячейки ===== */
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-drag {
+  position: relative !important;
+  padding: 0 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  line-height: 0 !important;
+}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-drag .ntv-drag-handle {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  min-width: 0 !important;
+  height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  line-height: 0 !important;
+  box-sizing: border-box !important;
+}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-drag .ntv-drag-handle::before {
+  margin: 0 !important;
+}
+
+/* ===== Шапка главной: воздух между группами кнопок ===== */
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{gap:12px 12px!important;row-gap:9px!important}
+
+/* ===== Шапка главной: группа «Колонки / Настройки» у правого края ===== */
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hgrp-settings{margin-left:auto!important}
+
+
+/* ===== Шапка главной: ровная строка групп кнопок ===== */
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:space-between!important;
+  align-items:stretch!important;
+  gap:10px 14px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group{
+  flex:0 0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  min-height:38px!important;
+  padding:4px 7px!important;
+  gap:4px!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  border-radius:11px!important;
+  box-sizing:border-box!important;
+  background:color-mix(in srgb,var(--bg2) 70%, transparent)!important;
+  border:1px solid color-mix(in srgb,var(--border) 85%, transparent)!important;
+  border-left:3px solid var(--g, var(--border))!important;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)!important;
+}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group .btn,
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group a.btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  height:30px!important;
+  min-height:30px!important;
+  padding:0 9px!important;
+  margin:0!important;
+  line-height:1!important;
+  font-size:11.5px!important;
+  border-radius:8px!important;
+  white-space:nowrap!important;
+  box-sizing:border-box!important;
+}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group .btn:hover,
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group a.btn:hover{
+  background:var(--card)!important;
+}
+@media (max-width:1180px){
+  body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{
+    justify-content:flex-start!important;
+    gap:9px 10px!important;
+  }
+}
 
 /* ===== Цвет портала: все внутренние акцентные переменные следуют выбранному цвету ===== */
 .ntv-app, .ntv-app.ntv-vm, .ntv-dialog {

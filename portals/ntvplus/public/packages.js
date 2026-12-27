@@ -3,7 +3,40 @@
 
   var BASE = String(window.NTVPLUS_BASE || '/ntvplus').replace(/\/+$/, '');
   var API = BASE + '/api';
-  var state = { packages: [], busy: false, timer: null, editingId: null, selected: new Set(), sortKey: 'name', sortDir: 1 };
+  var GROUPED_KEY = 'ntvplus.packages.grouped.v1';
+  var state = { packages: [], busy: false, timer: null, editingId: null, selected: new Set(), sortKey: 'name', sortDir: 1, grouped: true };
+
+  function loadGroupedPref() {
+    try {
+      var raw = window.localStorage.getItem(GROUPED_KEY);
+      return raw !== '0';
+    } catch (e) { return true; }
+  }
+
+  function saveGroupedPref() {
+    try { window.localStorage.setItem(GROUPED_KEY, state.grouped ? '1' : '0'); } catch (e) { /* ignore */ }
+  }
+
+  function packageCategory(pkg) {
+    if (pkg && pkg.isMain === true) return 'main';
+    if (pkg && pkg.isArchive === true) return 'archive';
+    if (pkg && pkg.isExtra === true) return 'extra';
+    return 'none';
+  }
+
+  function packageGroups(list) {
+    var defs = [
+      { key: 'main', title: 'Основные пакеты (только ТВ)' },
+      { key: 'extra', title: 'Дополнительные пакеты' },
+      { key: 'archive', title: 'Архивные пакеты' },
+      { key: 'none', title: 'Без категории' }
+    ];
+    var buckets = { main: [], extra: [], archive: [], none: [] };
+    list.forEach(function (p) { buckets[packageCategory(p)].push(p); });
+    return defs.filter(function (d) { return buckets[d.key].length > 0; }).map(function (d) {
+      return { key: d.key, title: d.title, items: buckets[d.key] };
+    });
+  }
 
   function byId(id) { return document.getElementById(id); }
 
@@ -31,6 +64,29 @@
     if (!/^\d+(?:[.,]\d{1,2})?$/.test(compact)) return NaN;
     var n = Number(compact.replace(',', '.'));
     return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+  }
+
+  function todayDateStr() {
+    var d = new Date();
+    function p2(n) { return n < 10 ? '0' + n : String(n); }
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  }
+
+  function fmtDateShort(ds) {
+    var p = String(ds || '').split('-');
+    if (p.length !== 3) return ds || '—';
+    return p[2] + '.' + p[1] + '.' + p[0];
+  }
+
+  function effectiveEntry(history, date) {
+    var list = Array.isArray(history) ? history : [];
+    if (!list.length) return null;
+    var d = date || todayDateStr();
+    var found = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].from <= d) found = list[i];
+    }
+    return found || list[0];
   }
 
   function effectivePrice(pkg) {
@@ -117,6 +173,17 @@
     return td;
   }
 
+  function propCell(flag, label) {
+    var td = document.createElement('td');
+    td.className = 'ntv-pkg-prop-cell';
+    var span = document.createElement('span');
+    span.className = flag ? 'ntv-prop-yes' : 'ntv-prop-no';
+    span.textContent = flag ? '✓' : '—';
+    if (flag) span.title = label;
+    td.appendChild(span);
+    return td;
+  }
+
   function sortPackages(list) {
     var key = state.sortKey;
     var dir = state.sortDir < 0 ? -1 : 1;
@@ -131,6 +198,18 @@
           va = effectivePrice(a); vb = effectivePrice(b);
           if (va === null) va = -Infinity;
           if (vb === null) vb = -Infinity;
+          break;
+        case 'main':
+          va = a.isMain === true ? 1 : 0; vb = b.isMain === true ? 1 : 0;
+          break;
+        case 'extra':
+          va = a.isExtra === true ? 1 : 0; vb = b.isExtra === true ? 1 : 0;
+          break;
+        case 'archive':
+          va = a.isArchive === true ? 1 : 0; vb = b.isArchive === true ? 1 : 0;
+          break;
+        case 'promo':
+          va = a.isPromo === true ? 1 : 0; vb = b.isPromo === true ? 1 : 0;
           break;
         case 'period':
           va = a.isAnnual === true ? 1 : 0;
@@ -181,6 +260,8 @@
     count.textContent = 'Пакетов: ' + state.packages.length;
     refreshBtn.disabled = state.busy;
     if (addBtn) addBtn.disabled = state.busy;
+    var groupToggle = byId('packagesGroupToggle');
+    if (groupToggle) { groupToggle.checked = state.grouped; groupToggle.disabled = state.busy; }
 
     var allCheck = byId('packagesSelectAll');
     if (allCheck) {
@@ -193,15 +274,19 @@
     if (bulkBar) bulkBar.hidden = state.selected.size === 0;
     var bulkCount = byId('packagesBulkCount');
     if (bulkCount) bulkCount.textContent = 'Выбрано: ' + state.selected.size;
-    ['packagesBulkAnnualBtn', 'packagesBulkMonthlyBtn', 'packagesBulkDeleteBtn', 'packagesBulkClearBtn'].forEach(function (id) {
+    ['packagesBulkAnnualBtn', 'packagesBulkMonthlyBtn', 'packagesBulkDeleteBtn', 'packagesBulkClearBtn', 'packagesBulkPropApplyBtn', 'packagesBulkPropClearBtn'].forEach(function (id) {
       var btn = byId(id);
       if (btn) btn.disabled = state.busy || state.selected.size === 0;
+    });
+    ['bulkPropMain', 'bulkPropExtra', 'bulkPropArchive', 'bulkPropPromo'].forEach(function (id) {
+      var cb = byId(id);
+      if (cb) cb.disabled = state.busy || state.selected.size === 0;
     });
 
     if (!state.packages.length) {
       var tr = document.createElement('tr');
       var td = document.createElement('td');
-      td.colSpan = 9;
+      td.colSpan = 13;
       td.className = 'ntv-history-empty';
       td.textContent = 'Пакетов пока нет. Запустите проверку договоров — пакеты из результатов появятся здесь автоматически.';
       tr.appendChild(td);
@@ -210,10 +295,10 @@
       return;
     }
 
-    sortPackages(state.packages).forEach(function (pkg) {
+    function buildRow(pkg, category) {
       var tr = document.createElement('tr');
       tr.setAttribute('data-package-id', pkg.id);
-      if (state.selected.has(pkg.id)) tr.className = 'is-selected';
+      tr.className = 'ntv-pkg-row' + (category ? ' ntv-pkg-cat-' + category : '') + (state.selected.has(pkg.id) ? ' is-selected' : '');
 
       var checkCell = document.createElement('td');
       checkCell.className = 'ntv-pkg-check-cell';
@@ -236,23 +321,14 @@
       var priceValue = effectivePrice(pkg);
       var isAnnual = pkg.isAnnual === true;
       var nameCell = makeCell(pkg.name, 'ntv-pkg-name-cell', pkg.name);
-      var nameWrap = nameCell.firstChild;
-      if (pkg.isArchive === true) {
-        var archiveBadge = document.createElement('span');
-        archiveBadge.className = 'ntv-pkg-prop-badge is-archive';
-        archiveBadge.textContent = 'архив';
-        nameWrap.appendChild(archiveBadge);
-      }
-      if (pkg.isPromo === true) {
-        var promoBadge = document.createElement('span');
-        promoBadge.className = 'ntv-pkg-prop-badge is-promo';
-        promoBadge.textContent = 'акция';
-        nameWrap.appendChild(promoBadge);
-      }
       tr.appendChild(nameCell);
+      tr.appendChild(propCell(pkg.isMain === true, 'Основной пакет'));
+      tr.appendChild(propCell(pkg.isExtra === true, 'Дополнительный пакет'));
+      tr.appendChild(propCell(pkg.isArchive === true, 'Архивный пакет'));
+      tr.appendChild(propCell(pkg.isPromo === true, 'Участник акции'));
       tr.appendChild(makeCell(fmtMoney(priceValue), 'ntv-pkg-price'));
       tr.appendChild(makeCell(isAnnual ? 'на год' : 'в месяц', 'ntv-pkg-period'));
-      tr.appendChild(makeCell(fmtMoney(effectiveAnnual(pkg)), 'ntv-pkg-price'));
+      tr.appendChild(makeCell(fmtMoney(effectiveAnnual(pkg)), 'ntv-pkg-price ntv-pkg-annual-total'));
       tr.appendChild(makeCell(String(pkg.count || 0), 'ntv-nowrap'));
       var objects = (pkg.objectNames || []).join(', ') || '—';
       tr.appendChild(makeCell(objects, 'ntv-pkg-objects', objects));
@@ -288,9 +364,88 @@
       actionCell.appendChild(actWrap);
       tr.appendChild(actionCell);
       tr.addEventListener('dblclick', function () { openPackageDialog(pkg.id); });
-      body.appendChild(tr);
-    });
+      return tr;
+    }
+
+    var sorted = sortPackages(state.packages);
+    if (state.grouped) {
+      packageGroups(sorted).forEach(function (group) {
+        var gtr = document.createElement('tr');
+        gtr.className = 'ntv-pkg-group-row ntv-pkg-group-' + group.key;
+        var gtd = document.createElement('td');
+        gtd.colSpan = 13;
+        var gt = document.createElement('span');
+        gt.className = 'ntv-pkg-group-title';
+        gt.textContent = group.title;
+        var gc = document.createElement('span');
+        gc.className = 'ntv-pkg-group-count';
+        gc.textContent = String(group.items.length);
+        gtd.appendChild(gt);
+        gtd.appendChild(gc);
+        gtr.appendChild(gtd);
+        body.appendChild(gtr);
+        group.items.forEach(function (pkg) { body.appendChild(buildRow(pkg, group.key)); });
+      });
+    } else {
+      sorted.forEach(function (pkg) { body.appendChild(buildRow(pkg, '')); });
+    }
     updateSortHeaders();
+  }
+
+  function renderPackageHistory(pkg) {
+    var box = byId('packageHistoryList');
+    var addWrap = byId('packageHistoryAdd');
+    if (!box) return;
+    box.innerHTML = '';
+    if (addWrap) addWrap.hidden = !state.editingId;
+    if (!pkg || !pkg.id) {
+      box.innerHTML = '<div class="ntv-pkg-history-empty">История стоимости появится после сохранения пакета.</div>';
+      return;
+    }
+    var hist = Array.isArray(pkg.priceHistory) ? pkg.priceHistory.slice().sort(function (a, b) { return String(b.from).localeCompare(String(a.from)); }) : [];
+    if (!hist.length) {
+      box.innerHTML = '<div class="ntv-pkg-history-empty">Периодов стоимости пока нет — добавьте цену.</div>';
+      return;
+    }
+    var today = todayDateStr();
+    var current = effectiveEntry(pkg.priceHistory, today);
+    hist.forEach(function (entry) {
+      var row = document.createElement('div');
+      row.className = 'ntv-pkg-history-row' + (current && current.from === entry.from ? ' is-current' : '');
+      var period = document.createElement('span');
+      period.className = 'ntv-pkg-history-period';
+      period.textContent = 'с ' + fmtDateShort(entry.from);
+      var price = document.createElement('span');
+      price.className = 'ntv-pkg-history-price';
+      price.textContent = (entry.price === null || entry.price === undefined ? '—' : fmtMoney(entry.price)) + (entry.isAnnual ? ' / год' : ' / мес');
+      row.appendChild(period);
+      row.appendChild(price);
+      if (current && current.from === entry.from) {
+        var badge = document.createElement('span');
+        badge.className = 'ntv-pkg-history-badge';
+        badge.textContent = 'действует';
+        row.appendChild(badge);
+      }
+      if (state.editingId) {
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'ntv-icon-btn is-danger ntv-pkg-history-del';
+        del.textContent = '✕';
+        del.title = 'Удалить период цены с ' + fmtDateShort(entry.from);
+        del.setAttribute('aria-label', 'Удалить период цены с ' + fmtDateShort(entry.from));
+        del.addEventListener('click', function () { deletePackageHistory(pkg.id, entry.from); });
+        row.appendChild(del);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  function applyPackageToPriceInputs(pkg) {
+    if (!pkg) return;
+    var priceValue = pkg.price !== null && pkg.price !== undefined ? pkg.price : pkg.priceMonthly;
+    byId('packagePrice').value = fmtPriceInput(priceValue);
+    byId('packageAnnual').checked = pkg.isAnnual === true;
+    updatePackageYear();
   }
 
   function openPackageDialog(packageId) {
@@ -307,9 +462,16 @@
     var priceValue = pkg.price !== null && pkg.price !== undefined ? pkg.price : pkg.priceMonthly;
     byId('packagePrice').value = fmtPriceInput(priceValue);
     byId('packageAnnual').checked = pkg.isAnnual === true;
+    byId('packageMain').checked = pkg.isMain === true;
+    byId('packageExtra').checked = pkg.isExtra === true;
     byId('packageArchive').checked = pkg.isArchive === true;
     byId('packagePromo').checked = pkg.isPromo === true;
     byId('packageNote').value = pkg.note || '';
+    byId('packagePriceFrom').value = todayDateStr();
+    byId('packageHistoryFrom').value = todayDateStr();
+    byId('packageHistoryPrice').value = '';
+    byId('packageHistoryAnnual').checked = false;
+    renderPackageHistory(pkg);
     updatePackageYear();
     openDialog('packageDialog');
     setTimeout(function () { byId('packagePrice').focus(); }, 30);
@@ -327,9 +489,16 @@
     byId('packageNameInput').value = '';
     byId('packagePrice').value = '';
     byId('packageAnnual').checked = false;
+    byId('packageMain').checked = false;
+    byId('packageExtra').checked = false;
     byId('packageArchive').checked = false;
     byId('packagePromo').checked = false;
     byId('packageNote').value = '';
+    byId('packagePriceFrom').value = todayDateStr();
+    byId('packageHistoryFrom').value = todayDateStr();
+    byId('packageHistoryPrice').value = '';
+    byId('packageHistoryAnnual').checked = false;
+    renderPackageHistory(null);
     updatePackageYear();
     openDialog('packageDialog');
     setTimeout(function () { byId('packageNameInput').focus(); }, 30);
@@ -370,6 +539,99 @@
       state.selected.clear();
       render();
       showNotice(isAnnual ? 'Выбранные пакеты переведены на год.' : 'Выбранные пакеты переведены в месяц.', false);
+    } catch (err) {
+      state.busy = false;
+      render();
+      showNotice(err.message || String(err), true);
+    }
+  }
+
+  async function addPackageHistory() {
+    if (state.busy || !state.editingId) return;
+    var from = String(byId('packageHistoryFrom').value || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) {
+      showNotice('Укажите дату начала действия цены.', true);
+      byId('packageHistoryFrom').focus();
+      return;
+    }
+    var price = parseAmount(byId('packageHistoryPrice').value);
+    if (price === null || Number.isNaN(price)) {
+      showNotice('Укажите стоимость пакета (неотрицательное число).', true);
+      byId('packageHistoryPrice').focus();
+      return;
+    }
+    state.busy = true;
+    render();
+    try {
+      var data = await apiRequest('/packages/' + encodeURIComponent(state.editingId) + '/history', {
+        method: 'POST',
+        body: { from: from, price: price, isAnnual: Boolean(byId('packageHistoryAnnual').checked) }
+      });
+      if (data && Array.isArray(data.packages)) state.packages = data.packages;
+      state.busy = false;
+      var pkg = state.packages.find(function (p) { return p.id === state.editingId; });
+      if (pkg) {
+        renderPackageHistory(pkg);
+        applyPackageToPriceInputs(pkg);
+      }
+      byId('packageHistoryPrice').value = '';
+      render();
+      showNotice('Период стоимости сохранён.', false);
+    } catch (err) {
+      state.busy = false;
+      render();
+      showNotice(err.message || String(err), true);
+    }
+  }
+
+  async function deletePackageHistory(packageId, from) {
+    if (state.busy || !packageId || !from) return;
+    if (!window.confirm('Удалить период цены с ' + fmtDateShort(from) + '?')) return;
+    state.busy = true;
+    render();
+    try {
+      var data = await apiRequest('/packages/' + encodeURIComponent(packageId) + '/history/' + encodeURIComponent(from), { method: 'DELETE' });
+      if (data && Array.isArray(data.packages)) state.packages = data.packages;
+      state.busy = false;
+      var pkg = state.packages.find(function (p) { return p.id === packageId; });
+      if (pkg) {
+        renderPackageHistory(pkg);
+        applyPackageToPriceInputs(pkg);
+      }
+      render();
+      showNotice('Период стоимости удалён.', false);
+    } catch (err) {
+      state.busy = false;
+      render();
+      showNotice(err.message || String(err), true);
+    }
+  }
+
+  async function setSelectedProperties(assign) {
+    if (state.busy || !state.selected.size) return;
+    var propIds = [['bulkPropMain', 'isMain'], ['bulkPropExtra', 'isExtra'], ['bulkPropArchive', 'isArchive'], ['bulkPropPromo', 'isPromo']];
+    var keys = propIds.filter(function (pair) { return byId(pair[0]) && byId(pair[0]).checked; }).map(function (pair) { return pair[1]; });
+    if (!keys.length) {
+      showNotice('Отметьте хотя бы одно свойство пакета, затем нажмите «Назначить» или «Снять».', true);
+      return;
+    }
+    var ids = Array.from(state.selected);
+    var payload = {};
+    keys.forEach(function (key) { payload[key] = assign === true; });
+    var labels = { isMain: 'основной', isExtra: 'дополнительный', isArchive: 'архивный', isPromo: 'участник акции' };
+    state.busy = true;
+    render();
+    try {
+      var last = null;
+      for (var i = 0; i < ids.length; i++) {
+        last = await apiRequest('/packages/' + encodeURIComponent(ids[i]), { method: 'PATCH', body: payload });
+      }
+      if (last && Array.isArray(last.packages)) state.packages = last.packages;
+      state.busy = false;
+      render();
+      var action = assign ? 'назначены' : 'сняты';
+      showNotice((assign ? 'Выбранным пакетам назначены свойства: ' : 'У выбранных пакетов сняты свойства: ')
+        + keys.map(function (k) { return labels[k]; }).join(', ') + ' (' + ids.length + ' шт.)', false);
     } catch (err) {
       state.busy = false;
       render();
@@ -426,6 +688,16 @@
     }
   }
 
+  state.grouped = loadGroupedPref();
+  var groupToggleEl = byId('packagesGroupToggle');
+  if (groupToggleEl) {
+    groupToggleEl.checked = state.grouped;
+    groupToggleEl.addEventListener('change', function () {
+      state.grouped = Boolean(groupToggleEl.checked);
+      saveGroupedPref();
+      render();
+    });
+  }
   byId('packagesRefreshBtn').addEventListener('click', function () { loadPackages(true); });
   var packagesAddBtn = byId('packagesAddBtn');
   if (packagesAddBtn) packagesAddBtn.addEventListener('click', openNewPackageDialog);
@@ -455,6 +727,12 @@
   if (bulkClear) bulkClear.addEventListener('click', function () { state.selected.clear(); render(); });
   var bulkDelete = byId('packagesBulkDeleteBtn');
   if (bulkDelete) bulkDelete.addEventListener('click', deleteSelectedPackages);
+  var bulkPropApply = byId('packagesBulkPropApplyBtn');
+  if (bulkPropApply) bulkPropApply.addEventListener('click', function () { setSelectedProperties(true); });
+  var bulkPropClear = byId('packagesBulkPropClearBtn');
+  if (bulkPropClear) bulkPropClear.addEventListener('click', function () { setSelectedProperties(false); });
+  var historyAddBtn = byId('packageHistoryAddBtn');
+  if (historyAddBtn) historyAddBtn.addEventListener('click', addPackageHistory);
 
   byId('packageForm').addEventListener('submit', async function (ev) {
     ev.preventDefault();
@@ -468,8 +746,11 @@
     var payload = {
       price: priceRaw === '' ? null : priceRaw.replace(/\s+/g, '').replace(',', '.'),
       isAnnual: Boolean(byId('packageAnnual').checked),
+      isMain: Boolean(byId('packageMain').checked),
+      isExtra: Boolean(byId('packageExtra').checked),
       isArchive: Boolean(byId('packageArchive').checked),
       isPromo: Boolean(byId('packagePromo').checked),
+      priceFrom: byId('packagePriceFrom').value || '',
       note: byId('packageNote').value
     };
     if (!state.editingId) {

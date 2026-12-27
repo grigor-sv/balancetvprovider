@@ -20,7 +20,7 @@ const { notifyPortal, readConfig: readTelegramConfig, saveConfig: saveTelegramCo
 const { NtvError, createNtvClient } = require('./lib/client');
 const {
   DEFAULT_TIMEZONE, nowIso, newId, loadState, updateState, syncPackages, normalizePackage, cleanPackageName,
-  syncSubscribers, cleanSubscriberName, pushConsole,
+  syncSubscribers, cleanSubscriberName, pushConsole, localDateOf, priceEntryAt,
 } = require('./lib/store');
 const { runChecks, stopRun, isRunning, getRunInfo, enqueuePortalRequest, checkDelayMsFromSettings, formatDelayDuration } = require('./lib/engine');
 const { buildWorkbook, filterStateForScreen } = require('./lib/xlsx');
@@ -204,6 +204,7 @@ function validateRecordInput(body) {
     extraArchiveAnnual,
     manualPackages: validateManualPackages(src.manualPackages),
     paidYears: validatePaidYears(src.paidYears),
+    nextPayDate: validateNextPayDate(src.nextPayDate),
   };
 }
 
@@ -239,6 +240,19 @@ function validatePaidYears(value) {
   return Array.from(map.values()).sort((a, b) => a.year - b.year);
 }
 
+function validateNextPayDate(value) {
+  if (value === null || value === undefined) return null;
+  const s = String(value).trim();
+  if (!s) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    throw validationError('Дата следующей оплаты должна быть в формате ГГГГ-ММ-ДД.');
+  }
+  const d = new Date(`${s}T00:00:00Z`);
+  if (!Number.isFinite(d.getTime()) || d.toISOString().slice(0, 10) !== s) {
+    throw validationError('Указана некорректная дата следующей оплаты.');
+  }
+  return s;
+}
 function normalizeRecordIds(value) {
   if (!Array.isArray(value)) throw validationError('Не выбраны договоры.');
   const ids = [...new Set(value.map((v) => String(v || '').trim()).filter(Boolean))];
@@ -859,6 +873,89 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
     }
   });
 
+  /** Даты, за которые есть снимки балансов (для календаря). */
+  R.get('/api/balance-dates', async (_req, res) => {
+    try {
+      const state = await loadState();
+      const dates = new Set();
+      let snapshots = 0;
+      for (const obj of state.objects || []) {
+        for (const rec of obj.records || []) {
+          for (const snap of rec.balanceHistory || []) {
+            if (snap && snap.date) { dates.add(snap.date); snapshots += 1; }
+          }
+        }
+      }
+      res.json({ ok: true, dates: Array.from(dates).sort(), snapshots });
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  /** Отчёт по балансам всех договоров на выбранную дату (YYYY-MM-DD). */
+  R.get('/api/balance-report', async (req, res) => {
+    try {
+      const date = String(req.query.date || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw validationError('Укажите дату отчёта.');
+      const objectFilter = req.query.objectId && req.query.objectId !== '__all__' ? String(req.query.objectId) : null;
+      const state = await loadState();
+      if (objectFilter && !state.objects.some((o) => o.id === objectFilter)) throw validationError('Выбранный объект не найден.');
+      const rows = [];
+      let sum = 0;
+      let withoutBalance = 0;
+      let sumCurrent = 0;
+      let withCurrent = 0;
+      for (const obj of state.objects || []) {
+        if (objectFilter && obj.id !== objectFilter) continue;
+        for (const rec of obj.records || []) {
+          const list = Array.isArray(rec.balanceHistory) ? rec.balanceHistory : [];
+          const snap = list.find((s) => s && s.date === date);
+          if (!snap) continue;
+          const amount = Number(snap.amount);
+          const hasAmount = Number.isFinite(amount);
+          if (hasAmount) sum += amount; else withoutBalance += 1;
+          let currentAmount = null;
+          if (rec.result && rec.result.balance && Number.isFinite(Number(rec.result.balance.amount))) {
+            currentAmount = Math.round(Number(rec.result.balance.amount) * 100) / 100;
+          } else if (Array.isArray(rec.balanceHistory) && rec.balanceHistory.length) {
+            const lastSnap = rec.balanceHistory[rec.balanceHistory.length - 1];
+            if (lastSnap && Number.isFinite(Number(lastSnap.amount))) currentAmount = Math.round(Number(lastSnap.amount) * 100) / 100;
+          }
+          if (currentAmount !== null) { sumCurrent += currentAmount; withCurrent += 1; }
+          rows.push({
+            objectId: obj.id,
+            objectName: obj.name || '',
+            recordId: rec.id,
+            label: rec.label || '',
+            query: rec.query || '',
+            cardNumber: rec.cardNumber || '',
+            lastname: rec.lastname || '',
+            ignored: rec.ignored === true,
+            amount: hasAmount ? Math.round(amount * 100) / 100 : null,
+            currentAmount,
+            status: snap.status || '',
+            at: snap.at || null,
+          });
+        }
+      }
+      res.json({
+        ok: true,
+        date,
+        rows,
+        totals: {
+          count: rows.length,
+          withAmount: rows.length - withoutBalance,
+          withoutBalance,
+          sum: Math.round(sum * 100) / 100,
+          withCurrent,
+          sumCurrent: Math.round(sumCurrent * 100) / 100,
+        },
+      });
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
   R.get('/api/console', async (req, res) => {
     try {
       const state = await loadState();
@@ -955,9 +1052,13 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
         ? validatePlanComponent(rawPrice, 'Стоимость пакета')
         : null;
   const isAnnual = body.isAnnual === true;
+  const isMain = body.isMain === true;
+  const isExtra = body.isExtra === true;
   const isArchive = body.isArchive === true;
   const isPromo = body.isPromo === true;
   const note = cleanText(body.note, 500);
+  const priceFromRaw = String(body.priceFrom || '').trim();
+  const priceFrom = /^\d{4}-\d{2}-\d{2}$/.test(priceFromRaw) ? priceFromRaw : (localDateOf(nowIso()) || new Date().toISOString().slice(0, 10));
       let created = null;
       await updateState((state) => {
         syncPackages(state);
@@ -965,7 +1066,7 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
           throw validationError('Пакет с таким названием уже есть в справочнике.');
         }
         const now = nowIso();
-    const pkg = normalizePackage({ name, price, isAnnual, isArchive, isPromo, note, createdAt: now, updatedAt: now });
+    const pkg = normalizePackage({ name, price, isAnnual, isMain, isExtra, isArchive, isPromo, note, createdAt: now, updatedAt: now, priceHistory: [{ from: priceFrom, price, isAnnual }] });
         if (!pkg) throw validationError('Не удалось создать пакет.');
         state.packages.push(pkg);
         syncPackages(state);
@@ -989,8 +1090,11 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
       const hasLegacyPrice = Object.prototype.hasOwnProperty.call(body, 'priceAnnual');
       const hasPrice = hasNewPrice || hasMonthly || hasLegacyPrice;
       const hasAnnual = Object.prototype.hasOwnProperty.call(body, 'isAnnual');
+      const hasMain = Object.prototype.hasOwnProperty.call(body, 'isMain');
+      const hasExtra = Object.prototype.hasOwnProperty.call(body, 'isExtra');
       const hasArchive = Object.prototype.hasOwnProperty.call(body, 'isArchive');
       const hasPromo = Object.prototype.hasOwnProperty.call(body, 'isPromo');
+      const hasPriceFrom = Object.prototype.hasOwnProperty.call(body, 'priceFrom');
       const hasNote = Object.prototype.hasOwnProperty.call(body, 'note');
       const rawPrice = hasNewPrice ? body.price : (hasMonthly ? body.priceMonthly : body.priceAnnual);
       const price = hasPrice
@@ -1002,19 +1106,24 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
         syncPackages(state);
         const pkg = state.packages.find((p) => p.id === req.params.id);
         if (!pkg) throw new NtvError('not_found', 'Пакет не найден в справочнике. Обновите страницу.');
-        if (hasPrice) pkg.price = price;
-        if (hasAnnual) pkg.isAnnual = body.isAnnual === true;
+        if (hasMain) pkg.isMain = body.isMain === true;
+        if (hasExtra) pkg.isExtra = body.isExtra === true;
         if (hasArchive) pkg.isArchive = body.isArchive === true;
         if (hasPromo) pkg.isPromo = body.isPromo === true;
-        if (hasPrice || hasAnnual) {
-          if (!hasPrice) {
-            const existingPrice = pkg.price !== null && pkg.price !== undefined
-              ? pkg.price
-              : (pkg.priceMonthly !== null && pkg.priceMonthly !== undefined ? pkg.priceMonthly : pkg.priceAnnual);
-            pkg.price = existingPrice === null || existingPrice === undefined ? null : Number(existingPrice);
-          }
-          pkg.priceMonthly = pkg.price === null || pkg.isAnnual ? null : pkg.price;
-          pkg.priceAnnual = pkg.price === null ? null : (pkg.isAnnual ? pkg.price : Math.round(pkg.price * 12 * 100) / 100);
+        if (hasPrice || hasAnnual || hasPriceFrom) {
+          const fromRaw = String(body.priceFrom || '').trim();
+          const from = /^\d{4}-\d{2}-\d{2}$/.test(fromRaw) ? fromRaw : (localDateOf(nowIso()) || new Date().toISOString().slice(0, 10));
+          const history = Array.isArray(pkg.priceHistory) ? pkg.priceHistory.slice() : [];
+          const atEntry = priceEntryAt(history, from);
+          const todayEntry = priceEntryAt(history, localDateOf(nowIso()) || from) || atEntry;
+          const newPrice = hasPrice ? price : (atEntry ? atEntry.price : (todayEntry ? todayEntry.price : pkg.price));
+          const newAnnual = hasAnnual ? body.isAnnual === true : (atEntry ? atEntry.isAnnual === true : (todayEntry ? todayEntry.isAnnual === true : pkg.isAnnual === true));
+          const nextHistory = history.filter((e) => e && e.from !== from);
+          nextHistory.push({ from, price: newPrice, isAnnual: newAnnual });
+          nextHistory.sort((a, b) => a.from.localeCompare(b.from));
+          pkg.priceHistory = nextHistory;
+          const normalized = normalizePackage(pkg);
+          if (normalized) Object.assign(pkg, normalized);
         }
         if (hasNote) pkg.note = note;
         pkg.updatedAt = nowIso();
@@ -1022,6 +1131,70 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
         pushConsole(state, 'info', 'Пакет', `📦 Пакет «${pkg.name}»: стоимость ${pkg.price === null ? '—' : pkg.price + ' ₽'}, период ${pkg.isAnnual ? 'на год' : 'в месяц'}`);
       });
       audit(req, 'ntvplus_package_update', true, `NTV+ package updated: ${updated.name}`);
+      const state = await loadState();
+      res.json({ ok: true, package: updated, packages: packagesWithUsage(state) });
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  /** Добавить/обновить период стоимости пакета (действует с указанной даты). */
+  R.post('/api/packages/:id/history', async (req, res) => {
+    try {
+      requireAdmin(req);
+      const body = req.body && typeof req.body === 'object' ? req.body : {};
+      const from = String(body.from || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) throw validationError('Укажите дату начала действия цены (ГГГГ-ММ-ДД).');
+      const price = validatePlanComponent(body.price, 'Стоимость пакета');
+      let updated = null;
+      await updateState((state) => {
+        syncPackages(state);
+        const pkg = state.packages.find((p) => p.id === req.params.id);
+        if (!pkg) throw new NtvError('not_found', 'Пакет не найден в справочнике. Обновите страницу.');
+        const history = (Array.isArray(pkg.priceHistory) ? pkg.priceHistory.slice() : []).filter((e) => e && e.from !== from);
+        history.push({ from, price, isAnnual: body.isAnnual === true });
+        history.sort((a, b) => a.from.localeCompare(b.from));
+        pkg.priceHistory = history;
+        const normalized = normalizePackage(pkg);
+        if (normalized) Object.assign(pkg, normalized);
+        pkg.updatedAt = nowIso();
+        updated = { ...pkg };
+        pushConsole(state, 'info', 'Пакет', `📦 Пакет «${pkg.name}»: цена с ${from} — ${price === null ? '—' : price + ' ₽'} ${body.isAnnual === true ? '/год' : '/мес'}`);
+      });
+      audit(req, 'ntvplus_package_history', true, `NTV+ package price period saved: ${updated.name} from ${from}`);
+      const state = await loadState();
+      res.json({ ok: true, package: updated, packages: packagesWithUsage(state) });
+    } catch (error) {
+      sendError(res, error);
+    }
+  });
+
+  R.delete('/api/packages/:id/history/:from', async (req, res) => {
+    try {
+      requireAdmin(req);
+      const from = String(req.params.from || '').trim();
+      let updated = null;
+      await updateState((state) => {
+        syncPackages(state);
+        const pkg = state.packages.find((p) => p.id === req.params.id);
+        if (!pkg) throw new NtvError('not_found', 'Пакет не найден в справочнике. Обновите страницу.');
+        const history = (Array.isArray(pkg.priceHistory) ? pkg.priceHistory.slice() : []).filter((e) => e && e.from !== from);
+        if (!history.length) {
+          pkg.priceHistory = [];
+          pkg.price = null;
+          pkg.isAnnual = false;
+          pkg.priceMonthly = null;
+          pkg.priceAnnual = null;
+        } else {
+          pkg.priceHistory = history;
+          const normalized = normalizePackage(pkg);
+          if (normalized) Object.assign(pkg, normalized);
+        }
+        pkg.updatedAt = nowIso();
+        updated = { ...pkg };
+        pushConsole(state, 'info', 'Пакет', `📦 Пакет «${pkg.name}»: удалён период цены с ${from}`);
+      });
+      audit(req, 'ntvplus_package_history_delete', true, `NTV+ package price period deleted: ${updated.name} from ${from}`);
       const state = await loadState();
       res.json({ ok: true, package: updated, packages: packagesWithUsage(state) });
     } catch (error) {
@@ -1328,11 +1501,14 @@ module.exports = async function ntvplusPortal({ portalId } = {}) {
         const oldManualPackages = Array.isArray(rec.manualPackages) ? rec.manualPackages : [];
         const hasPaidYears = Boolean(req.body && Object.prototype.hasOwnProperty.call(req.body, 'paidYears'));
         const oldPaidYears = Array.isArray(rec.paidYears) ? rec.paidYears : [];
+        const hasNextPayDate = Boolean(req.body && Object.prototype.hasOwnProperty.call(req.body, 'nextPayDate'));
+        const oldNextPayDate = rec.nextPayDate || null;
         Object.assign(rec, input);
         if (!hasEmail) rec.email = oldEmail;
         if (!hasIgnored) rec.ignored = oldIgnored;
         if (!hasManualPackages) rec.manualPackages = oldManualPackages;
         if (!hasPaidYears) rec.paidYears = oldPaidYears;
+        if (!hasNextPayDate) rec.nextPayDate = oldNextPayDate;
         if (identityChanged) {
           rec.cardNumber = input.cardNumber || (queryLooksLikeCard(input.query) ? input.query : '');
           rec.result = null;

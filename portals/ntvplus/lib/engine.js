@@ -1,7 +1,7 @@
 'use strict';
 
 const { createNtvClient, NtvError } = require('./client');
-const { loadState, updateState, newId, nowIso, syncPackages, pushConsole } = require('./store');
+const { loadState, updateState, newId, nowIso, syncPackages, pushConsole, upsertBalanceSnapshot } = require('./store');
 const { notifyPortal } = require('../../../core/lib/telegram-notify');
 const { logEvent } = require('../../../core/lib/store');
 
@@ -376,6 +376,7 @@ async function executeRun({ objectIds, recordIds, trigger, actor, notifyEnabled,
       })()) rec.cardNumber = String(rec.query);
       rec.events = events;
       rec.lastCheckedAt = chk.res.fetchedAt || nowIso();
+      upsertBalanceSnapshot(rec, rec.lastCheckedAt);
       rec.lastError = null;
       rec.notifiedCodes = (rec.notifiedCodes || []).filter((code) => events.some((e) => e.code === code));
       summary.ok += 1;

@@ -35,6 +35,8 @@
     columnsSaveBtn: byId('columnsSaveBtn'),
     settingsBtn: byId('settingsBtn'),
     colorBtn: byId('colorBtn'),
+    accentColor: byId('accentColor'),
+    accentPresets: byId('accentPresets'),
     notice: byId('notice'),
     tableWrap: byId('tableWrap'),
     registerTable: byId('registerTable'),
@@ -117,17 +119,39 @@
     schedTimezone: byId('schedTimezone'),
     warnDays: byId('warnDays'),
     checkDelaySec: byId('checkDelaySec'),
-    accentColor: byId('accentColor'),
-    accentPresets: byId('accentPresets'),
+    tgEnabled: byId('tgEnabled'),
+    tgState: byId('tgState'),
+    tgTestBtn: byId('tgTestBtn'),
+    tgTestResult: byId('tgTestResult'),
     settingsMsg: byId('settingsMsg'),
     settingsSaveBtn: byId('settingsSaveBtn'),
+    balanceReportBtn: byId('balanceReportBtn'),
+    balanceReportDialog: byId('balanceReportDialog'),
+    balCalToggle: byId('balCalToggle'),
+    balSelectedLabel: byId('balSelectedLabel'),
+    balObjectFilter: byId('balObjectFilter'),
+    balPrintBtn: byId('balPrintBtn'),
+    balCalendar: byId('balCalendar'),
+    balPrevMonth: byId('balPrevMonth'),
+    balNextMonth: byId('balNextMonth'),
+    balMonthLabel: byId('balMonthLabel'),
+    balCalGrid: byId('balCalGrid'),
+    balReportWrap: byId('balReportWrap'),
+    balReportEmpty: byId('balReportEmpty'),
+    balReportContent: byId('balReportContent'),
+    balReportDate: byId('balReportDate'),
+    balReportSummary: byId('balReportSummary'),
+    balReportBody: byId('balReportBody'),
+    balReportTotal: byId('balReportTotal'),
+    balReportCurrentTotal: byId('balReportCurrentTotal'),
+    balReportFootCount: byId('balReportFootCount'),
     toast: byId('toast')
   };
 
   if (!els.objectSelect || !els.objectForm) return;
   window.addEventListener('resize', syncStickyHeaderOffset);
 
-  var HIDEABLE_COLUMNS = ['object', 'label', 'card', 'contract', 'lastname', 'email', 'status', 'events', 'packages', 'smsInfo', 'checked', 'paidUntil', 'balance', 'plan', 'toPay', 'toPayRound'];
+  var HIDEABLE_COLUMNS = ['object', 'label', 'card', 'contract', 'lastname', 'email', 'status', 'events', 'pkgMain', 'pkgExtra', 'pkgArchive', 'smsInfo', 'checked', 'paidUntil', 'balance', 'plan', 'toPay', 'toPayRound'];
   var COLUMNS_STORAGE_KEY = 'ntvplus.hiddenColumns.v1';
 
   function loadHiddenColumns() {
@@ -568,6 +592,59 @@
     return out;
   }
 
+  function normPkgName(name) {
+    return String(name || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  }
+
+  function recordsPackageClass(name) {
+    var dir = state.overview && Array.isArray(state.overview.packages) ? state.overview.packages : [];
+    var key = normPkgName(name);
+    var info = null;
+    for (var i = 0; i < dir.length; i++) {
+      if (normPkgName(dir[i].name) === key) { info = dir[i]; break; }
+    }
+    if (info && info.isMain === true) return 'main';
+    if (info && info.isArchive === true) return 'archive';
+    if (info && info.isExtra === true) return 'extra';
+    if (/^(базов|все и сразу)/.test(key)) return 'main';
+    if (/(^|\s)(vip|вип)(\s|$)|архив/.test(key)) return 'archive';
+    return 'extra';
+  }
+
+  function classifyRecordPackages(rec) {
+    var groups = { main: [], extra: [], archive: [] };
+    recordPackages(rec).forEach(function (name) {
+      groups[recordsPackageClass(name)].push(name);
+    });
+    return groups;
+  }
+
+  function renderPackageCell(cls, names) {
+    if (!names || !names.length) return el('td', { class: cls }, '—');
+    var dir = state.overview && Array.isArray(state.overview.packages) ? state.overview.packages : [];
+    var pkgMap = {};
+    dir.forEach(function (p) { pkgMap[normPkgName(p.name)] = p; });
+    var nodes = [];
+    names.forEach(function (name, index) {
+      var info = pkgMap[normPkgName(name)];
+      var price = info ? toNumberOrNull(info.price) : null;
+      var monthly = info ? toNumberOrNull(info.priceMonthly) : null;
+      var annual = info ? toNumberOrNull(info.priceAnnual) : null;
+      var isAnnual = info && info.isAnnual === true;
+      if (price === null) price = isAnnual ? annual : monthly;
+      var priceText = '';
+      if (price !== null) {
+        if (isAnnual) priceText = money0Fmt.format(price) + '/год';
+        else priceText = money0Fmt.format(price) + '/мес' + (annual !== null ? ' · ' + money0Fmt.format(annual) + '/год' : '');
+      }
+      var tooltip = name + (priceText ? ' — ' + priceText : '');
+      if (info && info.note) tooltip += ' · ' + info.note;
+      nodes.push(el('span', { class: 'ntv-pkg-item', title: tooltip, text: name }));
+      if (index < names.length - 1) nodes.push(el('span', { class: 'ntv-pkg-sep', 'aria-hidden': 'true', text: ' / ' }));
+    });
+    return el('td', { class: cls }, el('div', { class: 'ntv-packages-text' }, nodes));
+  }
+
   function recordHasSmsInfo(rec) {
     return recordPackages(rec).some(function (raw) {
       var name = String(raw || '').toLowerCase().replace(/ё/g, 'е');
@@ -727,7 +804,9 @@
     grouped('email', 'E-mail', 'ntv-cell-email', 'card');
     grouped('status', 'Статус', 'ntv-cell-status', 'check', 'Проверка', true);
     grouped('events', 'События', 'ntv-cell-events', 'check');
-    grouped('packages', 'Пакеты', 'ntv-cell-packages', 'check');
+    grouped('pkgMain', 'Основной пакет', 'ntv-cell-packages', 'check');
+    grouped('pkgExtra', 'Доппакеты', 'ntv-cell-packages', 'check');
+    grouped('pkgArchive', 'Архивный пакет', 'ntv-cell-packages', 'check');
     grouped('smsInfo', 'SMS', 'ntv-cell-smsinfo', 'check');
     grouped('checked', 'Проверено', 'ntv-cell-checked', 'check');
     grouped('paidUntil', 'Оплачено за', 'ntv-cell-paiduntil', 'pay', 'Оплата', true);
@@ -852,32 +931,12 @@
         var evText = evs.map(function (e) { return e.text; }).join('; ');
         var evSev = evs.some(function (e) { return e.severity === 'danger'; }) ? 'is-danger' : 'is-warning';
         return el('td', { class: col.cls, title: evText }, el('div', { class: 'ntv-events-text ntv-clamp-2 ' + evSev, text: evText }));
-      case 'packages': {
-        var pkgs = recordPackages(rec);
-        if (!pkgs.length) return el('td', { class: col.cls }, '—');
-        var dir = state.overview && Array.isArray(state.overview.packages) ? state.overview.packages : [];
-        var pkgMap = {};
-        var normPkg = function (name) { return String(name || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
-        dir.forEach(function (p) { pkgMap[normPkg(p.name)] = p; });
-        var pkgNodes = [];
-        pkgs.forEach(function (name, index) {
-          var info = pkgMap[normPkg(name)];
-          var price = info ? toNumberOrNull(info.price) : null;
-          var monthly = info ? toNumberOrNull(info.priceMonthly) : null;
-          var annual = info ? toNumberOrNull(info.priceAnnual) : null;
-          var isAnnual = info && info.isAnnual === true;
-          if (price === null) price = isAnnual ? annual : monthly;
-          var priceText = '';
-          if (price !== null) {
-            if (isAnnual) priceText = money0Fmt.format(price) + '/год';
-            else priceText = money0Fmt.format(price) + '/мес' + (annual !== null ? ' · ' + money0Fmt.format(annual) + '/год' : '');
-          }
-          var tooltip = name + (priceText ? ' — ' + priceText : '');
-          if (info && info.note) tooltip += ' · ' + info.note;
-          pkgNodes.push(el('span', { class: 'ntv-pkg-item', title: tooltip, text: name }));
-          if (index < pkgs.length - 1) pkgNodes.push(el('span', { class: 'ntv-pkg-sep', 'aria-hidden': 'true', text: ' / ' }));
-        });
-        return el('td', { class: col.cls }, el('div', { class: 'ntv-packages-text' }, pkgNodes));
+      case 'pkgMain':
+      case 'pkgExtra':
+      case 'pkgArchive': {
+        var pkgGroups = classifyRecordPackages(rec);
+        var list = col.key === 'pkgMain' ? pkgGroups.main : (col.key === 'pkgArchive' ? pkgGroups.archive : pkgGroups.extra);
+        return renderPackageCell(col.cls, list);
       }
       case 'smsInfo': {
         if (!recordHasSmsInfo(rec)) {
@@ -1239,6 +1298,39 @@
   var manualPackageDates = {};
   var paidYearsDraft = [];
 
+  function dateToInputValue(d) {
+    if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+    function p2(n) { return n < 10 ? '0' + n : String(n); }
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  }
+
+  function lastInputDatePart(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]) - 1, d: Number(m[3]) };
+  }
+
+  function inputDateToIso(value) {
+    var p = lastInputDatePart(value);
+    if (!p) return '';
+    var dt = new Date(p.y, p.m, p.d, 12, 0, 0, 0);
+    if (Number.isNaN(dt.getTime()) || dt.getFullYear() !== p.y || dt.getMonth() !== p.m || dt.getDate() !== p.d) return '';
+    return dt.toISOString();
+  }
+
+  function addYearsToInputDate(value, years) {
+    var p = lastInputDatePart(value);
+    if (!p) return '';
+    var y = p.y + Number(years || 0);
+    var dt = new Date(y, p.m, p.d, 12, 0, 0, 0);
+    if (dt.getMonth() !== p.m) dt = new Date(y, p.m + 1, 0, 12, 0, 0, 0);
+    return dateToInputValue(dt);
+  }
+
+  function todayInputValue() {
+    return dateToInputValue(new Date());
+  }
+
   function paidDateShort(iso) {
     var d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
@@ -1313,9 +1405,21 @@
       if (msg) msg.textContent = 'Год ' + year + ' уже добавлен.';
       return;
     }
-    paidYearsDraft.push({ year: year, markedAt: new Date().toISOString() });
+    var paidDateInput = byId('recordPaidDateInput');
+    var paidDateVal = paidDateInput && paidDateInput.value ? paidDateInput.value : todayInputValue();
+    var paidIso = inputDateToIso(paidDateVal);
+    if (!paidIso) {
+      if (msg) msg.textContent = 'Укажите корректную дату фиксации оплаты.';
+      if (paidDateInput) paidDateInput.focus();
+      return;
+    }
+    paidYearsDraft.push({ year: year, markedAt: paidIso });
     paidYearsDraft.sort(function (a, b) { return Number(a.year) - Number(b.year); });
-    if (msg) msg.textContent = 'Год ' + year + ' добавлен: оплата отмечена сегодня. Не забудьте сохранить карточку.';
+    var nextVal = addYearsToInputDate(paidDateVal, 1);
+    var nextInput = byId('recordNextPayDate');
+    if (nextInput && nextVal) nextInput.value = nextVal;
+    var dateRu = String(paidDateVal).split('-').reverse().join('.');
+    if (msg) msg.textContent = 'Год ' + year + ' добавлен: оплата зафиксирована ' + dateRu + (nextVal ? ', дата след. оплаты ' + String(nextVal).split('-').reverse().join('.') : '') + '. Не забудьте сохранить карточку.';
     renderPaidYears();
     syncPaidYearInputDefault();
   }
@@ -1524,6 +1628,20 @@
     els.recordNote.value = rec ? (rec.note || '') : '';
     els.recordIgnored.checked = rec ? rec.ignored === true : false;
     paidYearsDraft = paidYearsOf(rec).map(function (item) { return { year: item.year, markedAt: item.markedAt }; });
+    var paidDateInput = byId('recordPaidDateInput');
+    if (paidDateInput) paidDateInput.value = todayInputValue();
+    var nextPayInput = byId('recordNextPayDate');
+    if (nextPayInput) {
+      var storedNext = rec && rec.nextPayDate ? String(rec.nextPayDate) : '';
+      if (!storedNext && paidYearsDraft.length) {
+        var sortedPaid = paidYearsDraft.slice().sort(function (a, b) {
+          return new Date(b.markedAt).getTime() - new Date(a.markedAt).getTime();
+        });
+        var latestPaidDate = sortedPaid[0] && sortedPaid[0].markedAt ? dateToInputValue(new Date(sortedPaid[0].markedAt)) : '';
+        storedNext = latestPaidDate ? addYearsToInputDate(latestPaidDate, 1) : '';
+      }
+      nextPayInput.value = storedNext;
+    }
     renderPaidYears();
     syncPaidYearInputDefault();
     var paidYearMsg = byId('recordPaidYearMsg');
@@ -1747,7 +1865,12 @@
     els.warnDays.value = String(s.expiryWarningDays);
     els.checkDelaySec.value = String(s.checkDelaySec === null || s.checkDelaySec === undefined ? 10 : s.checkDelaySec);
     if (els.accentColor) els.accentColor.value = s.accentColor || '#d92d4b';
+    els.tgEnabled.checked = Boolean(s.telegram.enabled);
+    els.tgTestResult.textContent = '';
     els.settingsMsg.textContent = '';
+    els.tgState.textContent = state.overview.telegramConfigured
+      ? 'Telegram-бот настроен. Получатели задаются в разделе «Telegram».'
+      : 'Telegram-бот пока не настроен. Укажите токен и получателей в разделе «Telegram» — без этого события в Telegram не уйдут.';
     openDialog('settingsDialog');
   }
 
@@ -2213,6 +2336,17 @@
   });
   els.schedulerBtn.addEventListener('click', openScheduler);
   els.schedCancelBtn.addEventListener('click', resetSchedForm);
+  if (els.balanceReportBtn) els.balanceReportBtn.addEventListener('click', openBalanceReport);
+  if (els.balPrevMonth) els.balPrevMonth.addEventListener('click', function () { moveBalanceMonth(-1); });
+  if (els.balNextMonth) els.balNextMonth.addEventListener('click', function () { moveBalanceMonth(1); });
+  if (els.balCalToggle) els.balCalToggle.addEventListener('click', function () {
+    if (els.balCalendar) els.balCalendar.hidden = !els.balCalendar.hidden;
+  });
+  if (els.balObjectFilter) els.balObjectFilter.addEventListener('change', function () {
+    balanceState.objectId = els.balObjectFilter.value || '__all__';
+    if (balanceState.selectedDate) loadBalanceReport(balanceState.selectedDate);
+  });
+  if (els.balPrintBtn) els.balPrintBtn.addEventListener('click', function () { window.print(); });
 
   els.registerBody.addEventListener('change', function (ev) {
     var input = ev.target && ev.target.closest ? ev.target.closest('.ntv-plan-input') : null;
@@ -2289,6 +2423,8 @@
     }
     var financeAuto = els.recordForm.dataset.financeAuto === '1';
     var balanceAuto = els.recordForm.dataset.balanceAuto === '1';
+    var nextPayDateInput = byId('recordNextPayDate');
+    var nextPayDate = nextPayDateInput && nextPayDateInput.value ? nextPayDateInput.value : null;
     setBusy(els.recordSaveBtn, true, 'Сохраняем…');
     try {
       var url = '/objects/' + encodeURIComponent(objId) + '/records' + (recId ? '/' + encodeURIComponent(recId) : '');
@@ -2308,7 +2444,8 @@
           smsAnnual: null,
           ignored: els.recordIgnored.checked,
           manualPackages: manualPackagesDraft.slice(),
-          paidYears: paidYearsDraft.map(function (item) { return { year: Number(item.year), markedAt: item.markedAt }; })
+          paidYears: paidYearsDraft.map(function (item) { return { year: Number(item.year), markedAt: item.markedAt }; }),
+          nextPayDate: nextPayDate
         }
       });
       state.selectedId = objId;
@@ -2403,6 +2540,7 @@
         method: 'POST',
         body: {
           timezone: els.schedTimezone.value.trim(),
+          telegram: { enabled: els.tgEnabled.checked },
           expiryWarningDays: Number(els.warnDays.value),
           checkDelaySec: Number(els.checkDelaySec.value),
           accentColor: els.accentColor ? els.accentColor.value : '#d92d4b'
@@ -2426,6 +2564,19 @@
     });
   }
 
+  els.tgTestBtn.addEventListener('click', async function () {
+    els.tgTestResult.textContent = '';
+    setBusy(els.tgTestBtn, true, 'Отправляем…');
+    try {
+      var data = await api('/telegram/test', { method: 'POST', body: {} });
+      els.tgTestResult.textContent = data.message || (data.sent ? 'Отправлено.' : 'Не отправлено.');
+    } catch (err) {
+      els.tgTestResult.textContent = errorMessage(err);
+    } finally {
+      setBusy(els.tgTestBtn, false);
+    }
+  });
+
   qsa('[data-close]').forEach(function (btn) {
     btn.addEventListener('click', function () { closeDialog(btn.getAttribute('data-close')); });
   });
@@ -2434,6 +2585,202 @@
       if (ev.target === dialog) dialog.close();
     });
   });
+
+  // ===== История балансов: календарь доступных дат и отчёт на выбранную дату =====
+  var balanceState = { dates: [], loaded: false, viewYear: 0, viewMonth: 0, selectedDate: null, objectId: '__all__', report: null };
+  var MONTH_NAMES_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+
+  function pad2(n) { n = Number(n) || 0; return n < 10 ? '0' + n : String(n); }
+  function escBalHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function fmtDateRu(dateStr) {
+    var p = String(dateStr || '').split('-');
+    if (p.length !== 3) return dateStr || '';
+    return p[2] + '.' + p[1] + '.' + p[0];
+  }
+  function fmtTimeShort(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function balHasData(dateStr) { return balanceState.dates.indexOf(dateStr) !== -1; }
+
+  function fillBalObjectFilter() {
+    var sel = els.balObjectFilter;
+    if (!sel) return;
+    var objs = state.overview && Array.isArray(state.overview.objects) ? state.overview.objects : [];
+    var cur = balanceState.objectId || '__all__';
+    sel.innerHTML = '';
+    var all = document.createElement('option');
+    all.value = '__all__'; all.textContent = 'Все объекты';
+    sel.appendChild(all);
+    objs.forEach(function (o) {
+      var op = document.createElement('option');
+      op.value = o.id; op.textContent = o.name || 'Объект';
+      sel.appendChild(op);
+    });
+    var exists = Array.prototype.some.call(sel.options, function (op) { return op.value === cur; });
+    sel.value = exists ? cur : '__all__';
+    balanceState.objectId = sel.value;
+  }
+
+  function openBalanceReport() {
+    openDialog('balanceReportDialog');
+    fillBalObjectFilter();
+    if (els.balCalendar) els.balCalendar.hidden = false;
+    loadBalanceDates(true);
+  }
+
+  async function loadBalanceDates() {
+    if (els.balReportEmpty) { els.balReportEmpty.hidden = false; els.balReportEmpty.textContent = 'Загружаем даты…'; }
+    try {
+      var data = await api('/balance-dates');
+      balanceState.dates = Array.isArray(data.dates) ? data.dates.slice() : [];
+      balanceState.loaded = true;
+      var base = balanceState.selectedDate || balanceState.dates[balanceState.dates.length - 1] || new Date().toISOString().slice(0, 10);
+      var p = base.split('-');
+      balanceState.viewYear = Number(p[0]) || new Date().getFullYear();
+      balanceState.viewMonth = (Number(p[1]) || (new Date().getMonth() + 1)) - 1;
+      renderBalanceCalendar();
+      if (!balanceState.dates.length) {
+        if (els.balReportEmpty) {
+          els.balReportEmpty.hidden = false;
+          els.balReportEmpty.textContent = 'Пока нет сохранённых балансов. Они появятся после первой проверки договоров — история ведётся по дням.';
+        }
+        if (els.balReportContent) els.balReportContent.hidden = true;
+        if (els.balPrintBtn) els.balPrintBtn.disabled = true;
+        return;
+      }
+      if (balanceState.selectedDate) {
+        loadBalanceReport(balanceState.selectedDate);
+      } else {
+        if (els.balReportEmpty) {
+          els.balReportEmpty.hidden = false;
+          els.balReportEmpty.textContent = 'Выберите дату с галочкой в календаре — откроется отчёт с балансами на этот день.';
+        }
+        if (els.balReportContent) els.balReportContent.hidden = true;
+        if (els.balPrintBtn) els.balPrintBtn.disabled = true;
+      }
+    } catch (err) {
+      if (els.balReportEmpty) {
+        els.balReportEmpty.hidden = false;
+        els.balReportEmpty.textContent = 'Не удалось загрузить историю балансов: ' + errorMessage(err);
+      }
+    }
+  }
+
+  function renderBalanceCalendar() {
+    if (!els.balCalGrid || !els.balMonthLabel) return;
+    var y = balanceState.viewYear, m = balanceState.viewMonth;
+    els.balMonthLabel.textContent = MONTH_NAMES_RU[m] + ' ' + y;
+    var offset = (new Date(y, m, 1).getDay() + 6) % 7;
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var now = new Date();
+    var todayStr = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+    var html = '';
+    for (var i = 0; i < offset; i++) html += '<span class="ntv-bal-cal-pad" aria-hidden="true"></span>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var ds = y + '-' + pad2(m + 1) + '-' + pad2(d);
+      var has = balHasData(ds);
+      var cls = 'ntv-bal-day' + (has ? ' has-data' : '') + (ds === balanceState.selectedDate ? ' is-selected' : '') + (ds === todayStr ? ' is-today' : '');
+      var title = has ? 'Открыть отчёт на ' + fmtDateRu(ds) : 'На эту дату балансов нет';
+      html += '<button type="button" class="' + cls + '" data-date="' + ds + '"' + (has ? '' : ' disabled') + ' title="' + title + '">' +
+        '<span class="ntv-bal-daynum">' + d + '</span>' +
+        (has ? '<span class="ntv-bal-check" aria-hidden="true">✓</span>' : '') +
+      '</button>';
+    }
+    els.balCalGrid.innerHTML = html;
+    var btns = els.balCalGrid.querySelectorAll('.ntv-bal-day.has-data');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () { loadBalanceReport(b.getAttribute('data-date')); });
+    });
+  }
+
+  function moveBalanceMonth(delta) {
+    var m = balanceState.viewMonth + delta, y = balanceState.viewYear;
+    while (m < 0) { m += 12; y -= 1; }
+    while (m > 11) { m -= 12; y += 1; }
+    balanceState.viewMonth = m; balanceState.viewYear = y;
+    renderBalanceCalendar();
+  }
+
+  async function loadBalanceReport(date) {
+    if (!date) return;
+    balanceState.selectedDate = date;
+    if (els.balSelectedLabel) els.balSelectedLabel.textContent = 'Дата: ' + fmtDateRu(date);
+    renderBalanceCalendar();
+    if (els.balReportEmpty) { els.balReportEmpty.hidden = false; els.balReportEmpty.textContent = 'Загружаем отчёт…'; }
+    if (els.balReportContent) els.balReportContent.hidden = true;
+    try {
+      var q = '/balance-report?date=' + encodeURIComponent(date) + '&objectId=' + encodeURIComponent(balanceState.objectId || '__all__');
+      var data = await api(q);
+      balanceState.report = data;
+      renderBalanceReport(data);
+    } catch (err) {
+      if (els.balReportEmpty) { els.balReportEmpty.hidden = false; els.balReportEmpty.textContent = 'Не удалось получить отчёт: ' + errorMessage(err); }
+      if (els.balPrintBtn) els.balPrintBtn.disabled = true;
+    }
+  }
+
+  function renderBalanceReport(data) {
+    var rows = Array.isArray(data && data.rows) ? data.rows : [];
+    if (els.balReportDate) els.balReportDate.textContent = fmtDateRu(data.date);
+    if (els.balReportEmpty) els.balReportEmpty.hidden = true;
+    if (!rows.length) {
+      if (els.balReportContent) els.balReportContent.hidden = true;
+      if (els.balReportEmpty) {
+        els.balReportEmpty.hidden = false;
+        els.balReportEmpty.textContent = 'На ' + fmtDateRu(data.date) + ' по выбранному объекту сохранённых балансов нет.';
+      }
+      if (els.balPrintBtn) els.balPrintBtn.disabled = true;
+      return;
+    }
+    var html = '';
+    rows.forEach(function (r) {
+      var amount = (r.amount === null || r.amount === undefined) ? null : Number(r.amount);
+      var amountCls = 'ntv-bal-num' + (amount !== null && amount < 0 ? ' is-negative' : '');
+      var currentAmount = (r.currentAmount === null || r.currentAmount === undefined) ? null : Number(r.currentAmount);
+      var currentCls = 'ntv-bal-num' + (currentAmount !== null && currentAmount < 0 ? ' is-negative' : '');
+      var contract = String(r.query || '');
+      if (r.cardNumber && r.cardNumber !== contract) contract += (contract ? ' · ' : '') + r.cardNumber;
+      html += '<tr>' +
+        '<td>' + escBalHtml(r.objectName || '—') + '</td>' +
+        '<td>' + escBalHtml(r.label || contract || '—') + (r.ignored ? ' <span class="ntv-bal-off">OFF</span>' : '') + '</td>' +
+        '<td>' + escBalHtml(contract || '—') + '</td>' +
+        '<td>' + escBalHtml(r.lastname || '—') + '</td>' +
+        '<td class="' + amountCls + '">' + (amount === null ? '—' : fmtMoney(amount)) + '</td>' +
+        '<td class="' + currentCls + '">' + (currentAmount === null ? '—' : fmtMoney(currentAmount)) + '</td>' +
+        '<td>' + escBalHtml(r.status || '—') + '</td>' +
+        '<td>' + escBalHtml(fmtTimeShort(r.at)) + '</td>' +
+      '</tr>';
+    });
+    if (els.balReportBody) els.balReportBody.innerHTML = html;
+    var totals = (data && data.totals) || {};
+    var count = totals.count === undefined ? rows.length : totals.count;
+    var withAmount = totals.withAmount === undefined ? rows.length : totals.withAmount;
+    var withCurrent = totals.withCurrent === undefined ? rows.length : totals.withCurrent;
+    if (els.balReportSummary) els.balReportSummary.textContent = 'Договоров в отчёте: ' + count + ' · с балансом: ' + withAmount + ' · итого на выбранную дату: ' + fmtMoney(totals.sum === undefined ? 0 : totals.sum) + ' · итого на текущую дату: ' + fmtMoney(totals.sumCurrent === undefined ? 0 : totals.sumCurrent);
+    if (els.balReportTotal) els.balReportTotal.textContent = fmtMoney(totals.sum === undefined ? 0 : totals.sum);
+    if (els.balReportCurrentTotal) els.balReportCurrentTotal.textContent = fmtMoney(totals.sumCurrent === undefined ? 0 : totals.sumCurrent);
+    if (els.balReportFootCount) els.balReportFootCount.textContent = 'Договоров: ' + rows.length;
+    if (els.balReportContent) els.balReportContent.hidden = false;
+    if (els.balPrintBtn) els.balPrintBtn.disabled = false;
+  }
+
+  function mergeHeaderIntoMenuRow() {
+    var top = document.querySelector('.ntv-topbar');
+    var hdr = document.querySelector('.ntv-hdr');
+    var actions = document.querySelector('.ntv-topbar .ntv-top-actions');
+    var target = hdr ? hdr.querySelector('.ntv-hdr-actions') : null;
+    if (top && hdr && actions && target) {
+      target.appendChild(actions);
+      top.remove();
+    }
+  }
 
   function initRowSorting() {
     if (!window.Sortable || !els.registerBody) return;
@@ -2496,17 +2843,6 @@
       await loadColumnsFromServer();
     } catch (err) {
       setNotice(errorMessage(err));
-    }
-  }
-
-  function mergeHeaderIntoMenuRow() {
-    var top = document.querySelector('.ntv-topbar');
-    var hdr = document.querySelector('.ntv-hdr');
-    var actions = document.querySelector('.ntv-topbar .ntv-top-actions');
-    var target = hdr ? hdr.querySelector('.ntv-hdr-actions') : null;
-    if (top && hdr && actions && target) {
-      target.appendChild(actions);
-      top.remove();
     }
   }
 

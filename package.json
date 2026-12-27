@@ -1,6 +1,6 @@
 {
   "name": "balancetvprovider",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "BalanceTVProvider — автономный портал для проверки и учёта договоров НТВ-ПЛЮС: ведомости, балансы, абоненты, пакеты, Telegram. by GSV.",
   "main": "server.js",
   "author": "GSV (https://github.com/grigor-sv)",

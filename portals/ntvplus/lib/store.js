@@ -79,6 +79,67 @@ function normalizePaidYears(raw, fallbackIso) {
   return Array.from(map.values()).sort((a, b) => a.year - b.year).slice(0, 20);
 }
 
+/** Дата в часовом поясе портала (Europe/Moscow) в формате YYYY-MM-DD. */
+function localDateOf(iso) {
+  const d = iso ? new Date(iso) : null;
+  if (!d || Number.isNaN(d.getTime())) return null;
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(d);
+  } catch {
+    return new Date(d.getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+}
+
+function normalizeBalanceHistory(raw) {
+  const list = Array.isArray(raw) ? raw : [];
+  const byDate = new Map();
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const date = String(item.date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const amount = Number(item.amount);
+    if (!Number.isFinite(amount)) continue;
+    const at = (() => { const t = Date.parse(String(item.at || '')); return Number.isFinite(t) ? new Date(t).toISOString() : null; })();
+    const snap = {
+      date,
+      at: at || date + 'T00:00:00.000Z',
+      amount: Math.round(amount * 100) / 100,
+      status: String(item.status || '').slice(0, 120),
+    };
+    const prev = byDate.get(date);
+    if (!prev || String(snap.at) >= String(prev.at)) byDate.set(date, snap);
+  }
+  return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date)).slice(-750);
+}
+
+/** Добавляет/обновляет снимок баланса за день последней проверки (идемпотентно). */
+function upsertBalanceSnapshot(rec, isoTime) {
+  if (!rec || typeof rec !== 'object') return;
+  const at = isoTime || rec.lastCheckedAt || (rec.result && rec.result.fetchedAt) || null;
+  if (!at || !rec.result || !rec.result.balance) return;
+  const amount = Number(rec.result.balance.amount);
+  if (!Number.isFinite(amount)) return;
+  const t = Date.parse(String(at));
+  if (!Number.isFinite(t)) return;
+  const date = localDateOf(new Date(t).toISOString());
+  if (!date) return;
+  const status = rec.result.status && typeof rec.result.status === 'object'
+    ? String(rec.result.status.text || rec.result.status.label || rec.result.status.code || '')
+    : String(rec.result.status || '');
+  const snap = { date, at: new Date(t).toISOString(), amount: Math.round(amount * 100) / 100, status: status.slice(0, 120) };
+  const list = normalizeBalanceHistory(rec.balanceHistory);
+  const idx = list.findIndex((x) => x.date === date);
+  if (idx >= 0) {
+    if (String(snap.at) >= String(list[idx].at)) list[idx] = snap;
+  } else {
+    list.push(snap);
+  }
+  list.sort((a, b) => a.date.localeCompare(b.date));
+  rec.balanceHistory = list.slice(-750);
+}
+
 function normalizeRecord(raw) {
   const r = raw && typeof raw === 'object' ? raw : {};
   const created = r.createdAt || nowIso();
@@ -129,7 +190,7 @@ function normalizeRecord(raw) {
   if (!cardNumber && r.result && r.result.card) cardNumber = String(r.result.card).trim();
   if (!cardNumber && (/^\d{12}$/.test(query) || (/[A-Za-zА-Яа-яЁё]/.test(query) && /^[A-Za-zА-Яа-яЁё0-9]{4,32}$/.test(query)))) cardNumber = query;
   cardNumber = cardNumber.slice(0, 40);
-  return {
+  const record = {
     id: String(r.id || ''),
     label: String(r.label || '').slice(0, 80),
     query,
@@ -150,6 +211,7 @@ function normalizeRecord(raw) {
     extraArchiveAnnual,
     note: String(r.note || '').slice(0, 300),
     paidYears: normalizePaidYears(r.paidYears, r.updatedAt || created),
+    nextPayDate: /^\d{4}-\d{2}-\d{2}$/.test(String(r.nextPayDate || '')) ? String(r.nextPayDate) : null,
     createdAt: created,
     updatedAt: r.updatedAt || created,
     result: r.result && typeof r.result === 'object' ? r.result : null,
@@ -157,7 +219,11 @@ function normalizeRecord(raw) {
     notifiedCodes: Array.isArray(r.notifiedCodes) ? r.notifiedCodes.map(String).slice(0, 20) : [],
     lastCheckedAt: r.lastCheckedAt || null,
     lastError: r.lastError ? String(r.lastError).slice(0, 500) : null,
+    balanceHistory: normalizeBalanceHistory(r.balanceHistory),
   };
+  // Для старых записей без истории добавляем снимок за день последней проверки.
+  try { upsertBalanceSnapshot(record); } catch { /* ignore */ }
+  return record;
 }
 
 function cleanPackageName(name) {
@@ -166,6 +232,52 @@ function cleanPackageName(name) {
 
 function packageIdForName(name) {
   return 'pkg-' + crypto.createHash('sha1').update(cleanPackageName(name).toLowerCase()).digest('hex').slice(0, 12);
+}
+
+/** Нормализация истории стоимости пакета: [{ from: 'YYYY-MM-DD', price: number|null, isAnnual: boolean }]. */
+function normalizePriceHistory(raw, fallbackPrice, fallbackIsAnnual, createdIso) {
+  const list = Array.isArray(raw) ? raw : [];
+  const byFrom = new Map();
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const from = String(item.from || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) continue;
+    let price = null;
+    if (item.price !== null && item.price !== undefined && String(item.price).trim() !== '') {
+      const n = Number(item.price);
+      if (Number.isFinite(n)) price = Math.round(Math.max(0, n) * 100) / 100;
+    }
+    byFrom.set(from, { from, price, isAnnual: item.isAnnual === true });
+  }
+  if (!byFrom.size) {
+    const d = localDateOf(createdIso) || localDateOf(nowIso()) || '2026-01-01';
+    if (fallbackPrice !== null && fallbackPrice !== undefined) {
+      byFrom.set(d, { from: d, price: Math.round(Math.max(0, Number(fallbackPrice)) * 100) / 100, isAnnual: fallbackIsAnnual === true });
+    }
+  }
+  return Array.from(byFrom.values()).sort((a, b) => a.from.localeCompare(b.from)).slice(-120);
+}
+
+function priceEntryAt(history, date) {
+  const list = Array.isArray(history) ? history : [];
+  if (!list.length) return null;
+  const d = date || localDateOf(nowIso()) || '';
+  let found = null;
+  for (const entry of list) {
+    if (entry && entry.from <= d) found = entry;
+  }
+  return found || list[0];
+}
+
+function packagePriceFields(price, isAnnual) {
+  const p = price === null || price === undefined || !Number.isFinite(Number(price)) ? null : Math.round(Math.max(0, Number(price)) * 100) / 100;
+  const annual = isAnnual === true;
+  return {
+    price: p,
+    isAnnual: annual,
+    priceMonthly: p === null || annual ? null : p,
+    priceAnnual: p === null ? null : (annual ? p : Math.round(p * 12 * 100) / 100),
+  };
 }
 
 function normalizePackage(raw) {
@@ -183,16 +295,34 @@ function normalizePackage(raw) {
     const n = Number(rawPrice);
     if (Number.isFinite(n)) price = Math.round(Math.max(0, n) * 100) / 100;
   }
-  const priceMonthly = price === null || isAnnual ? null : price;
-  const priceAnnual = price === null ? null : (isAnnual ? price : Math.round(price * 12 * 100) / 100);
+  // История стоимости: при отсутствии записей создаём стартовую запись из текущей цены и даты создания.
+  const priceHistory = normalizePriceHistory(p.priceHistory, price, isAnnual, created);
+  const todayEntry = priceEntryAt(priceHistory, localDateOf(nowIso()));
+  const effectivePrice = todayEntry ? todayEntry.price : price;
+  const effectiveIsAnnual = todayEntry ? todayEntry.isAnnual === true : isAnnual;
+  const pf = packagePriceFields(effectivePrice, effectiveIsAnnual);
+  const isArchive = p.isArchive === true;
+  const hasCategory = Object.prototype.hasOwnProperty.call(p, 'isMain')
+    || Object.prototype.hasOwnProperty.call(p, 'isExtra');
+  let isMain = p.isMain === true;
+  let isExtra = p.isExtra === true;
+  // Мягкая миграция: для старых пакетов без свойств категории раскладываем по названию.
+  if (!hasCategory) {
+    const key = name.toLowerCase().replace(/ё/g, 'е');
+    if (!isArchive && /^(базов|все и сразу)/.test(key)) isMain = true;
+    else if (!isArchive) isExtra = true;
+  }
   return {
     id: String(p.id || packageIdForName(name)),
     name,
-    price,
-    isAnnual,
-    priceMonthly,
-    priceAnnual,
-    isArchive: p.isArchive === true,
+    price: pf.price,
+    isAnnual: pf.isAnnual,
+    priceMonthly: pf.priceMonthly,
+    priceAnnual: pf.priceAnnual,
+    priceHistory,
+    isMain,
+    isExtra,
+    isArchive,
     isPromo: p.isPromo === true,
     note: String(p.note || '').slice(0, 500),
     createdAt: created,
@@ -374,6 +504,11 @@ module.exports = {
   DEFAULT_CRON,
   DEFAULT_TIMEZONE,
   nowIso,
+  localDateOf,
+  upsertBalanceSnapshot,
+  normalizePriceHistory,
+  priceEntryAt,
+  packagePriceFields,
   newId,
   defaultSettings,
   defaultState,

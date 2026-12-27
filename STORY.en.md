@@ -6,7 +6,7 @@
 
 ### A chronicle of a table that stopped waiting for a human
 
-**BalanceTVProvider · v1.3.2 · by GSV**
+**BalanceTVProvider · v1.4.0 · by GSV**
 
 </div>
 
@@ -144,12 +144,13 @@ Author — **by GSV**: [github.com/grigor-sv](https://github.com/grigor-sv)
 - **Convenience** — objects, register, payment by years, directories, history, scheduler, XLSX.
 - **Standalone** — own server, sign-in, data, Inno Setup installer, NSSM service, EXE updates.
 - **v1.3.2** — single header row (menu and account controls together), header color picker, multiple users with object permissions (all or selected), multiple Telegram recipients, built-in help, Russian/English interface, “BalanceTVProvider” logo, clean build without VPN, by GSV signature.
+- **v1.4.0** — a major look-and-feel overhaul together with broader functionality: the header is arranged into five themed button groups with colour accents, the register is tighter with separate package columns, a dated balance calendar and report with selected-date and current totals arrive, package price history and bulk package properties are added, payment recording now supports a fixed payment date and an automatic next-payment date, and row order can be kept by dragging a centred handle.
 
 ---
 
 <div align="center">
 
-**BalanceTVProvider · v1.3.2**
+**BalanceTVProvider · v1.4.0**
 
 Contract accounting, checks and payments — in one live register.
 
