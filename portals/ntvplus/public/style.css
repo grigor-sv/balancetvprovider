@@ -10045,7 +10045,7 @@ body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-drag .ntv-drag-handle
 body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{gap:12px 12px!important;row-gap:9px!important}
 
 /* ===== Шапка главной: группа «Колонки / Настройки» у правого края ===== */
-body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hgrp-settings{margin-left:auto!important}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group.ntv-hgrp-settings{margin-left:0!important}
 
 
 /* ===== Шапка главной: ровная строка групп кнопок ===== */
@@ -10099,8 +10099,11 @@ body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .nt
 }
 @media (max-width:1180px){
   body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{
-    justify-content:flex-start!important;
-    gap:9px 10px!important;
+    justify-content:space-between!important;
+    gap:10px 12px!important;
+  }
+  body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group.ntv-hgrp-settings{
+    margin-left:0!important;
   }
 }
 
@@ -10129,3 +10132,7 @@ body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .nt
 .ntv-dialog .ntv-btn-primary:hover:not(:disabled):not(.is-disabled) {
   box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 34%, transparent) !important;
 }
+
+/* ===== Шапка главной: равномерное распределение групп на всех ширинах ===== */
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions{justify-content:space-between!important;gap:10px 12px!important}
+body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .ntv-hdr-group.ntv-hgrp-settings{margin-left:0!important}
