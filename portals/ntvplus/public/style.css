@@ -10141,3 +10141,13 @@ body .container .ntv-app.ntv-vm .ntv-hdr.ntv-hdr-no-title .ntv-hdr-actions > .nt
 body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages{overflow-wrap:anywhere!important;word-break:break-word!important;padding-right:6px!important}
 body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages .ntv-packages-text,
 body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages .ntv-pkg-item{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;max-width:100%!important}
+
+/* ===== Основная ведомость: автоширина колонок ===== */
+body .container .ntv-app.ntv-vm #registerTable{table-layout:auto!important;width:auto!important;min-width:100%!important}
+body .container .ntv-app.ntv-vm #registerTable colgroup col{width:auto!important}
+body .container .ntv-app.ntv-vm #registerTable > thead > tr > th,body .container .ntv-app.ntv-vm #registerTable > tbody > tr > td{white-space:normal!important}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-packages{max-width:190px!important;min-width:0!important}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-label{max-width:180px!important}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-status{max-width:170px!important}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-cell-actions{width:auto!important;white-space:nowrap!important}
+body .container .ntv-app.ntv-vm #registerTable td.ntv-num,body .container .ntv-app.ntv-vm #registerTable th.ntv-num{white-space:nowrap!important}

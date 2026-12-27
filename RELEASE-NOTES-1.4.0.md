@@ -32,7 +32,9 @@
 
 ## Контрольные суммы (SHA-256)
 
-- `BalanceTVProvider-Setup.exe` (31 661 750 байт): `B960E6FF5CC22BBD5D2FD3CF1F49CCD7B0D8C41B6F9BFD30E7A6809100103F99`
-- `BalanceTVProvider-Source-1.4.0.zip` (425 659 байт): `338D2A9344667004A935FAB37A660D2971A1F7AA6322894506A5BF14BF99D097`
+- `BalanceTVProvider-Setup.exe` (31 666 671 байт): `1C35A98D20E68AE92B4453E1934099A4516D05516221D9720F6A7EF8C1C66DF2`
+- `BalanceTVProvider-Source-1.4.0.zip` (425 710 байт): `1F8A868AB1E85C8162A2E765AA7A62BA75B94FDE675A0297B63811235016DDA7`
 
 ---
+
+BalanceTVProvider — независимый неофициальный продукт by GSV. Не связан с АО «НТВ-Плюс»; обозначения НТВ+ / НТВ-ПЛЮС используются только для описания назначения. Лицензия GPL-3.0-only, сведения о сторонних компонентах — в `THIRD_PARTY_NOTICES.md`.

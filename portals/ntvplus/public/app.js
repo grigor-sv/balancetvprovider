@@ -1044,13 +1044,8 @@
     });
     updateBulkBar();
 
-    var REGISTER_COL_WIDTHS = {
-      drag: '26px', sel: '20px', object: '86px', idx: '20px', label: '86px',
-      card: '66px', contract: '64px', lastname: '60px', status: '54px',
-      pkgMain: '70px', pkgExtra: '122px', pkgArchive: '74px',
-      smsInfo: '28px', paidUntil: '54px', balance: '66px', plan: '66px',
-      toPay: '66px', toPayRound: '74px', checked: '64px', actions: '80px'
-    };
+    // Автоширина колонок: фиксированные ширины не задаём.
+    var REGISTER_COL_WIDTHS = {};
     var colGroup = els.registerTable.querySelector('colgroup');
     if (!colGroup) {
       colGroup = el('colgroup');
